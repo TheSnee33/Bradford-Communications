@@ -1,2 +1,8 @@
-# Ignore massive media files because GitHub Pages limits file sizes to 100MB
+# Large source videos stay out of Git (GitHub's 100 MB file limit).
+# Web versions of the long videos are uploaded to BlueHost separately; see README.
 AI Videos/
+media/video/i-am-the-storm.mp4
+media/video/rain-and-the-rise.mp4
+
+.DS_Store
+Thumbs.db

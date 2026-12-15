@@ -1,0 +1,61 @@
+{
+  "videos": [
+    {
+      "id": "i-am-the-storm",
+      "title": "I Am The Storm",
+      "subtitle": "Track 077 · Music video",
+      "src": "i-am-the-storm.mp4",
+      "external": true,
+      "poster": "media/img/poster-i-am-the-storm.jpg",
+      "orientation": "portrait"
+    },
+    {
+      "id": "rain-and-the-rise",
+      "title": "The Rain and the Rise",
+      "subtitle": "Music video",
+      "src": "rain-and-the-rise.mp4",
+      "external": true,
+      "poster": "media/img/poster-rain-and-rise.jpg",
+      "orientation": "square"
+    },
+    {
+      "id": "high-voltage-vision",
+      "title": "High Voltage Vision",
+      "subtitle": "Visual short",
+      "src": "media/video/high-voltage-vision.mp4",
+      "poster": "media/img/poster-high-voltage-vision.jpg",
+      "orientation": "square"
+    },
+    {
+      "id": "no-ai-cheating",
+      "title": "No AI Cheating",
+      "subtitle": "Music video",
+      "src": "media/video/no-ai-cheating.mp4",
+      "poster": "media/img/poster-no-ai-cheating.jpg",
+      "orientation": "portrait"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "lead-with-your-heart",
+      "title": "Lead With Your Heart",
+      "subtitle": "Track 075",
+      "src": "media/audio/lead-with-your-heart.mp3",
+      "cover": "media/img/cover-heart.jpg"
+    },
+    {
+      "id": "i-am-the-storm-audio",
+      "title": "I Am The Storm",
+      "subtitle": "Track 077",
+      "src": "media/audio/i-am-the-storm.mp3",
+      "cover": "media/img/cover-storm.jpg"
+    },
+    {
+      "id": "i-live-because-of-you",
+      "title": "I Live Because of You",
+      "subtitle": "DistroKid master",
+      "src": "media/audio/i-live-because-of-you.mp3",
+      "cover": "media/img/cover-morning.jpg"
+    }
+  ]
+}

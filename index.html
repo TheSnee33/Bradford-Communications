@@ -1,200 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bradford Communications LLC</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="assets/logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bradford Communications LLC | AI Music, Video &amp; Training</title>
+  <meta name="description" content="Bradford Communications LLC creates AI-powered music, music videos and visual media, and teaches the Synthetic Intelligence &amp; Human Integration curriculum.">
+  <link rel="canonical" href="https://www.bradfordcomm.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bradford Communications LLC">
+  <meta property="og:description" content="AI-powered music, video and media production, plus hands-on AI training.">
+  <meta property="og:url" content="https://www.bradfordcomm.com/">
+  <meta property="og:image" content="https://www.bradfordcomm.com/media/img/hero-poster.jpg">
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" type="image/png" href="media/img/favicon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () { try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
+  </script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="logo-container">
-            <!-- Replace src with actual logo file path once added to assets -->
-            <img src="assets/logo.png" alt="Bradford Communications Logo" class="logo" id="site-logo">
-            <span class="logo-text">BRADFORD COMMUNICATIONS</span>
-        </div>
-        <nav class="main-nav">
-            <a href="#hero">Home</a>
-            <a href="#portfolio">Portfolio</a>
-            <a href="curriculum.html" class="nav-btn-green">Learn How</a>
-            <a href="#curriculum">Curriculum</a>
-            <a href="#contact">Contact</a>
-            
-            <!-- Settings Gear Icon for Theme Toggle -->
-            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Light/Dark Mode">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-settings">
-                    <circle cx="12" cy="12" r="3"></circle>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                </svg>
-            </button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Bradford Communications home">
+        <picture>
+          <source srcset="media/img/logo.webp" type="image/webp">
+          <img src="media/img/logo.png" alt="" width="63" height="46">
+        </picture>
+        <span class="brand-text">Bradford <span>Communications</span></span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav" id="site-nav" aria-label="Main">
+          <a href="#services">Services</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#curriculum">Curriculum</a>
+          <a href="#contact">Contact</a>
+          <a class="nav-cta" href="curriculum.html">Start Learning</a>
         </nav>
-    </header>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <main>
-        <!-- Hero Section -->
-        <section id="hero" class="hero-section">
-            <video id="bg-video-1" class="hero-bg-video" autoplay loop muted playsinline></video>
-            <video id="bg-video-2" class="hero-bg-video hero-bg-hidden" autoplay loop muted playsinline></video>
-            <div class="hero-overlay"></div>
-            <div class="hero-content">
-                <h1 class="hero-title">Elevating Media & Sound</h1>
-                <p class="hero-subtitle">Bradford Communications LLC</p>
-                <a href="#portfolio" class="cta-button">Explore Portfolio</a>
-            </div>
-        </section>
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="media/img/hero-poster.jpg">
+          <source src="media/video/hero-loop.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="container">
+        <span class="eyebrow">Bradford Communications LLC</span>
+        <h1 id="hero-title">Elevating media &amp; sound with <em>synthetic intelligence</em></h1>
+        <p class="lead">We produce AI-driven music, music videos and visual media, and we teach creators and teams how to use the same tools with confidence.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#portfolio">Explore the portfolio</a>
+          <a class="btn btn-ghost" href="curriculum.html">View the AI curriculum</a>
+        </div>
+      </div>
+      <button class="icon-btn hero-pause" id="hero-pause" type="button" aria-label="Pause background video">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      </button>
+    </section>
 
-        <!-- Portfolio Section -->
-        <section id="portfolio" class="portfolio-section">
-            <div class="section-container">
-                <h2 class="section-title">Portfolio</h2>
-                
-                <div class="portfolio-grid">
-                    <!-- Music Videos -->
-                    <div class="portfolio-category">
-                        <h3 class="category-title">Music Videos</h3>
-                        <div class="video-grid quadrant-grid">
-                            <div class="media-card">
-                                <video src="AI Videos/072 - Morning Mix.mp4" poster="assets/cover_morning.png" controls preload="none"></video>
-                                <h4>Morning Mix</h4>
-                            </div>
-                            <div class="media-card">
-                                <video src="AI Videos/074 No AI Cheating (Remix).mp4" poster="assets/cover_cyber.png" controls preload="none"></video>
-                                <h4>No AI Cheating (Remix)</h4>
-                            </div>
-                            <div class="media-card">
-                                <video src="AI Videos/075 02 Lead With Your Heart - Taani.mp4" poster="assets/cover_heart.png" controls preload="none"></video>
-                                <h4>Lead With Your Heart</h4>
-                            </div>
-                            <div class="media-card">
-                                <video src="AI Videos/33 I Am The Storm - Track 077.mp4" poster="assets/cover_storm.png" controls preload="none"></video>
-                                <h4>I Am The Storm</h4>
-                            </div>
-                        </div>
-                    </div>
+    <!-- Services -->
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="circuit-rule"></div>
+          <h2 id="services-title">What we do</h2>
+          <p>From the first prompt to the final master, we combine generative AI with human craft.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+            <h3>AI music production</h3>
+            <p>Original tracks generated with Suno, refined in Ableton, mastered and released through DistroKid.</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/></svg></div>
+            <h3>Music videos &amp; visuals</h3>
+            <p>Cinematic imagery and video built with Midjourney, Kling, Luma and Sora, then cut together for release.</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/></svg></div>
+            <h3>AI training &amp; curriculum</h3>
+            <p>A 13-module course and masterclass slides covering models, media tools, ethics and the future of AI.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-                    <!-- Music / Audio -->
-                    <div class="portfolio-category">
-                        <h3 class="category-title">Music</h3>
-                        <div class="audio-list quadrant-grid">
-                            <div class="media-card audio-track">
-                                <img src="assets/cover_heart.png" alt="Lead With Your Heart Cover" class="audio-cover">
-                                <div class="track-info">
-                                    <span class="track-name">Lead With Your Heart</span>
-                                </div>
-                                <audio controls preload="none">
-                                    <source src="AI Music/075_Lead With Your Heart 00.wav" type="audio/wav">
-                                    Your browser does not support the audio element.
-                                </audio>
-                            </div>
-                            <div class="media-card audio-track">
-                                <img src="assets/cover_storm.png" alt="I Am The Storm Cover" class="audio-cover">
-                                <div class="track-info">
-                                    <span class="track-name">I Am The Storm</span>
-                                </div>
-                                <audio controls preload="none">
-                                    <source src="AI Music/077 I Am The Storm.wav" type="audio/wav">
-                                    Your browser does not support the audio element.
-                                </audio>
-                            </div>
-                            <div class="media-card audio-track">
-                                <img src="assets/cover_morning.png" alt="I Live Because of You Cover" class="audio-cover">
-                                <div class="track-info">
-                                    <span class="track-name">I Live Because of You (Mastered)</span>
-                                </div>
-                                <audio controls preload="none">
-                                    <source src="AI Music/I Live Because of You - Distrokid Mastered.wav" type="audio/wav">
-                                    Your browser does not support the audio element.
-                                </audio>
-                            </div>
-                            <div class="media-card audio-track">
-                                <img src="assets/cover_cyber.png" alt="I Live Because of You Cover" class="audio-cover">
-                                <div class="track-info">
-                                    <span class="track-name">I Live Because of You (MP3)</span>
-                                </div>
-                                <audio controls preload="none">
-                                    <source src="AI Music/I Live Because of You.mp3" type="audio/mpeg">
-                                    Your browser does not support the audio element.
-                                </audio>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <!-- Portfolio -->
+    <section class="section section-alt" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="circuit-rule"></div>
+          <h2 id="portfolio-title">Portfolio</h2>
+          <p>Recent music videos and tracks, produced in-house.</p>
+        </div>
 
-        <!-- Curriculum Section -->
-        <section id="curriculum" class="curriculum-section">
-            <div class="section-container">
-                <h2 class="section-title">Synthetic Integration Overview</h2>
-                <div class="curriculum-content">
-                    <p class="curriculum-intro">
-                        Step into the future with our comprehensive, cutting-edge Artificial Intelligence textbook and curriculum.
-                    </p>
-                    <div class="module-list" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
-                        <a href="curriculum.html#mod-1" class="module-card" style="padding: 1rem;">
-                            <h3 style="font-size: 1rem;">1. Neural Network Architecture</h3>
-                        </a>
-                        <a href="curriculum.html#mod-2" class="module-card" style="padding: 1rem;">
-                            <h3 style="font-size: 1rem;">2. OpenAI GPT, Gemini, DeepSeek</h3>
-                        </a>
-                        <a href="curriculum.html#mod-3" class="module-card" style="padding: 1rem;">
-                            <h3 style="font-size: 1rem;">3. Claude & Antigravity</h3>
-                        </a>
-                        <a href="curriculum.html#mod-4" class="module-card" style="padding: 1rem;">
-                            <h3 style="font-size: 1rem;">4. Image Creation (Midjourney)</h3>
-                        </a>
-                        <a href="curriculum.html#mod-5" class="module-card" style="padding: 1rem;">
-                            <h3 style="font-size: 1rem;">5. Suno for Music, Ableton</h3>
-                        </a>
-                        <a href="curriculum.html#mod-6" class="module-card" style="padding: 1rem;">
-                            <h3 style="font-size: 1rem;">6. ElevenLabs Voice Synthesis</h3>
-                        </a>
-                        <a href="curriculum.html#mod-7" class="module-card" style="padding: 1rem;">
-                            <h3 style="font-size: 1rem;">7. Kling, Luma & Sora Video</h3>
-                        </a>
-                        <a href="curriculum.html#mod-8" class="module-card" style="padding: 1rem;">
-                            <h3 style="font-size: 1rem;">8. ClipChamp Editing</h3>
-                        </a>
-                        <a href="curriculum.html#mod-9" class="module-card" style="padding: 1rem;">
-                            <h3 style="font-size: 1rem;">9. Zencastr & DistroKid</h3>
-                        </a>
-                        <a href="curriculum.html#mod-10" class="module-card" style="padding: 1rem;">
-                            <h3 style="font-size: 1rem;">10. Building Custom AI Models</h3>
-                        </a>
-                        <a href="curriculum.html#mod-11" class="module-card" style="padding: 1rem;">
-                            <h3 style="font-size: 1rem;">11. Ethics & Legal Impacts</h3>
-                        </a>
-                        <a href="curriculum.html#mod-12" class="module-card" style="padding: 1rem;">
-                            <h3 style="font-size: 1rem;">12. Cybernetics & Singularity</h3>
-                        </a>
-                        <a href="curriculum.html#mod-13" class="module-card" style="padding: 1rem;">
-                            <h3 style="font-size: 1rem;">13. Sociological Impacts & MTA</h3>
-                        </a>
-                    </div>
-                    <div style="text-align: center; margin-top: 3rem;">
-                        <a href="curriculum.html" class="cta-button" style="background-color: #a7f3d0; color: #065f46;">Start Learning Now</a>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <h3 class="subhead">Music videos</h3>
+        <div class="video-grid" id="video-grid"><p class="loading">Loading videos…</p></div>
 
-        <!-- Contact Section -->
-        <section id="contact" class="contact-section">
-            <div class="section-container">
-                <h2 class="section-title">Get In Touch</h2>
-                <div class="contact-info">
-                    <p>Email: contact@bradfordcomm.com</p>
-                    <p>Follow us on our social platforms to stay updated.</p>
-                </div>
-            </div>
-        </section>
-    </main>
+        <h3 class="subhead">Music</h3>
+        <div class="track-list" id="track-list"><p class="loading">Loading tracks…</p></div>
+      </div>
+    </section>
 
-    <footer class="site-footer">
-        <p>&copy; 2026 Bradford Communications LLC. All Rights Reserved.</p>
-    </footer>
+    <!-- Curriculum teaser -->
+    <section class="section" id="curriculum" aria-labelledby="curriculum-title">
+      <div class="container">
+        <div class="section-head">
+          <div class="circuit-rule"></div>
+          <h2 id="curriculum-title">Synthetic Intelligence &amp; Human Integration</h2>
+          <p>Our 13-module curriculum moves from how neural networks work, through every stage of AI media production, to the ethical and philosophical questions ahead.</p>
+        </div>
+        <div class="parts" id="curriculum-parts"><p class="loading">Loading curriculum…</p></div>
+        <div class="center mt-2"><a class="btn btn-primary" href="curriculum.html">Start learning now</a></div>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <!-- Contact -->
+    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div>
+          <div class="circuit-rule"></div>
+          <h2 id="contact-title">Get in touch</h2>
+          <p style="color:var(--muted)">Booking a production, a workshop or a class? Send a note and we'll get back to you.</p>
+          <ul class="contact-points">
+            <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+              <a href="mailto:contact@bradfordcomm.com">contact@bradfordcomm.com</a></li>
+          </ul>
+        </div>
+        <form class="form" id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="cf-email">Email</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field">
+            <label for="cf-topic">Topic</label>
+            <select id="cf-topic" name="topic">
+              <option>Music production</option>
+              <option>Music video / visuals</option>
+              <option>AI training or class</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" required></textarea></div>
+          <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+          <div><button class="btn btn-primary" type="submit">Send message</button></div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin:0">&copy; <span id="year">2026</span> Bradford Communications LLC. All rights reserved.</p>
+      <nav aria-label="Footer">
+        <a href="#portfolio">Portfolio</a>
+        <a href="curriculum.html">Curriculum</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
