@@ -1,0 +1,47 @@
+# Apache settings for BlueHost (public_html/.htaccess)
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Force HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  # Use www.bradfordcomm.com as the one canonical host
+  RewriteCond %{HTTP_HOST} ^bradfordcomm\.com$ [NC]
+  RewriteRule ^ https://www.bradfordcomm.com%{REQUEST_URI} [L,R=301]
+  # Never serve repository source material or tooling if it gets uploaded
+  RewriteRule ^(AI\ Music|AI\ Curriculum|AI\ Videos|Slideshow\ Enhancement|Teaching_Materials|assets|\.git|\.github)(/|$) - [F,L,NC]
+  RewriteRule (^|/)(README\.md|\.gitignore)$ - [F,L,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType application/json "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType video/mp4 "access plus 1 month"
+  ExpiresByType audio/mpeg "access plus 1 month"
+</IfModule>
+
+AddType application/javascript .js .mjs
+AddType image/webp .webp
+AddType video/mp4 .mp4
+AddType audio/mpeg .mp3
