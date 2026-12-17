@@ -29,7 +29,8 @@ async function renderPortfolio() {
   const videoGrid = document.getElementById('video-grid');
   const trackList = document.getElementById('track-list');
   try {
-    const { videos, tracks } = await getMedia();
+    const { videos: allVideos, tracks } = await getMedia();
+    const videos = shuffle(allVideos); // new order on every page load
 
     videoGrid.innerHTML = videos.map((v) => `
       <article class="video-card">
@@ -135,4 +136,14 @@ function initContactForm() {
       btn.disabled = false;
     }
   });
+}
+
+/** Returns a randomly ordered copy (Fisher-Yates). */
+function shuffle(items) {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
 }
