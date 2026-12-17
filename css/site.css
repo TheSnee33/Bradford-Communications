@@ -169,7 +169,8 @@ p { margin: 0 0 1em; }
 }
 
 /* ---------- Services ---------- */
-.grid-3 { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.grid-3 { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+@media (min-width: 1000px) { .grid-3 { grid-template-columns: repeat(4, 1fr); } }
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 1.75rem; transition: border-color 0.2s, transform 0.2s;
