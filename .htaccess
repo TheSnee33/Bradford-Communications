@@ -2,6 +2,8 @@
 
 Options -Indexes
 ErrorDocument 404 /404.html
+# Blocked requests (such as direct video links) show the same page
+ErrorDocument 403 /404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
