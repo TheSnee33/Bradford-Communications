@@ -187,7 +187,11 @@ p { margin: 0 0 1em; }
 /* ---------- Portfolio ---------- */
 .subhead { font-size: 1.35rem; margin: 0 0 1.25rem; display: flex; align-items: center; gap: 0.6rem; }
 .subhead::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); }
-.video-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin-bottom: 3.5rem; }
+.video-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin-bottom: 3.5rem; }
+/* Fixed-width cards so a short last row sits centered. 4 per row on desktop. */
+.video-grid > * { flex: 0 0 calc((100% - 3 * 1.25rem) / 4); min-width: 0; }
+@media (max-width: 1000px) { .video-grid > * { flex-basis: calc((100% - 1.25rem) / 2); } }
+@media (max-width: 560px) { .video-grid > * { flex-basis: 100%; } }
 .video-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .video-card .frame { position: relative; aspect-ratio: 1 / 1; background: #000; }
 .video-card video, .video-card .frame img { width: 100%; height: 100%; object-fit: contain; }
