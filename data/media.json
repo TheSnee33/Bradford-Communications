@@ -1,22 +1,28 @@
 {
   "videos": [
     {
-      "id": "i-am-the-storm",
-      "title": "I Am The Storm",
-      "subtitle": "Track 077 · Music video",
-      "src": "i-am-the-storm.mp4",
-      "external": true,
-      "poster": "media/img/poster-i-am-the-storm.jpg",
-      "orientation": "portrait"
+      "id": "ari-remake",
+      "title": "Ari Remake",
+      "subtitle": "Track 038 · Music video",
+      "src": "media/video/ari-remake.mp4",
+      "poster": "media/img/poster-ari-remake.jpg",
+      "orientation": "landscape"
     },
     {
-      "id": "rain-and-the-rise",
-      "title": "The Rain and the Rise",
-      "subtitle": "Music video",
-      "src": "rain-and-the-rise.mp4",
-      "external": true,
-      "poster": "media/img/poster-rain-and-rise.jpg",
-      "orientation": "square"
+      "id": "lead-with-your-heart-video",
+      "title": "Lead With Your Heart",
+      "subtitle": "Track 075 · Taani",
+      "src": "media/video/lead-with-your-heart.mp4",
+      "poster": "media/img/poster-lead-with-your-heart.jpg",
+      "orientation": "landscape"
+    },
+    {
+      "id": "stewart-heaton-flight",
+      "title": "Stewart Heaton Flight",
+      "subtitle": "Track 082 · Music video",
+      "src": "media/video/stewart-heaton-flight.mp4",
+      "poster": "media/img/poster-stewart-heaton-flight.jpg",
+      "orientation": "portrait"
     },
     {
       "id": "high-voltage-vision",
@@ -25,14 +31,6 @@
       "src": "media/video/high-voltage-vision.mp4",
       "poster": "media/img/poster-high-voltage-vision.jpg",
       "orientation": "square"
-    },
-    {
-      "id": "no-ai-cheating",
-      "title": "No AI Cheating",
-      "subtitle": "Music video",
-      "src": "media/video/no-ai-cheating.mp4",
-      "poster": "media/img/poster-no-ai-cheating.jpg",
-      "orientation": "portrait"
     }
   ],
   "tracks": [

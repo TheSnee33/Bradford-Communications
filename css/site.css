@@ -189,8 +189,8 @@ p { margin: 0 0 1em; }
 .subhead::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 12px var(--red); }
 .video-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); margin-bottom: 3.5rem; }
 .video-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-.video-card .frame { position: relative; aspect-ratio: 4 / 5; background: #000; }
-.video-card video, .video-card .frame img { width: 100%; height: 100%; object-fit: cover; }
+.video-card .frame { position: relative; aspect-ratio: 1 / 1; background: #000; }
+.video-card video, .video-card .frame img { width: 100%; height: 100%; object-fit: contain; }
 .video-card .meta { padding: 1rem 1.1rem 1.2rem; }
 .video-card h4 { margin: 0 0 0.2rem; font-size: 1.05rem; }
 .video-card .sub { color: var(--muted); font-size: 0.88rem; }
