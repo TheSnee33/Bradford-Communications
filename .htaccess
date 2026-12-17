@@ -14,6 +14,10 @@ ErrorDocument 404 /404.html
   # Never serve repository source material or tooling if it gets uploaded
   RewriteRule ^(AI\ Music|AI\ Curriculum|AI\ Videos|Slideshow\ Enhancement|Teaching_Materials|assets|\.git|\.github)(/|$) - [F,L,NC]
   RewriteRule (^|/)(README\.md|\.gitignore)$ - [F,L,NC]
+  # Hotlink and direct-download protection for music and video files:
+  # only serve them when the request comes from a page on bradfordcomm.com.
+  RewriteCond %{HTTP_REFERER} !^https?://(www\.)?bradfordcomm\.com/ [NC]
+  RewriteRule ^media/(video|audio)/.+\.(mp4|mp3)$ - [F,NC,L]
 </IfModule>
 
 <IfModule mod_headers.c>

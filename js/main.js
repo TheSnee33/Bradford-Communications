@@ -35,7 +35,7 @@ async function renderPortfolio() {
     videoGrid.innerHTML = videos.map((v) => `
       <article class="video-card">
         <div class="frame">
-          <video controls preload="none" playsinline controlslist="nofullscreen" disablepictureinpicture
+          <video controls preload="none" playsinline controlslist="nodownload nofullscreen" disablepictureinpicture
             poster="${esc(v.poster)}" aria-label="${esc(v.title)}" data-index="${videos.indexOf(v)}">
             <source src="${esc(v.url)}" type="video/mp4">
           </video>
@@ -63,6 +63,11 @@ async function renderPortfolio() {
 
     initTheater(videoGrid, videos);
 
+    // Discourage saving media: no right-click "Save video/audio as" menu.
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.closest('video, audio, .video-card, .track, .theater')) e.preventDefault();
+    });
+
     // Only one player at a time.
     document.addEventListener('play', (e) => {
       document.querySelectorAll('#portfolio video, #portfolio audio').forEach((m) => {
@@ -76,7 +81,7 @@ async function renderPortfolio() {
         <div>
           <h4>${esc(t.title)}</h4>
           <div class="sub">${esc(t.subtitle)}</div>
-          <audio controls preload="none" src="${esc(t.url)}"></audio>
+          <audio controls preload="none" controlslist="nodownload" src="${esc(t.url)}"></audio>
         </div>
       </article>`).join('');
   } catch (err) {
@@ -171,7 +176,7 @@ function initTheater(grid, videos) {
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <video class="theater-video" controls playsinline controlslist="nofullscreen" disablepictureinpicture></video>
+      <video class="theater-video" controls playsinline controlslist="nodownload nofullscreen" disablepictureinpicture></video>
     </div>`;
   document.body.appendChild(theater);
   const player = theater.querySelector('video');
