@@ -31,6 +31,30 @@
       "src": "media/video/high-voltage-vision.mp4",
       "poster": "media/img/poster-high-voltage-vision.jpg",
       "orientation": "square"
+    },
+    {
+      "id": "morning-mix",
+      "title": "Morning Mix",
+      "subtitle": "Track 072 · Music video",
+      "src": "media/video/morning-mix.mp4",
+      "poster": "media/img/poster-morning-mix.jpg",
+      "orientation": "landscape"
+    },
+    {
+      "id": "no-ai-cheating-remix",
+      "title": "No AI Cheating (Remix)",
+      "subtitle": "Track 076 · Music video",
+      "src": "media/video/no-ai-cheating-remix.mp4",
+      "poster": "media/img/poster-no-ai-cheating-remix.jpg",
+      "orientation": "landscape"
+    },
+    {
+      "id": "a-war-within-a-war",
+      "title": "A War Within A War",
+      "subtitle": "Music video",
+      "src": "media/video/a-war-within-a-war.mp4",
+      "poster": "media/img/poster-a-war-within-a-war.jpg",
+      "orientation": "landscape"
     }
   ],
   "tracks": [
