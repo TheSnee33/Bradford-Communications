@@ -432,3 +432,7 @@ video, audio { -webkit-touch-callout: none; }
 .module ul { padding-left: 1.25rem; }
 .module li { margin-bottom: 0.6rem; }
 @media (max-width: 900px) { .course { grid-template-columns: 1fr; gap: 1.5rem; } .course-nav { position: static; max-height: none; background: var(--surface); padding: 1.25rem; } }
+
+/* Expand button: real fullscreen shows the whole frame, edge to edge. */
+.video-card video:fullscreen, .theater-video:fullscreen { width: 100%; height: 100%; max-height: none; object-fit: contain; background: #000; }
+.video-card video:-webkit-full-screen { width: 100%; height: 100%; object-fit: contain; background: #000; }
