@@ -1,0 +1,34 @@
+{
+  "_help": "Stripe settings for the 'Pay online' section on the home page. For each item fill in EITHER paymentLink (a Stripe Payment Link, https://buy.stripe.com/...) OR buyButtonId (buy_btn_..., which also needs publishableKey). Items with neither show 'Coming soon'. The publishable key (pk_live_... or pk_test_...) is public by design. NEVER put a secret key (sk_...) in this file.",
+  "publishableKey": "",
+  "items": [
+    {
+      "title": "Music production",
+      "description": "Recording, mixing and mastering of your track, ready for release.",
+      "price": "",
+      "paymentLink": "",
+      "buyButtonId": ""
+    },
+    {
+      "title": "Music video & visuals",
+      "description": "A cinematic AI-assisted music video or visual package.",
+      "price": "",
+      "paymentLink": "",
+      "buyButtonId": ""
+    },
+    {
+      "title": "AI training & classes",
+      "description": "A seat in the Synthetic Intelligence & Human Integration course or a workshop.",
+      "price": "",
+      "paymentLink": "",
+      "buyButtonId": ""
+    },
+    {
+      "title": "Pay an invoice",
+      "description": "Already have a quote or invoice from us? Pay any amount securely here.",
+      "price": "Any amount",
+      "paymentLink": "",
+      "buyButtonId": ""
+    }
+  ]
+}

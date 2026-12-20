@@ -1,21 +1,30 @@
 /**
- * "Pay online" section: renders the Stripe items from SITE_CONFIG.stripe.
+ * "Pay online" section: renders the Stripe items from data/payments.json
+ * (JSON is served uncached, so edits there show up right away).
  * Payments are handled entirely on Stripe's hosted pages (Payment Links) or
  * Stripe's Buy Button, so no card data ever touches this site or server.
  */
-import { SITE_CONFIG } from './config.js';
 import { esc } from './ui.js';
 
 const BUY_BUTTON_SRC = 'https://js.stripe.com/v3/buy-button.js';
 
-export function renderPayments() {
+export async function renderPayments() {
   const grid = document.getElementById('payment-grid');
   if (!grid) return;
-  const { publishableKey = '', items = [] } = SITE_CONFIG.stripe || {};
+  let settings;
+  try {
+    const res = await fetch('data/payments.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(String(res.status));
+    settings = await res.json();
+  } catch (err) {
+    grid.innerHTML = '<p class="load-error">Online payments are unavailable right now. Please contact us.</p>';
+    return;
+  }
+  const { publishableKey = '', items = [] } = settings;
   const key = publishableKey.trim();
 
   if (key.startsWith('sk_') || key.startsWith('rk_')) {
-    console.error('SITE_CONFIG.stripe.publishableKey holds a SECRET key. Remove it now and use the pk_ key.');
+    console.error('data/payments.json publishableKey holds a SECRET key. Remove it now and use the pk_ key.');
   }
   const keyOk = /^pk_(live|test)_/.test(key);
   let needsBuyButton = false;
