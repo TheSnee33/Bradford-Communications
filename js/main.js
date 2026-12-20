@@ -1,6 +1,8 @@
-import { getMedia, getCurriculum, submitContact } from './data.js';
-import { initChrome, esc } from './ui.js';
-import { renderPayments } from './payments.js?v=20261220b';
+import { getMedia, getCurriculum, submitContact } from './data.js?v=20261220i2';
+import { initChrome, esc } from './ui.js?v=20261220i2';
+import { renderPayments } from './payments.js?v=20261220i2';
+
+const mediaPromise = getMedia();
 
 initChrome();
 initHeroVideo();
@@ -9,29 +11,191 @@ renderCurriculumTeaser();
 renderPayments();
 initContactForm();
 
-function initHeroVideo() {
-  const video = document.getElementById('hero-video');
+/**
+ * Cover video. Plays a random music video from a random point (inside the
+ * ranges in data/media.json "hero", which skip title cards) for sceneSeconds
+ * seconds, then cross-fades to a different video at another random point.
+ * The next scene is loaded in a second, hidden player while the current one
+ * plays, so there is no black gap. The bar names the video on screen, has a
+ * step per video to jump to it, and a pause button.
+ */
+async function initHeroVideo() {
+  const hero = document.getElementById('hero');
+  const first = document.getElementById('hero-video');
   const btn = document.getElementById('hero-pause');
-  if (!video || !btn) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const stepsBox = document.getElementById('hero-steps');
+  const nowTitle = document.getElementById('hero-title-now');
+  const nowSub = document.getElementById('hero-sub-now');
+  if (!hero || !first || !btn) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pauseIcon = btn.innerHTML;
   const playIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>';
-  const sync = () => {
-    btn.innerHTML = video.paused ? playIcon : pauseIcon;
-    btn.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
+
+  let media;
+  try { media = await mediaPromise; } catch (e) { return; }
+  const cfg = media.hero || {};
+  const LEN = cfg.sceneSeconds || 10;
+  const byId = new Map(media.videos.map((v) => [v.id, v]));
+  const scenes = (cfg.scenes || []).filter((s) => byId.has(s.video))
+    .map((s) => ({ ...s, info: byId.get(s.video) }));
+  if (!scenes.length) return;
+
+  const second = document.createElement('video');
+  second.muted = true;
+  second.playsInline = true;
+  second.preload = 'auto';
+  second.setAttribute('muted', '');
+  second.setAttribute('playsinline', '');
+  first.after(second);
+  const players = [first, second];
+  let active = 0;
+  let cur = null;      // { i, t } scene on screen
+  let next = null;     // scene loading in the hidden player
+  let userPaused = reduce;
+  let inView = true;
+  let fading = false;
+
+  // Remember which moments each visitor has already seen (in this browser),
+  // so a scene is picked as far as possible from anything shown before,
+  // including on earlier visits.
+  const lenOf = (i) => scenes[i].seconds || LEN;
+  const SEEN_KEY = 'heroSeen';
+  let seen = {};
+  try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; } catch (e) { seen = {}; }
+  const remember = (i, t) => {
+    const id = scenes[i].video;
+    seen[id] = [...(seen[id] || []), Math.round(t)].slice(-40);
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) { /* private mode */ }
   };
-  if (reduce.matches) video.pause();
-  video.addEventListener('play', sync);
-  video.addEventListener('pause', sync);
-  btn.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+  const randomStart = (i) => {
+    const ranges = scenes[i].ranges || [[0, LEN]];
+    const len = lenOf(i);
+    const used = seen[scenes[i].video] || [];
+    let best = 0;
+    let bestGap = -1;
+    for (let k = 0; k < 24; k += 1) {
+      const [a, b] = ranges[Math.floor(Math.random() * ranges.length)];
+      const t = a + Math.random() * Math.max(0, b - a - len);
+      const gap = used.length ? Math.min(...used.map((u) => Math.abs(u - t))) : Infinity;
+      if (gap > bestGap) { best = t; bestGap = gap; }
+      if (gap === Infinity) break;
+    }
+    remember(i, best);
+    return best;
+  };
+
+  // Each round plays every video once, shuffled. Videos that look alike
+  // (same "group" in data/media.json, e.g. the two DJ videos) never play back
+  // to back, and a visit never opens on the video the last visit opened on.
+  const group = (i) => scenes[i].group || scenes[i].video;
+  let lastFirst = null;
+  try { lastFirst = localStorage.getItem('heroFirst'); } catch (e) { /* ignore */ }
+  let bag = [];
+  let prev = -1;
+  const fillBag = () => {
+    const ids = scenes.map((_, k) => k);
+    for (let tries = 0; tries < 50; tries += 1) {
+      for (let k = ids.length - 1; k > 0; k -= 1) {
+        const j = Math.floor(Math.random() * (k + 1));
+        [ids[k], ids[j]] = [ids[j], ids[k]];
+      }
+      const seq = prev >= 0 ? [prev, ...ids] : ids;
+      const ok = seq.every((x, k) => k === 0 || group(x) !== group(seq[k - 1]))
+        && (prev >= 0 || scenes[ids[0]].video !== lastFirst);
+      if (ok) break;
+    }
+    bag = ids;
+  };
+  const pickIndex = () => {
+    if (scenes.length < 2) return 0;
+    if (!bag.length) fillBag();
+    prev = bag.shift();
+    return prev;
+  };
+
+  // Load scene i into a player, seeked to a random start.
+  const cue = (video, i) => {
+    const t = randomStart(i);
+    video.src = scenes[i].info.url;
+    video.addEventListener('loadedmetadata', () => { video.currentTime = t; }, { once: true });
+    video.load();
+    return { i, t };
+  };
+
+  stepsBox.innerHTML = scenes.map((s, i) =>
+    `<button type="button" data-i="${i}" aria-label="Show ${esc(s.info.title)}"><i></i></button>`).join('');
+  const steps = [...stepsBox.children];
+
+  const label = () => {
+    nowTitle.textContent = scenes[cur.i].info.title;
+    nowSub.textContent = scenes[cur.i].info.subtitle || '';
+    steps.forEach((s, k) => s.setAttribute('aria-current', k === cur.i ? 'true' : 'false'));
+  };
+
+  const sync = () => {
+    const paused = userPaused || !inView;
+    hero.classList.toggle('paused', userPaused);
+    btn.innerHTML = userPaused ? playIcon : pauseIcon;
+    btn.setAttribute('aria-label', userPaused ? 'Play background video' : 'Pause background video');
+    const v = players[active];
+    if (paused) v.pause(); else v.play().catch(() => {});
+  };
+
+  const swap = () => {
+    const nxt = players[1 - active];
+    if (fading || !next || nxt.readyState < 3) return false; // not buffered yet: keep playing
+    fading = true;
+    const old = players[active];
+    if (!(userPaused || !inView)) nxt.play().catch(() => {});
+    nxt.classList.add('is-on');
+    old.classList.remove('is-on');
+    active = 1 - active;
+    cur = next;
+    next = null;
+    label();
+    setTimeout(() => {
+      old.pause();
+      fading = false;
+      next = cue(old, pickIndex());
+    }, 1200);
+    return true;
+  };
+
+  const tick = () => {
+    const v = players[active];
+    if (cur) {
+      const p = Math.min(1, Math.max(0, (v.currentTime - cur.t) / lenOf(cur.i)));
+      steps.forEach((s, k) => s.firstChild.style.setProperty('--p', k === cur.i ? p : 0));
+      if (v.currentTime >= cur.t + lenOf(cur.i) - 1 || v.ended) swap();
+    }
+    requestAnimationFrame(tick);
+  };
+
+  stepsBox.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-i]');
+    if (!b || fading) return;
+    const i = Number(b.dataset.i);
+    const hidden = players[1 - active];
+    next = cue(hidden, i);
+    hidden.addEventListener('canplay', () => swap(), { once: true });
+  });
+  btn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+  new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; sync(); }).observe(hero);
+
+  cur = cue(first, pickIndex());
+  try { localStorage.setItem('heroFirst', scenes[cur.i].video); } catch (e) { /* ignore */ }
+  label();
   sync();
+  first.addEventListener('seeked', () => sync(), { once: true });
+  next = cue(second, pickIndex());
+  requestAnimationFrame(tick);
 }
 
 async function renderPortfolio() {
   const videoGrid = document.getElementById('video-grid');
   const trackList = document.getElementById('track-list');
   try {
-    const { videos: allVideos, tracks } = await getMedia();
+    const { videos: allVideos, tracks } = await mediaPromise;
     const videos = shuffle(allVideos); // new order on every page load
 
     videoGrid.innerHTML = videos.map((v) => `
@@ -105,7 +269,7 @@ async function renderCurriculumTeaser() {
     });
     box.innerHTML = [...parts].map(([part, mods], i) => `
       <div class="part">
-        <h3>Part ${i + 1}: ${esc(part)}</h3>
+        <h3><small>Part ${i + 1}</small>${esc(part)}</h3>
         <ol>
           ${mods.map((m) => `<li><a href="curriculum.html#${esc(m.id)}"><span class="num">${m.number}</span><span>${esc(m.title)}</span></a></li>`).join('')}
         </ol>

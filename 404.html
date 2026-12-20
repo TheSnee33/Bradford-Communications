@@ -13,7 +13,10 @@
   <meta property="og:image" content="https://www.bradfordcomm.com/media/img/hero-poster.jpg">
   <meta name="theme-color" content="#05070c">
   <link rel="icon" type="image/png" href="/media/img/favicon.png">
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Chakra+Petch:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/site.css?v=20261220i">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     (function () { try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
@@ -37,7 +40,7 @@
           <a href="/#portfolio">Portfolio</a>
           <a href="/curriculum.html">Curriculum</a>
           <a href="/#contact">Contact</a>
-          <a class="nav-cta" href="/#contact">Book a class</a>
+          <a class="nav-cta" href="/curriculum.html">The curriculum</a>
         </nav>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark mode">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -59,15 +62,17 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p style="margin:0">&copy; <span id="year">2026</span> Bradford Communications LLC. All rights reserved.</p>
+      <a class="footer-brand" href="/"><img src="/media/img/logo.png" alt="" width="55" height="40">Bradford Communications</a>
       <nav aria-label="Footer">
+        <a href="/#services">Services</a>
         <a href="/#portfolio">Portfolio</a>
         <a href="/curriculum.html">Curriculum</a>
         <a href="/#contact">Contact</a>
       </nav>
+      <p class="footer-legal">&copy; <span id="year">2026</span> Bradford Communications LLC. All rights reserved.</p>
     </div>
   </footer>
 
-  <script type="module" src="/js/page.js"></script>
+  <script type="module" src="/js/page.js?v=20261220i2"></script>
 </body>
 </html>

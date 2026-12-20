@@ -1,4 +1,76 @@
 {
+  "_heroHelp": "Cover on the home page: plays a random music video from a random point (inside 'ranges', in seconds, which skip title cards and logos) for sceneSeconds, then cross-fades to a different video. 'video' is an id from the videos list below. A scene can set its own 'seconds'.",
+  "hero": {
+    "sceneSeconds": 7,
+    "poster": "media/video/hero/cover-reel-3.jpg",
+    "scenes": [
+      {
+        "video": "morning-mix",
+        "ranges": [
+          [
+            8,
+            285
+          ]
+        ],
+        "group": "dj"
+      },
+      {
+        "video": "no-ai-cheating-remix",
+        "ranges": [
+          [
+            8,
+            266
+          ]
+        ],
+        "group": "dj"
+      },
+      {
+        "video": "high-voltage-vision",
+        "ranges": [
+          [
+            1,
+            23
+          ]
+        ]
+      },
+      {
+        "video": "ari-remake",
+        "ranges": [
+          [
+            5,
+            26.5
+          ]
+        ]
+      },
+      {
+        "video": "lead-with-your-heart-video",
+        "ranges": [
+          [
+            0,
+            37.5
+          ]
+        ]
+      },
+      {
+        "video": "stewart-heaton-flight",
+        "ranges": [
+          [
+            2,
+            72
+          ]
+        ]
+      },
+      {
+        "video": "a-war-within-a-war",
+        "ranges": [
+          [
+            9.5,
+            41.6
+          ]
+        ]
+      }
+    ]
+  },
   "videos": [
     {
       "id": "ari-remake",
