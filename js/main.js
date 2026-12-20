@@ -1,6 +1,8 @@
-import { getMedia, getCurriculum, submitContact } from './data.js';
-import { initChrome, esc } from './ui.js';
-import { renderPayments } from './payments.js?v=20261220b';
+import { getMedia, getCurriculum, submitContact } from './data.js?v=20261220c';
+import { initChrome, esc } from './ui.js?v=20261220c';
+import { renderPayments } from './payments.js?v=20261220c';
+
+const mediaPromise = getMedia();
 
 initChrome();
 initHeroVideo();
@@ -9,21 +11,107 @@ renderCurriculumTeaser();
 renderPayments();
 initContactForm();
 
-function initHeroVideo() {
-  const video = document.getElementById('hero-video');
+/**
+ * Cover video: plays the short clips listed under "hero" in data/media.json
+ * one after another, cross-fading between two <video> elements. The bar at
+ * the bottom names the clip and lets visitors jump to one or pause.
+ */
+async function initHeroVideo() {
+  const hero = document.getElementById('hero');
+  const stage = document.getElementById('hero-media');
   const btn = document.getElementById('hero-pause');
-  if (!video || !btn) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const stepsBox = document.getElementById('hero-steps');
+  const nowTitle = document.getElementById('hero-title-now');
+  const nowSub = document.getElementById('hero-sub-now');
+  if (!hero || !stage || !btn) return;
+  const first = stage.querySelector('video');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pauseIcon = btn.innerHTML;
   const playIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>';
-  const sync = () => {
-    btn.innerHTML = video.paused ? playIcon : pauseIcon;
-    btn.setAttribute('aria-label', video.paused ? 'Play background video' : 'Pause background video');
+
+  let clips = [];
+  try { clips = (await mediaPromise).hero; } catch (e) { /* keep the first clip looping */ }
+  if (!clips.length) { first.loop = true; return; }
+
+  const second = document.createElement('video');
+  Object.assign(second, { muted: true, playsInline: true, preload: 'auto' });
+  second.setAttribute('muted', '');
+  second.setAttribute('playsinline', '');
+  stage.appendChild(second);
+  const players = [first, second];
+  let active = 0;     // index into players
+  let current = 0;    // index into clips
+  let userPaused = reduce;
+  let inView = true;
+  let failTimer = 0;
+
+  stepsBox.innerHTML = clips.map((c, i) =>
+    `<button type="button" data-i="${i}" aria-label="Show ${esc(c.title)}"><i></i></button>`).join('');
+  const steps = [...stepsBox.children];
+
+  const label = (i) => {
+    nowTitle.textContent = clips[i].title;
+    nowSub.textContent = clips[i].subtitle || '';
+    steps.forEach((s, k) => {
+      s.classList.toggle('done', k < i);
+      s.classList.remove('on');
+      s.setAttribute('aria-current', k === i ? 'true' : 'false');
+    });
+    void stepsBox.offsetWidth; // restart the progress animation
+    steps[i].classList.add('on');
   };
-  if (reduce.matches) video.pause();
-  video.addEventListener('play', sync);
-  video.addEventListener('pause', sync);
-  btn.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+
+  const sync = () => {
+    const paused = userPaused || !inView;
+    hero.classList.toggle('paused', paused);
+    btn.innerHTML = userPaused ? playIcon : pauseIcon;
+    btn.setAttribute('aria-label', userPaused ? 'Play background video' : 'Pause background video');
+    const v = players[active];
+    if (paused) v.pause(); else v.play().catch(() => {});
+  };
+
+  const show = (i) => {
+    current = (i + clips.length) % clips.length;
+    const next = players[1 - active];
+    const prev = players[active];
+    clearTimeout(failTimer);
+    next.poster = clips[current].poster || '';
+    next.src = clips[current].url;
+    next.currentTime = 0;
+    const reveal = () => {
+      next.classList.add('is-on');
+      prev.classList.remove('is-on');
+      setTimeout(() => prev.pause(), 1200);
+      active = 1 - active;
+      label(current);
+      const d = next.duration;
+      if (Number.isFinite(d) && d > 0) steps[current].style.setProperty('--dur', `${d}s`);
+      sync();
+    };
+    next.addEventListener('loadeddata', reveal, { once: true });
+    next.load();
+    // A clip that will not load is skipped.
+    failTimer = setTimeout(() => { next.removeEventListener('loadeddata', reveal); show(current + 1); }, 8000);
+    next.addEventListener('loadeddata', () => clearTimeout(failTimer), { once: true });
+  };
+
+  players.forEach((v) => v.addEventListener('ended', () => { if (v === players[active]) show(current + 1); }));
+  first.addEventListener('loadedmetadata', () => {
+    if (Number.isFinite(first.duration)) steps[0].style.setProperty('--dur', `${first.duration}s`);
+  });
+  if (Number.isFinite(first.duration)) steps[0].style.setProperty('--dur', `${first.duration}s`);
+
+  stepsBox.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-i]');
+    if (b) show(Number(b.dataset.i));
+  });
+  btn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+  new IntersectionObserver((entries) => {
+    inView = entries[0].isIntersecting;
+    sync();
+  }).observe(hero);
+
+  label(0);
   sync();
 }
 
@@ -31,7 +119,7 @@ async function renderPortfolio() {
   const videoGrid = document.getElementById('video-grid');
   const trackList = document.getElementById('track-list');
   try {
-    const { videos: allVideos, tracks } = await getMedia();
+    const { videos: allVideos, tracks } = await mediaPromise;
     const videos = shuffle(allVideos); // new order on every page load
 
     videoGrid.innerHTML = videos.map((v) => `
@@ -105,7 +193,7 @@ async function renderCurriculumTeaser() {
     });
     box.innerHTML = [...parts].map(([part, mods], i) => `
       <div class="part">
-        <h3>Part ${i + 1}: ${esc(part)}</h3>
+        <h3><small>Part ${i + 1}</small>${esc(part)}</h3>
         <ol>
           ${mods.map((m) => `<li><a href="curriculum.html#${esc(m.id)}"><span class="num">${m.number}</span><span>${esc(m.title)}</span></a></li>`).join('')}
         </ol>

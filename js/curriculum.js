@@ -1,5 +1,5 @@
-import { getCurriculum } from './data.js';
-import { initChrome, esc } from './ui.js';
+import { getCurriculum } from './data.js?v=20261220c';
+import { initChrome, esc } from './ui.js?v=20261220c';
 
 initChrome();
 render();

@@ -1,4 +1,49 @@
 {
+  "_heroHelp": "Cover clips on the home page, played in this order. Each is a short silent loop (about 6 seconds, 1280x720) in media/video/hero/. To change them, add or remove entries here.",
+  "hero": [
+    {
+      "id": "morning-mix",
+      "title": "Morning Mix",
+      "subtitle": "Track 072",
+      "src": "media/video/hero/morning-mix.mp4",
+      "poster": "media/video/hero/morning-mix.jpg"
+    },
+    {
+      "id": "no-ai-cheating-remix",
+      "title": "No AI Cheating (Remix)",
+      "subtitle": "Track 076",
+      "src": "media/video/hero/no-ai-cheating-remix.mp4",
+      "poster": "media/video/hero/no-ai-cheating-remix.jpg"
+    },
+    {
+      "id": "high-voltage-vision",
+      "title": "High Voltage Vision",
+      "subtitle": "Visual short",
+      "src": "media/video/hero/high-voltage-vision.mp4",
+      "poster": "media/video/hero/high-voltage-vision.jpg"
+    },
+    {
+      "id": "ari-remake",
+      "title": "Ari Remake",
+      "subtitle": "Track 038",
+      "src": "media/video/hero/ari-remake.mp4",
+      "poster": "media/video/hero/ari-remake.jpg"
+    },
+    {
+      "id": "stewart-heaton-flight",
+      "title": "Stewart Heaton Flight",
+      "subtitle": "Track 082",
+      "src": "media/video/hero/stewart-heaton-flight.mp4",
+      "poster": "media/video/hero/stewart-heaton-flight.jpg"
+    },
+    {
+      "id": "a-war-within-a-war",
+      "title": "A War Within A War",
+      "subtitle": "Music video",
+      "src": "media/video/hero/a-war-within-a-war.mp4",
+      "poster": "media/video/hero/a-war-within-a-war.jpg"
+    }
+  ],
   "videos": [
     {
       "id": "ari-remake",
