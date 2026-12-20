@@ -63,7 +63,7 @@ export async function getMedia() {
   return {
     videos: data.videos.map((v) => ({ ...v, url: resolveMediaUrl(v) })),
     tracks: data.tracks.map((t) => ({ ...t, url: resolveMediaUrl(t) })),
-    heroReels: data.heroReels || [],
+    hero: data.hero || null,
   };
 }
 

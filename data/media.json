@@ -1,311 +1,74 @@
 {
-  "_heroHelp": "Cover reels on the home page. Each reel is one video made from many short scenes across all the music videos, cross-faded with no gaps. A visitor gets a random reel starting at a random scene, and when it ends another reel fades in. 'start' is the second each scene appears. Rebuild with ffmpeg if the videos change.",
-  "heroReels": [
-    {
-      "src": "media/video/hero/cover-reel-1.mp4",
-      "poster": "media/video/hero/cover-reel-1.jpg",
-      "clips": [
-        {
-          "title": "Ari Remake",
-          "subtitle": "Track 038",
-          "start": 0.0
-        },
-        {
-          "title": "High Voltage Vision",
-          "subtitle": "Visual short",
-          "start": 3.5
-        },
-        {
-          "title": "Morning Mix",
-          "subtitle": "Track 072",
-          "start": 7.0
-        },
-        {
-          "title": "A War Within A War",
-          "subtitle": "Music video",
-          "start": 10.5
-        },
-        {
-          "title": "Lead With Your Heart",
-          "subtitle": "Track 075",
-          "start": 14.0
-        },
-        {
-          "title": "No AI Cheating (Remix)",
-          "subtitle": "Track 076",
-          "start": 17.5
-        },
-        {
-          "title": "Stewart Heaton Flight",
-          "subtitle": "Track 082",
-          "start": 21.0
-        },
-        {
-          "title": "Morning Mix",
-          "subtitle": "Track 072",
-          "start": 24.5
-        },
-        {
-          "title": "Ari Remake",
-          "subtitle": "Track 038",
-          "start": 28.0
-        },
-        {
-          "title": "No AI Cheating (Remix)",
-          "subtitle": "Track 076",
-          "start": 31.5
-        },
-        {
-          "title": "A War Within A War",
-          "subtitle": "Music video",
-          "start": 35.0
-        },
-        {
-          "title": "Lead With Your Heart",
-          "subtitle": "Track 075",
-          "start": 38.5
-        },
-        {
-          "title": "High Voltage Vision",
-          "subtitle": "Visual short",
-          "start": 42.0
-        },
-        {
-          "title": "Stewart Heaton Flight",
-          "subtitle": "Track 082",
-          "start": 45.5
-        }
-      ]
-    },
-    {
-      "src": "media/video/hero/cover-reel-2.mp4",
-      "poster": "media/video/hero/cover-reel-2.jpg",
-      "clips": [
-        {
-          "title": "Stewart Heaton Flight",
-          "subtitle": "Track 082",
-          "start": 0.0
-        },
-        {
-          "title": "Lead With Your Heart",
-          "subtitle": "Track 075",
-          "start": 3.5
-        },
-        {
-          "title": "High Voltage Vision",
-          "subtitle": "Visual short",
-          "start": 7.0
-        },
-        {
-          "title": "No AI Cheating (Remix)",
-          "subtitle": "Track 076",
-          "start": 10.5
-        },
-        {
-          "title": "Morning Mix",
-          "subtitle": "Track 072",
-          "start": 14.0
-        },
-        {
-          "title": "High Voltage Vision",
-          "subtitle": "Visual short",
-          "start": 17.5
-        },
-        {
-          "title": "Ari Remake",
-          "subtitle": "Track 038",
-          "start": 21.0
-        },
-        {
-          "title": "Lead With Your Heart",
-          "subtitle": "Track 075",
-          "start": 24.5
-        },
-        {
-          "title": "Ari Remake",
-          "subtitle": "Track 038",
-          "start": 28.0
-        },
-        {
-          "title": "A War Within A War",
-          "subtitle": "Music video",
-          "start": 31.5
-        },
-        {
-          "title": "No AI Cheating (Remix)",
-          "subtitle": "Track 076",
-          "start": 35.0
-        },
-        {
-          "title": "Stewart Heaton Flight",
-          "subtitle": "Track 082",
-          "start": 38.5
-        },
-        {
-          "title": "A War Within A War",
-          "subtitle": "Music video",
-          "start": 42.0
-        },
-        {
-          "title": "Morning Mix",
-          "subtitle": "Track 072",
-          "start": 45.5
-        }
-      ]
-    },
-    {
-      "src": "media/video/hero/cover-reel-3.mp4",
-      "poster": "media/video/hero/cover-reel-3.jpg",
-      "clips": [
-        {
-          "title": "Stewart Heaton Flight",
-          "subtitle": "Track 082",
-          "start": 0.0
-        },
-        {
-          "title": "Ari Remake",
-          "subtitle": "Track 038",
-          "start": 3.5
-        },
-        {
-          "title": "A War Within A War",
-          "subtitle": "Music video",
-          "start": 7.0
-        },
-        {
-          "title": "Morning Mix",
-          "subtitle": "Track 072",
-          "start": 10.5
-        },
-        {
-          "title": "A War Within A War",
-          "subtitle": "Music video",
-          "start": 14.0
-        },
-        {
-          "title": "Morning Mix",
-          "subtitle": "Track 072",
-          "start": 17.5
-        },
-        {
-          "title": "No AI Cheating (Remix)",
-          "subtitle": "Track 076",
-          "start": 21.0
-        },
-        {
-          "title": "High Voltage Vision",
-          "subtitle": "Visual short",
-          "start": 24.5
-        },
-        {
-          "title": "No AI Cheating (Remix)",
-          "subtitle": "Track 076",
-          "start": 28.0
-        },
-        {
-          "title": "High Voltage Vision",
-          "subtitle": "Visual short",
-          "start": 31.5
-        },
-        {
-          "title": "Lead With Your Heart",
-          "subtitle": "Track 075",
-          "start": 35.0
-        },
-        {
-          "title": "Stewart Heaton Flight",
-          "subtitle": "Track 082",
-          "start": 38.5
-        },
-        {
-          "title": "Ari Remake",
-          "subtitle": "Track 038",
-          "start": 42.0
-        },
-        {
-          "title": "Lead With Your Heart",
-          "subtitle": "Track 075",
-          "start": 45.5
-        }
-      ]
-    },
-    {
-      "src": "media/video/hero/cover-reel-4.mp4",
-      "poster": "media/video/hero/cover-reel-4.jpg",
-      "clips": [
-        {
-          "title": "Morning Mix",
-          "subtitle": "Track 072",
-          "start": 0.0
-        },
-        {
-          "title": "No AI Cheating (Remix)",
-          "subtitle": "Track 076",
-          "start": 3.5
-        },
-        {
-          "title": "Morning Mix",
-          "subtitle": "Track 072",
-          "start": 7.0
-        },
-        {
-          "title": "Stewart Heaton Flight",
-          "subtitle": "Track 082",
-          "start": 10.5
-        },
-        {
-          "title": "No AI Cheating (Remix)",
-          "subtitle": "Track 076",
-          "start": 14.0
-        },
-        {
-          "title": "High Voltage Vision",
-          "subtitle": "Visual short",
-          "start": 17.5
-        },
-        {
-          "title": "A War Within A War",
-          "subtitle": "Music video",
-          "start": 21.0
-        },
-        {
-          "title": "High Voltage Vision",
-          "subtitle": "Visual short",
-          "start": 24.5
-        },
-        {
-          "title": "Lead With Your Heart",
-          "subtitle": "Track 075",
-          "start": 28.0
-        },
-        {
-          "title": "Ari Remake",
-          "subtitle": "Track 038",
-          "start": 31.5
-        },
-        {
-          "title": "Lead With Your Heart",
-          "subtitle": "Track 075",
-          "start": 35.0
-        },
-        {
-          "title": "Stewart Heaton Flight",
-          "subtitle": "Track 082",
-          "start": 38.5
-        },
-        {
-          "title": "Ari Remake",
-          "subtitle": "Track 038",
-          "start": 42.0
-        },
-        {
-          "title": "A War Within A War",
-          "subtitle": "Music video",
-          "start": 45.5
-        }
-      ]
-    }
-  ],
+  "_heroHelp": "Cover on the home page: plays a random music video from a random point (inside 'ranges', in seconds, which skip title cards and logos) for sceneSeconds, then cross-fades to a different video. 'video' is an id from the videos list below.",
+  "hero": {
+    "sceneSeconds": 7,
+    "poster": "media/video/hero/cover-reel-3.jpg",
+    "scenes": [
+      {
+        "video": "morning-mix",
+        "ranges": [
+          [
+            8,
+            285
+          ]
+        ]
+      },
+      {
+        "video": "no-ai-cheating-remix",
+        "ranges": [
+          [
+            8,
+            266
+          ]
+        ]
+      },
+      {
+        "video": "high-voltage-vision",
+        "ranges": [
+          [
+            1,
+            23
+          ]
+        ]
+      },
+      {
+        "video": "ari-remake",
+        "ranges": [
+          [
+            5,
+            26.5
+          ]
+        ]
+      },
+      {
+        "video": "lead-with-your-heart",
+        "ranges": [
+          [
+            0,
+            37.5
+          ]
+        ]
+      },
+      {
+        "video": "stewart-heaton-flight",
+        "ranges": [
+          [
+            2,
+            72
+          ]
+        ]
+      },
+      {
+        "video": "a-war-within-a-war",
+        "ranges": [
+          [
+            9,
+            38
+          ]
+        ]
+      }
+    ]
+  },
   "videos": [
     {
       "id": "ari-remake",
