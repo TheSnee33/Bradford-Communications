@@ -1,6 +1,6 @@
-import { getMedia, getCurriculum, submitContact } from './data.js?v=20261220h2';
-import { initChrome, esc } from './ui.js?v=20261220h2';
-import { renderPayments } from './payments.js?v=20261220h2';
+import { getMedia, getCurriculum, submitContact } from './data.js?v=20261220i2';
+import { initChrome, esc } from './ui.js?v=20261220i2';
+import { renderPayments } from './payments.js?v=20261220i2';
 
 const mediaPromise = getMedia();
 
@@ -58,6 +58,7 @@ async function initHeroVideo() {
   // Remember which moments each visitor has already seen (in this browser),
   // so a scene is picked as far as possible from anything shown before,
   // including on earlier visits.
+  const lenOf = (i) => scenes[i].seconds || LEN;
   const SEEN_KEY = 'heroSeen';
   let seen = {};
   try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; } catch (e) { seen = {}; }
@@ -68,12 +69,13 @@ async function initHeroVideo() {
   };
   const randomStart = (i) => {
     const ranges = scenes[i].ranges || [[0, LEN]];
+    const len = lenOf(i);
     const used = seen[scenes[i].video] || [];
     let best = 0;
     let bestGap = -1;
     for (let k = 0; k < 24; k += 1) {
       const [a, b] = ranges[Math.floor(Math.random() * ranges.length)];
-      const t = a + Math.random() * Math.max(0, b - a - LEN);
+      const t = a + Math.random() * Math.max(0, b - a - len);
       const gap = used.length ? Math.min(...used.map((u) => Math.abs(u - t))) : Infinity;
       if (gap > bestGap) { best = t; bestGap = gap; }
       if (gap === Infinity) break;
@@ -162,9 +164,9 @@ async function initHeroVideo() {
   const tick = () => {
     const v = players[active];
     if (cur) {
-      const p = Math.min(1, Math.max(0, (v.currentTime - cur.t) / LEN));
+      const p = Math.min(1, Math.max(0, (v.currentTime - cur.t) / lenOf(cur.i)));
       steps.forEach((s, k) => s.firstChild.style.setProperty('--p', k === cur.i ? p : 0));
-      if (v.currentTime >= cur.t + LEN - 1 || v.ended) swap();
+      if (v.currentTime >= cur.t + lenOf(cur.i) - 1 || v.ended) swap();
     }
     requestAnimationFrame(tick);
   };

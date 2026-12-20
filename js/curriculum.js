@@ -1,6 +1,6 @@
-import { getCurriculum } from './data.js?v=20261220h2';
-import { initChrome, esc } from './ui.js?v=20261220h2';
-import { renderPayments } from './payments.js?v=20261220h2';
+import { getCurriculum } from './data.js?v=20261220i2';
+import { initChrome, esc } from './ui.js?v=20261220i2';
+import { renderPayments } from './payments.js?v=20261220i2';
 
 initChrome();
 renderPayments();

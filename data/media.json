@@ -1,5 +1,5 @@
 {
-  "_heroHelp": "Cover on the home page: plays a random music video from a random point (inside 'ranges', in seconds, which skip title cards and logos) for sceneSeconds, then cross-fades to a different video. 'video' is an id from the videos list below.",
+  "_heroHelp": "Cover on the home page: plays a random music video from a random point (inside 'ranges', in seconds, which skip title cards and logos) for sceneSeconds, then cross-fades to a different video. 'video' is an id from the videos list below. A scene can set its own 'seconds'.",
   "hero": {
     "sceneSeconds": 7,
     "poster": "media/video/hero/cover-reel-3.jpg",
@@ -64,10 +64,12 @@
         "video": "a-war-within-a-war",
         "ranges": [
           [
-            9,
-            38
+            35.2,
+            41.6
           ]
-        ]
+        ],
+        "seconds": 6,
+        "_note": "Only the soldiers-in-training footage. Rick does not want the crying soldier or the mother and child scenes on the cover."
       }
     ]
   },

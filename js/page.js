@@ -1,2 +1,2 @@
-import { initChrome } from './ui.js?v=20261220h2';
+import { initChrome } from './ui.js?v=20261220i2';
 initChrome();
