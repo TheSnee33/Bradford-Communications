@@ -1,6 +1,6 @@
-import { getMedia, getCurriculum, submitContact } from './data.js?v=20261220f';
-import { initChrome, esc } from './ui.js?v=20261220f';
-import { renderPayments } from './payments.js?v=20261220f';
+import { getMedia, getCurriculum, submitContact } from './data.js?v=20261220g2';
+import { initChrome, esc } from './ui.js?v=20261220g2';
+import { renderPayments } from './payments.js?v=20261220g2';
 
 const mediaPromise = getMedia();
 
@@ -55,17 +55,44 @@ async function initHeroVideo() {
   let inView = true;
   let fading = false;
 
+  // Remember which moments each visitor has already seen (in this browser),
+  // so a scene is picked as far as possible from anything shown before,
+  // including on earlier visits.
+  const SEEN_KEY = 'heroSeen';
+  let seen = {};
+  try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || '{}') || {}; } catch (e) { seen = {}; }
+  const remember = (i, t) => {
+    const id = scenes[i].video;
+    seen[id] = [...(seen[id] || []), Math.round(t)].slice(-40);
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(seen)); } catch (e) { /* private mode */ }
+  };
   const randomStart = (i) => {
     const ranges = scenes[i].ranges || [[0, LEN]];
-    const [a, b] = ranges[Math.floor(Math.random() * ranges.length)];
-    return a + Math.random() * Math.max(0, b - a - LEN);
+    const used = seen[scenes[i].video] || [];
+    let best = 0;
+    let bestGap = -1;
+    for (let k = 0; k < 24; k += 1) {
+      const [a, b] = ranges[Math.floor(Math.random() * ranges.length)];
+      const t = a + Math.random() * Math.max(0, b - a - LEN);
+      const gap = used.length ? Math.min(...used.map((u) => Math.abs(u - t))) : Infinity;
+      if (gap > bestGap) { best = t; bestGap = gap; }
+      if (gap === Infinity) break;
+    }
+    remember(i, best);
+    return best;
   };
-  // Go through every video once, in random order, before repeating any.
+
+  // Each round plays longer videos more often (they hold more footage),
+  // shuffled, and never the same video twice in a row.
+  const weight = (i) => {
+    const total = (scenes[i].ranges || []).reduce((n, [a, b]) => n + (b - a), 0);
+    return Math.min(3, Math.max(1, Math.round(total / 40)));
+  };
   let bag = [];
   const pickIndex = (not) => {
     if (scenes.length < 2) return 0;
     if (!bag.length) {
-      bag = scenes.map((_, k) => k);
+      scenes.forEach((_, k) => { for (let n = 0; n < weight(k); n += 1) bag.push(k); });
       for (let k = bag.length - 1; k > 0; k -= 1) {
         const j = Math.floor(Math.random() * (k + 1));
         [bag[k], bag[j]] = [bag[j], bag[k]];
@@ -75,6 +102,7 @@ async function initHeroVideo() {
     if (k < 0) k = 0;
     return bag.splice(k, 1)[0];
   };
+
   // Load scene i into a player, seeked to a random start.
   const cue = (video, i) => {
     const t = randomStart(i);
