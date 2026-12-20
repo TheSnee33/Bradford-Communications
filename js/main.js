@@ -1,10 +1,12 @@
 import { getMedia, getCurriculum, submitContact } from './data.js';
 import { initChrome, esc } from './ui.js';
+import { renderPayments } from './payments.js';
 
 initChrome();
 initHeroVideo();
 renderPortfolio();
 renderCurriculumTeaser();
+renderPayments();
 initContactForm();
 
 function initHeroVideo() {

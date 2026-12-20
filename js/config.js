@@ -14,6 +14,50 @@ export const SITE_CONFIG = {
   // Contact address used for the mailto fallback when Firebase is not set up.
   contactEmail: 'contact@bradfordcomm.com',
 
+  // Stripe payments (the "Pay online" section on the home page).
+  // Nothing here is secret: a publishable key (pk_live_... / pk_test_...) is
+  // meant to be public. NEVER paste a secret key (sk_...) into this file.
+  //
+  // Each item becomes a card. For each one, fill in EITHER:
+  //   paymentLink: a Stripe Payment Link URL (https://buy.stripe.com/...),
+  //                made in Stripe Dashboard > Payment Links, or
+  //   buyButtonId: a Stripe Buy Button id (buy_btn_...), made from a Payment
+  //                Link with "Buy button"; this one also needs publishableKey.
+  // An item with neither shows a disabled "Coming soon" button.
+  stripe: {
+    publishableKey: '',
+    items: [
+      {
+        title: 'Music production',
+        description: 'Recording, mixing and mastering of your track, ready for release.',
+        price: '',
+        paymentLink: '',
+        buyButtonId: '',
+      },
+      {
+        title: 'Music video & visuals',
+        description: 'A cinematic AI-assisted music video or visual package.',
+        price: '',
+        paymentLink: '',
+        buyButtonId: '',
+      },
+      {
+        title: 'AI training & classes',
+        description: 'A seat in the Synthetic Intelligence & Human Integration course or a workshop.',
+        price: '',
+        paymentLink: '',
+        buyButtonId: '',
+      },
+      {
+        title: 'Pay an invoice',
+        description: 'Already have a quote or invoice from us? Pay any amount securely here.',
+        price: 'Any amount',
+        paymentLink: '',
+        buyButtonId: '',
+      },
+    ],
+  },
+
   // Firebase web config. Leave as null to use the bundled JSON files in /data.
   // To switch on Firebase, paste the config object from
   // Firebase console > Project settings > Your apps > Web app, e.g.:
