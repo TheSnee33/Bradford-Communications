@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bradford Communications LLC | AI Music, Video &amp; Training</title>
-  <meta name="description" content="Bradford Communications LLC creates AI-powered music, music videos and visual media, and teaches the Synthetic Intelligence &amp; Human Integration curriculum.">
+  <title>Bradford Communications LLC | Audio Engineering, Music Video &amp; Web</title>
+  <meta name="description" content="Bradford Communications LLC: synthetic intelligence, human craft. Audio engineering, music videos and visuals, website development and training.">
   <link rel="canonical" href="https://www.bradfordcomm.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Bradford Communications LLC">
-  <meta property="og:description" content="AI-powered music, video and media production, plus hands-on AI training.">
+  <meta property="og:description" content="Synthetic intelligence, human craft: audio engineering, music videos and visuals, and website development.">
   <meta property="og:url" content="https://www.bradfordcomm.com/">
-  <meta property="og:image" content="https://www.bradfordcomm.com/media/video/hero/morning-mix.jpg">
+  <meta property="og:image" content="https://www.bradfordcomm.com/media/video/hero/cover-reel.jpg">
   <meta name="theme-color" content="#05070c">
   <link rel="icon" type="image/png" href="media/img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Saira+Condensed:wght@600;700&display=swap">
-  <link rel="stylesheet" href="css/site.css?v=20261220c">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Chakra+Petch:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/site.css?v=20261220d">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     (function () { try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
@@ -40,7 +40,7 @@
           <a href="#portfolio">Portfolio</a>
           <a href="#curriculum">Curriculum</a>
           <a href="#contact">Contact</a>
-          <a class="nav-cta" href="curriculum.html">Start Learning</a>
+          <a class="nav-cta" href="curriculum.html">The curriculum</a>
         </nav>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark mode">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -57,29 +57,42 @@
   </header>
 
   <main id="main">
-    <!-- Hero: rotates through clips from the music videos (list in data/media.json "hero") -->
+    <!-- Cover: one looping reel of every music video (data/media.json "heroReel") -->
     <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero-media" id="hero-media" aria-hidden="true">
-        <video class="is-on" autoplay muted playsinline preload="auto" poster="media/video/hero/morning-mix.jpg">
-          <source src="media/video/hero/morning-mix.mp4" type="video/mp4">
+      <div class="hero-media" aria-hidden="true">
+        <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="media/video/hero/cover-reel.jpg">
+          <source src="media/video/hero/cover-reel.mp4" type="video/mp4">
         </video>
       </div>
       <div class="container">
-        <h1 id="hero-title">Media &amp; sound, elevated by synthetic intelligence</h1>
-        <p class="lead">Bradford Communications produces AI-driven music, music videos and visual media, and teaches creators and teams to use the same tools with confidence.</p>
+        <p class="kicker">Bradford Communications LLC</p>
+        <h1 id="hero-title">Synthetic <span>intelligence</span></h1>
+        <p class="lead">Human talent, amplified by machine. We engineer sound, cut music videos and build websites, mixing real artistry with the sharpest modern tools.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#portfolio">Watch the work</a>
-          <a class="btn btn-ghost" href="curriculum.html">View the AI curriculum</a>
+          <a class="btn btn-ghost" href="#services">What we do</a>
         </div>
       </div>
       <div class="hero-bar">
         <div class="container">
-          <p class="now-showing" aria-live="off"><span class="lbl">Now showing</span> <b id="hero-title-now">Morning Mix</b> <span class="sub" id="hero-sub-now">Track 072</span></p>
-          <div class="hero-steps" id="hero-steps" role="group" aria-label="Choose a cover clip"></div>
+          <p class="now-showing"><span class="lbl">Now showing</span> <b id="hero-title-now">Morning Mix</b> <span class="sub" id="hero-sub-now">Track 072</span></p>
+          <div class="hero-steps" id="hero-steps" role="group" aria-label="Jump to a clip"></div>
           <button class="icon-btn hero-pause" id="hero-pause" type="button" aria-label="Pause background video">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
           </button>
         </div>
+      </div>
+    </section>
+
+    <!-- Synthetic intelligence statement -->
+    <section class="statement" aria-label="Our approach">
+      <div class="container statement-grid">
+        <p class="statement-big">Synthetic intelligence is where <em>human</em> creativity and <em>machine</em> precision meet.</p>
+        <ul class="pillars">
+          <li><b>Human</b><span>The ear, the story and the final call stay with people.</span></li>
+          <li><b>Machine</b><span>Smart tools handle the heavy lifting, faster and further.</span></li>
+          <li><b>Synthesis</b><span>Together they make work neither could make alone.</span></li>
+        </ul>
       </div>
     </section>
 
@@ -88,28 +101,28 @@
       <div class="container">
         <div class="section-head split">
           <h2 id="services-title">What we do</h2>
-          <p>From the first prompt to the final master, we combine generative AI with human craft.</p>
+          <p>From the first take to the final master, every project is shaped by hand and finished with care.</p>
         </div>
         <div class="grid-3">
           <article class="card">
-            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div>
-            <h3>Website architecture &amp; development</h3>
-            <p>Fast, modern websites planned, designed and built from the ground up, then hosted, secured and kept up to date.</p>
-          </article>
-          <article class="card">
             <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
             <h3>Audio engineering</h3>
-            <p>Recording, mixing and mastering, with AI-generated stems refined in Ableton and released through DistroKid.</p>
+            <p>Recording, mixing and mastering in Ableton, with releases delivered to every platform through DistroKid.</p>
           </article>
           <article class="card">
             <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/></svg></div>
             <h3>Music videos &amp; visuals</h3>
-            <p>Cinematic imagery and video built with Midjourney, Kling, Luma and Sora, then cut together for release.</p>
+            <p>Cinematic imagery and video, from concept and footage to the final cut, ready for release.</p>
+          </article>
+          <article class="card">
+            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div>
+            <h3>Website development</h3>
+            <p>Fast, modern websites planned, designed and built from the ground up, then hosted, secured and kept up to date.</p>
           </article>
           <article class="card">
             <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7l10-4 10 4-10 4z"/><path d="M6 9v5c0 1.7 2.7 3 6 3s6-1.3 6-3V9"/></svg></div>
-            <h3>AI training &amp; curriculum</h3>
-            <p>A 13-module course and masterclass slides covering models, media tools, ethics and the future of AI.</p>
+            <h3>Training &amp; curriculum</h3>
+            <p>Hands-on classes in today's media tools, AI included, from first steps to a finished release.</p>
           </article>
         </div>
       </div>
@@ -120,7 +133,7 @@
       <div class="container">
         <div class="section-head split">
           <h2 id="portfolio-title">Portfolio</h2>
-          <p>Recent music videos and tracks, written, produced and edited in-house. Press the corner button on any video to watch it widescreen.</p>
+          <p>Recent music videos and tracks, written, engineered and edited in-house. Press the corner button on any video to watch it widescreen.</p>
         </div>
 
         <h3 class="subhead">Music videos</h3>
@@ -131,19 +144,21 @@
       </div>
     </section>
 
-    <!-- Curriculum teaser -->
+    <!-- Curriculum overview -->
     <section class="section" id="curriculum" aria-labelledby="curriculum-title">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head split">
           <h2 id="curriculum-title">Synthetic Intelligence &amp; Human Integration</h2>
-          <p>Our 13-module curriculum moves from how neural networks work, through every stage of AI media production, to the ethical and philosophical questions ahead.</p>
+          <p>Our 13-module course, in three parts. Here is the overview; the full course is available to enrolled students.</p>
         </div>
         <div class="parts" id="curriculum-parts"><p class="loading">Loading curriculum…</p></div>
-        <div class="center mt-2"><a class="btn btn-primary" href="curriculum.html">Start learning now</a></div>
+        <div class="cta-row">
+          <a class="btn btn-ghost" href="curriculum.html">Learn more</a>
+          <a class="btn btn-primary" data-pay href="#contact">Get the full course</a>
+        </div>
       </div>
     </section>
 
-    <!-- Contact -->
     <section class="section section-contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div>
@@ -162,9 +177,10 @@
           <div class="field">
             <label for="cf-topic">Topic</label>
             <select id="cf-topic" name="topic">
-              <option>Music production</option>
+              <option>Audio engineering</option>
               <option>Music video / visuals</option>
-              <option>AI training or class</option>
+              <option>Training or class</option>
+              <option>Website</option>
               <option>Something else</option>
             </select>
           </div>
@@ -190,6 +206,6 @@
     </div>
   </footer>
 
-  <script type="module" src="js/main.js?v=20261220c"></script>
+  <script type="module" src="js/main.js?v=20261220d"></script>
 </body>
 </html>
