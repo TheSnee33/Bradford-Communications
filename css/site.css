@@ -410,3 +410,24 @@ body.theater-open { overflow: hidden; }
 /* Hide download controls where a browser still offers them */
 video::-internal-media-controls-download-button { display: none; }
 video, audio { -webkit-touch-callout: none; }
+
+/* ---------- Full course (owner copy) ---------- */
+.course { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 3.5rem; padding: 3.5rem 0 5rem; }
+.course-nav { position: sticky; top: 96px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; padding-right: 0.5rem; }
+.course-nav h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cyan); margin: 1.5rem 0 0.4rem; }
+.course-nav h2:first-child { margin-top: 0; }
+.course-nav ol { list-style: none; padding: 0; margin: 0; border-left: 1px solid var(--border); }
+.course-nav a { display: flex; gap: 0.6rem; padding: 0.45rem 0.75rem; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); font-size: 0.93rem; line-height: 1.35; }
+.course-nav a:hover { color: var(--text); text-decoration: none; }
+.course-nav a.active { color: var(--text); border-left-color: var(--cyan); font-weight: 600; }
+.course-nav .num { color: inherit; opacity: 0.7; min-width: 1.4rem; }
+.module { padding: 0 0 3.5rem; margin-bottom: 3.5rem; border-bottom: 1px solid var(--border); max-width: 74ch; }
+.module:last-child { border-bottom: 0; }
+.module .part-label { font-size: 0.9rem; font-weight: 600; color: var(--red); }
+.module h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-top: 0.3rem; text-transform: uppercase; }
+.module h2 .num { color: var(--cyan); margin-right: 0.45rem; }
+.module h3 { font-size: 1.35rem; margin-top: 2rem; color: var(--cyan); }
+.module p, .module li { font-size: 1.06rem; }
+.module ul { padding-left: 1.25rem; }
+.module li { margin-bottom: 0.6rem; }
+@media (max-width: 900px) { .course { grid-template-columns: 1fr; gap: 1.5rem; } .course-nav { position: static; max-height: none; background: var(--surface); padding: 1.25rem; } }
