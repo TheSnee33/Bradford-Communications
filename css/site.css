@@ -180,7 +180,8 @@ p { margin: 0 0 1em; }
   --cyan: #22e4ff; --cyan-strong: #00c2e0; --on-cyan: #001018; --red: #ff2d6f; --muted: #c9d6e8;
 }
 .hero-media { position: absolute; inset: 0; z-index: -3; }
-.hero-media video { width: 100%; height: 100%; object-fit: cover; }
+.hero-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.1s ease; }
+.hero-media video.is-on { opacity: 1; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -2;
   background:
@@ -215,13 +216,14 @@ p { margin: 0 0 1em; }
 .now-showing b { font-family: var(--font-display); font-size: 1.15rem; color: #fff; letter-spacing: 0.06em; text-transform: uppercase; }
 .now-showing .lbl { color: #ff2d6f; font-family: var(--font-display); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-shadow: 0 0 10px rgba(255, 45, 111, 0.7); }
 .now-showing .sub { overflow: hidden; text-overflow: ellipsis; }
-.hero-steps { display: flex; gap: 5px; }
-.hero-steps button { width: 30px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
+.hero-steps { display: flex; gap: 4px; }
+.hero-steps button { width: 18px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; align-items: center; }
 .hero-steps button i { display: block; height: 3px; background: rgba(255, 255, 255, 0.28); position: relative; overflow: hidden; }
 .hero-steps button i::after { content: ""; position: absolute; inset: 0; background: #22e4ff; box-shadow: 0 0 8px #22e4ff; transform: scaleX(var(--p, 0)); transform-origin: left; }
 .hero-pause { background: rgba(0, 0, 0, 0.45); border-color: rgba(34, 228, 255, 0.4); color: #fff; flex: none; }
+@media (prefers-reduced-motion: reduce) { .hero-media video { transition: none; } }
 @media (max-width: 640px) {
-  .hero-steps button { width: 18px; }
+  .hero-steps { display: none; }
   .now-showing .lbl, .now-showing .sub { display: none; }
   .now-showing b { overflow: hidden; text-overflow: ellipsis; }
 }

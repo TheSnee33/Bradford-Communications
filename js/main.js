@@ -1,6 +1,6 @@
-import { getMedia, getCurriculum, submitContact } from './data.js?v=20261220d';
-import { initChrome, esc } from './ui.js?v=20261220d';
-import { renderPayments } from './payments.js?v=20261220d';
+import { getMedia, getCurriculum, submitContact } from './data.js?v=20261220e';
+import { initChrome, esc } from './ui.js?v=20261220e';
+import { renderPayments } from './payments.js?v=20261220e';
 
 const mediaPromise = getMedia();
 
@@ -12,48 +12,105 @@ renderPayments();
 initContactForm();
 
 /**
- * Cover video: one looping reel made from a few seconds of every music video
- * (data/media.json "heroReel"). The bar at the bottom names the clip on
- * screen, jumps to a clip when its step is pressed, and pauses the reel.
+ * Cover video. data/media.json "heroReels" lists several reels, each made of
+ * short scenes from across all the music videos. A visitor gets a random reel
+ * starting at a random scene; when it ends, a different reel cross-fades in,
+ * so the cover keeps changing. The bar names the scene on screen, jumps to a
+ * scene when its step is pressed, and pauses the cover.
  */
 async function initHeroVideo() {
   const hero = document.getElementById('hero');
-  const video = document.getElementById('hero-video');
+  const first = document.getElementById('hero-video');
   const btn = document.getElementById('hero-pause');
   const stepsBox = document.getElementById('hero-steps');
   const nowTitle = document.getElementById('hero-title-now');
   const nowSub = document.getElementById('hero-sub-now');
-  if (!hero || !video || !btn) return;
+  if (!hero || !first || !btn) return;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pauseIcon = btn.innerHTML;
   const playIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>';
+
+  let reels = [];
+  try { reels = (await mediaPromise).heroReels || []; } catch (e) { /* fall back below */ }
+  if (!reels.length) reels = [{ src: 'media/video/hero/cover-reel-1.mp4', poster: 'media/video/hero/cover-reel-1.jpg', clips: [] }];
+
+  const second = document.createElement('video');
+  second.muted = true;
+  second.playsInline = true;
+  second.preload = 'auto';
+  second.setAttribute('muted', '');
+  second.setAttribute('playsinline', '');
+  first.after(second);
+  const players = [first, second];
+  let active = 0;
+  let reelIdx = Math.floor(Math.random() * reels.length);
+  let nextIdx = -1;
   let userPaused = reduce;
   let inView = true;
+  let steps = [];
+  let shown = -1;
+  let fading = false;
+
+  const pickOther = (i) => {
+    if (reels.length < 2) return i;
+    let j;
+    do { j = Math.floor(Math.random() * reels.length); } while (j === i);
+    return j;
+  };
+  const clipsOf = (i) => reels[i].clips || [];
+
+  const buildSteps = () => {
+    stepsBox.innerHTML = clipsOf(reelIdx).map((c, i) =>
+      `<button type="button" data-i="${i}" aria-label="Show ${esc(c.title)}"><i></i></button>`).join('');
+    steps = [...stepsBox.children];
+    shown = -1;
+  };
+
+  const load = (video, i) => {
+    video.poster = reels[i].poster || '';
+    video.src = reels[i].src;
+    video.load();
+  };
 
   const sync = () => {
     const paused = userPaused || !inView;
     hero.classList.toggle('paused', userPaused);
     btn.innerHTML = userPaused ? playIcon : pauseIcon;
     btn.setAttribute('aria-label', userPaused ? 'Play background video' : 'Pause background video');
-    if (paused) video.pause(); else video.play().catch(() => {});
+    const v = players[active];
+    if (paused) v.pause(); else v.play().catch(() => {});
   };
-  btn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
-  new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; sync(); }).observe(hero);
-  sync();
 
-  let clips = [];
-  try { clips = (await mediaPromise).heroReel?.clips || []; } catch (e) { /* reel still plays */ }
-  if (!clips.length) return;
+  // Preload the next reel in the hidden player, then fade to it near the end.
+  const prepareNext = () => {
+    nextIdx = pickOther(reelIdx);
+    if (nextIdx !== reelIdx) load(players[1 - active], nextIdx);
+  };
+  const swap = () => {
+    if (fading) return;
+    const cur = players[active];
+    if (nextIdx === reelIdx || nextIdx < 0) { cur.currentTime = 0; return; }
+    fading = true;
+    const nxt = players[1 - active];
+    nxt.currentTime = 0;
+    nxt.play().catch(() => {});
+    nxt.classList.add('is-on');
+    cur.classList.remove('is-on');
+    active = 1 - active;
+    reelIdx = nextIdx;
+    buildSteps();
+    setTimeout(() => { cur.pause(); fading = false; prepareNext(); }, 1200);
+  };
 
-  stepsBox.innerHTML = clips.map((c, i) =>
-    `<button type="button" data-i="${i}" aria-label="Show ${esc(c.title)}"><i></i></button>`).join('');
-  const steps = [...stepsBox.children];
-  let shown = -1;
   const update = () => {
-    const t = video.currentTime;
+    const v = players[active];
+    const clips = clipsOf(reelIdx);
+    if (v.duration && v.duration - v.currentTime < 0.9 && !v.paused) swap();
+    if (!clips.length) return;
+    const t = v.currentTime;
     let i = 0;
     clips.forEach((c, k) => { if (t + 0.3 >= c.start) i = k; });
-    const end = clips[i + 1]?.start ?? (video.duration || clips[i].start + 4);
+    const end = clips[i + 1]?.start ?? (v.duration || clips[i].start + 4);
     const pct = Math.min(1, Math.max(0, (t - clips[i].start) / (end - clips[i].start)));
     steps.forEach((s, k) => s.firstChild.style.setProperty('--p', k < i ? 1 : k === i ? pct : 0));
     if (i !== shown) {
@@ -64,13 +121,26 @@ async function initHeroVideo() {
     }
   };
   const tick = () => { update(); requestAnimationFrame(tick); };
-  requestAnimationFrame(tick);
+
+  players.forEach((v) => v.addEventListener('ended', () => { if (v === players[active]) swap(); }));
   stepsBox.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-i]');
     if (!b) return;
-    video.currentTime = clips[Number(b.dataset.i)].start + 0.3;
+    players[active].currentTime = clipsOf(reelIdx)[Number(b.dataset.i)].start + 0.3;
     update();
   });
+  btn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+  new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; sync(); }).observe(hero);
+
+  // Start on a random reel at a random scene.
+  const clips = clipsOf(reelIdx);
+  const startAt = clips.length ? clips[Math.floor(Math.random() * clips.length)].start + 0.3 : 0;
+  first.addEventListener('loadedmetadata', () => { first.currentTime = startAt; }, { once: true });
+  load(first, reelIdx);
+  buildSteps();
+  sync();
+  prepareNext();
+  requestAnimationFrame(tick);
 }
 
 async function renderPortfolio() {
