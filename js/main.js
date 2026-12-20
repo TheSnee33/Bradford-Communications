@@ -1,6 +1,6 @@
-import { getMedia, getCurriculum, submitContact } from './data.js?v=20261220g2';
-import { initChrome, esc } from './ui.js?v=20261220g2';
-import { renderPayments } from './payments.js?v=20261220g2';
+import { getMedia, getCurriculum, submitContact } from './data.js?v=20261220h2';
+import { initChrome, esc } from './ui.js?v=20261220h2';
+import { renderPayments } from './payments.js?v=20261220h2';
 
 const mediaPromise = getMedia();
 
@@ -82,25 +82,33 @@ async function initHeroVideo() {
     return best;
   };
 
-  // Each round plays longer videos more often (they hold more footage),
-  // shuffled, and never the same video twice in a row.
-  const weight = (i) => {
-    const total = (scenes[i].ranges || []).reduce((n, [a, b]) => n + (b - a), 0);
-    return Math.min(3, Math.max(1, Math.round(total / 40)));
-  };
+  // Each round plays every video once, shuffled. Videos that look alike
+  // (same "group" in data/media.json, e.g. the two DJ videos) never play back
+  // to back, and a visit never opens on the video the last visit opened on.
+  const group = (i) => scenes[i].group || scenes[i].video;
+  let lastFirst = null;
+  try { lastFirst = localStorage.getItem('heroFirst'); } catch (e) { /* ignore */ }
   let bag = [];
-  const pickIndex = (not) => {
-    if (scenes.length < 2) return 0;
-    if (!bag.length) {
-      scenes.forEach((_, k) => { for (let n = 0; n < weight(k); n += 1) bag.push(k); });
-      for (let k = bag.length - 1; k > 0; k -= 1) {
+  let prev = -1;
+  const fillBag = () => {
+    const ids = scenes.map((_, k) => k);
+    for (let tries = 0; tries < 50; tries += 1) {
+      for (let k = ids.length - 1; k > 0; k -= 1) {
         const j = Math.floor(Math.random() * (k + 1));
-        [bag[k], bag[j]] = [bag[j], bag[k]];
+        [ids[k], ids[j]] = [ids[j], ids[k]];
       }
+      const seq = prev >= 0 ? [prev, ...ids] : ids;
+      const ok = seq.every((x, k) => k === 0 || group(x) !== group(seq[k - 1]))
+        && (prev >= 0 || scenes[ids[0]].video !== lastFirst);
+      if (ok) break;
     }
-    let k = bag.findIndex((x) => x !== not);
-    if (k < 0) k = 0;
-    return bag.splice(k, 1)[0];
+    bag = ids;
+  };
+  const pickIndex = () => {
+    if (scenes.length < 2) return 0;
+    if (!bag.length) fillBag();
+    prev = bag.shift();
+    return prev;
   };
 
   // Load scene i into a player, seeked to a random start.
@@ -146,7 +154,7 @@ async function initHeroVideo() {
     setTimeout(() => {
       old.pause();
       fading = false;
-      next = cue(old, pickIndex(cur.i));
+      next = cue(old, pickIndex());
     }, 1200);
     return true;
   };
@@ -172,11 +180,12 @@ async function initHeroVideo() {
   btn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
   new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; sync(); }).observe(hero);
 
-  cur = cue(first, pickIndex(-1));
+  cur = cue(first, pickIndex());
+  try { localStorage.setItem('heroFirst', scenes[cur.i].video); } catch (e) { /* ignore */ }
   label();
   sync();
   first.addEventListener('seeked', () => sync(), { once: true });
-  next = cue(second, pickIndex(cur.i));
+  next = cue(second, pickIndex());
   requestAnimationFrame(tick);
 }
 

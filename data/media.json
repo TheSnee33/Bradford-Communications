@@ -11,7 +11,8 @@
             8,
             285
           ]
-        ]
+        ],
+        "group": "dj"
       },
       {
         "video": "no-ai-cheating-remix",
@@ -20,7 +21,8 @@
             8,
             266
           ]
-        ]
+        ],
+        "group": "dj"
       },
       {
         "video": "high-voltage-vision",
@@ -41,7 +43,7 @@
         ]
       },
       {
-        "video": "lead-with-your-heart",
+        "video": "lead-with-your-heart-video",
         "ranges": [
           [
             0,
