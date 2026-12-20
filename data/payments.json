@@ -1,6 +1,6 @@
 {
   "_help": "Stripe settings for the Pay button in the top-right header. Put a Stripe Payment Link (https://buy.stripe.com/...) in paymentLink. Leave it empty and the button shows 'coming soon'. NEVER put a Stripe secret key (sk_...) in this file.",
   "label": "Pay",
-  "paymentLink": "https://buy.stripe.com/test_fZu5kwbLbcHS1bc2Zze7m05",
-  "_mode": "TEST (sandbox) link: only Stripe test cards work, e.g. 4242 4242 4242 4242. Swap for the live buy.stripe.com link after the Stripe account is activated."
+  "paymentLink": "https://buy.stripe.com/5kQ28j3aA2D53wQ1Rx1RC05",
+  "_mode": "LIVE link (real charges). Sandbox test link for reference: https://buy.stripe.com/test_fZu5kwbLbcHS1bc2Zze7m05"
 }
