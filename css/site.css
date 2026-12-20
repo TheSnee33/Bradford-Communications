@@ -192,8 +192,9 @@ p { margin: 0 0 1em; }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    linear-gradient(rgba(34, 228, 255, 0.055) 1px, transparent 1px) 0 0 / 64px 64px,
-    linear-gradient(90deg, rgba(34, 228, 255, 0.055) 1px, transparent 1px) 0 0 / 64px 64px;
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px),
+    linear-gradient(rgba(34, 228, 255, 0.06) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(34, 228, 255, 0.06) 1px, transparent 1px) 0 0 / 56px 56px;
 }
 .hero h1 {
   font-size: clamp(2.3rem, 10vw, 8rem); line-height: 0.9; text-transform: uppercase;
