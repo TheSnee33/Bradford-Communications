@@ -2,5 +2,7 @@
   "_help": "Stripe settings for the Pay button in the top-right header. Put a Stripe Payment Link (https://buy.stripe.com/...) in paymentLink. Leave it empty and the button shows 'coming soon'. NEVER put a Stripe secret key (sk_...) in this file.",
   "label": "Pay",
   "paymentLink": "https://buy.stripe.com/5kQ28j3aA2D53wQ1Rx1RC05",
-  "_mode": "LIVE link (real charges). Sandbox test link for reference: https://buy.stripe.com/test_fZu5kwbLbcHS1bc2Zze7m05"
+  "_mode": "LIVE link (real charges). Sandbox test link for reference: https://buy.stripe.com/test_fZu5kwbLbcHS1bc2Zze7m05",
+  "courseLink": "https://buy.stripe.com/7sY9AL26wgtV0kE53J1RC06",
+  "_courseHelp": "Fixed $99.99 full-course checkout for the 'Get the full course' buttons. Stripe sends buyers to course-access-826a6350.html after paying. The header Pay button keeps paymentLink (customer chooses amount)."
 }

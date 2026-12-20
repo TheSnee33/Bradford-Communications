@@ -1,6 +1,6 @@
-import { getMedia, getCurriculum, submitContact } from './data.js?v=20261220i2';
-import { initChrome, esc } from './ui.js?v=20261220i2';
-import { renderPayments } from './payments.js?v=20261220i2';
+import { getMedia, getCurriculum, submitContact } from './data.js?v=20261220k';
+import { initChrome, esc } from './ui.js?v=20261220k';
+import { renderPayments } from './payments.js?v=20261220k';
 
 const mediaPromise = getMedia();
 

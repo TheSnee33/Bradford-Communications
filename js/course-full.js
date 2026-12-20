@@ -1,6 +1,6 @@
 // Owner-only full course view (unlisted page).
-import { getCurriculum } from './data.js?v=20261220i2';
-import { initChrome, esc } from './ui.js?v=20261220i2';
+import { getCurriculum } from './data.js?v=20261220k';
+import { initChrome, esc } from './ui.js?v=20261220k';
 
 initChrome();
 render();

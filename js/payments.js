@@ -22,9 +22,14 @@ export async function renderPayments() {
       btn.rel = 'noopener';
       btn.removeAttribute('aria-disabled');
       btn.title = 'Pay securely with Stripe';
-      // "Get the full course" buttons use the same payment link.
+    }
+    // "Get the full course" buttons use the fixed-price course checkout
+    // (courseLink), falling back to the general payment link.
+    const course = (settings.courseLink || '').trim();
+    const courseHref = /^https:\/\//.test(course) ? course : link;
+    if (/^https:\/\//.test(courseHref)) {
       document.querySelectorAll('[data-pay]').forEach((a) => {
-        a.href = link;
+        a.href = courseHref;
         a.target = '_blank';
         a.rel = 'noopener';
       });
