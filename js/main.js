@@ -1,6 +1,6 @@
 import { getMedia, getCurriculum, submitContact } from './data.js';
 import { initChrome, esc } from './ui.js';
-import { renderPayments } from './payments.js';
+import { renderPayments } from './payments.js?v=20261220b';
 
 initChrome();
 initHeroVideo();

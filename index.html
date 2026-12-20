@@ -13,7 +13,7 @@
   <meta property="og:image" content="https://www.bradfordcomm.com/media/img/hero-poster.jpg">
   <meta name="theme-color" content="#05070c">
   <link rel="icon" type="image/png" href="media/img/favicon.png">
-  <link rel="stylesheet" href="css/site.css?v=20261220a">
+  <link rel="stylesheet" href="css/site.css?v=20261220b">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     (function () { try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
@@ -36,13 +36,16 @@
           <a href="#services">Services</a>
           <a href="#portfolio">Portfolio</a>
           <a href="#curriculum">Curriculum</a>
-          <a href="#payments">Pay</a>
           <a href="#contact">Contact</a>
           <a class="nav-cta" href="curriculum.html">Start Learning</a>
         </nav>
         <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark mode">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
+        <a class="pay-btn" id="pay-btn" href="#" aria-disabled="true" title="Online payments coming soon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          <span>Pay</span>
+        </a>
         <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         </button>
@@ -135,19 +138,6 @@
       </div>
     </section>
 
-    <!-- Payments (Stripe) -->
-    <section class="section" id="payments" aria-labelledby="payments-title">
-      <div class="container">
-        <div class="section-head">
-          <div class="circuit-rule"></div>
-          <h2 id="payments-title">Pay online</h2>
-          <p>Book a service or pay an invoice securely by card, Apple Pay or Google Pay. Payments are processed by Stripe; your card details never touch our site.</p>
-        </div>
-        <div class="grid-3 pay-grid" id="payment-grid"></div>
-        <p class="pay-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Secure checkout powered by Stripe. Questions about a payment? <a href="#contact">Contact us</a>.</span></p>
-      </div>
-    </section>
-
     <!-- Contact -->
     <section class="section section-alt" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
@@ -189,12 +179,11 @@
       <nav aria-label="Footer">
         <a href="#portfolio">Portfolio</a>
         <a href="curriculum.html">Curriculum</a>
-        <a href="#payments">Pay online</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
   </footer>
 
-  <script type="module" src="js/main.js?v=20261220a"></script>
+  <script type="module" src="js/main.js?v=20261220b"></script>
 </body>
 </html>
