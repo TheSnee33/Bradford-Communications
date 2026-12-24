@@ -54,6 +54,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 

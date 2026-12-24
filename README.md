@@ -78,3 +78,11 @@ workflow**.
 
 Until `firebase` is set, the site reads the bundled JSON and the contact form
 opens the visitor's email app addressed to `contact@bradfordcomm.com`.
+
+## Locked course and admin portal
+
+- `course.php` (served at `/course-access-826a6350.html`) shows lessons only to signed-in students and admins. `admin/` is the owner portal and `book.php` is the intro session booking page. Shared code is in `app/`.
+- Full lessons live in `course-content/curriculum.json` here and in `~/bradford-private/curriculum.json` on BlueHost. **Never upload `course-content/` to `public_html`.** `data/curriculum.json` holds titles and summaries only; the Approve page writes both from one update.
+- `~/bradford-private` (outside `public_html`) also holds `config.json` (`{"admins": ["..."]}`), the SQLite database and the Stripe key entered in the portal.
+- Admin password setup or recovery: put `admin-setup.json` (`[{"hash": "<sha256 of a random token>", "email": "...", "expires": <unix time>}]`) in `~/bradford-private`, then open `/admin/?setup=<token>`.
+- Stripe should send course buyers to `https://www.bradfordcomm.com/course-access-826a6350.html?session_id={CHECKOUT_SESSION_ID}` so they can be let in automatically.
