@@ -1,58 +1,25 @@
 <?php
-/** Rick's admin portal: curriculum, payments, students, appointments, settings. */
+/** Rick's admin portal: curriculum, payments, customers, appointments, settings. */
 require __DIR__ . '/../app/core.php';
 require __DIR__ . '/../app/layout.php';
+require __DIR__ . '/../app/auth.php';
 
-const TABS = ['home' => 'Overview', 'curriculum' => 'Curriculum', 'payments' => 'Payments', 'students' => 'Students', 'appointments' => 'Appointments', 'settings' => 'Settings'];
+const TABS = ['home' => 'Overview', 'curriculum' => 'Curriculum', 'payments' => 'Payments', 'students' => 'Customers', 'appointments' => 'Appointments', 'settings' => 'Settings'];
+const ICONS = [
+  'home' => '<path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/>',
+  'curriculum' => '<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
+  'payments' => '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+  'students' => '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 15c2.5.7 4 2.5 4 6"/>',
+  'appointments' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  'settings' => '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+];
 const DAYS = [1 => 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 $do = $_SERVER['REQUEST_METHOD'] === 'POST' ? field('do') : '';
 $me = current_user('admin');
 $error = null;
 
-/* ---------- Signed out: sign in, or choose a password from a one-time link ---------- */
-
-if (!$me || isset($_GET['setup'])) {
-  $setup = field('setup', 100, $_REQUEST);
-  $t = $setup !== '' ? find_token($setup, 'admin') : null;
-  if ($t && $do === 'setup') {
-    $error = password_problem(field('p1', 200), field('p2', 200));
-    if (!$error) {
-      set_password($t['email'], 'admin', field('p1', 200));
-      q('DELETE FROM tokens WHERE hash = ?', [$t['hash']]);
-      start_session($t['email'], 'admin');
-      redirect('/admin/');
-    }
-  } elseif ($setup !== '' && !$t) {
-    $error = 'This setup link has expired or was already used.';
-  } elseif ($do === 'signin') {
-    $error = sign_in(norm_email(field('email', 200)), field('password', 200), 'admin');
-    if (!$error) redirect('/admin/');
-  }
-  page_top('Admin sign-in');
-  echo '<div class="container narrow">';
-  if ($t) { ?>
-      <h1>Set your admin password</h1>
-      <p>This is for <strong><?= h($t['email']) ?></strong>. After this, sign in at bradfordcomm.com/admin with that email and password.</p>
-      <?= notice($error) ?>
-      <form class="form" method="post" action="/admin/">
-        <input type="hidden" name="setup" value="<?= h($setup) ?>">
-        <input type="hidden" name="email" value="<?= h($t['email']) ?>" autocomplete="username">
-        <?= password_fields() ?>
-        <div><button class="btn btn-primary" name="do" value="setup">Save and open the portal</button></div>
-      </form>
-  <?php } else { ?>
-      <h1>Admin portal</h1>
-      <?= notice($error) ?>
-      <form class="form" method="post" action="/admin/">
-        <?= sign_in_fields(norm_email(field('email', 200))) ?>
-        <div><button class="btn btn-primary" name="do" value="signin">Sign in</button></div>
-      </form>
-  <?php }
-  echo '</div>';
-  page_bottom();
-  exit;
-}
+if (!$me) auth_page('admin');
 
 /* ---------- Actions ---------- */
 
@@ -68,24 +35,28 @@ if ($do !== '') {
     case 'signout':
       end_session('admin');
       redirect('/admin/');
-    case 'invite':
+    case 'invite': case 'resetlink':
       if (!filter_var($email, FILTER_VALIDATE_EMAIL)) { $error = 'Enter a valid email.'; break; }
-      q("INSERT INTO users (email, role, name, source, created) VALUES (?, 'student', ?, 'Invited', ?)
-         ON CONFLICT (email, role) DO UPDATE SET active = 1", [$email, field('name', 100), time()]);
+      $grants = $do === 'invite';
+      if ($grants) q("INSERT INTO users (email, role, name, source, created) VALUES (?, 'student', ?, 'Invited', ?) ON CONFLICT (email, role) DO NOTHING", [$email, field('name', 100), time()]);
+      elseif (!q("SELECT 1 FROM users WHERE email = ? AND role = 'student'", [$email])->fetchColumn()) { $error = 'There is no customer account for that email.'; break; }
       q('DELETE FROM requests WHERE email = ?', [$email]);
-      $link = ['email' => $email, 'url' => SITE_URL . COURSE_URL . '?invite=' . make_token($email, 'student', 14)];
+      $link = ['email' => $email, 'grants' => $grants, 'url' => SITE_URL . HOME['student'] . '?invite=' . make_token($email, 'student', 14, $grants)];
       break;
     case 'dismiss':
       q('DELETE FROM requests WHERE email = ?', [$email]);
       $done = 'Request removed.';
       break;
-    case 'block': case 'unblock':
-      q("UPDATE users SET active = ? WHERE email = ? AND role = 'student'", [$do === 'unblock' ? 1 : 0, $email]);
-      if ($do === 'block') {
-        q("DELETE FROM sessions WHERE email = ? AND role = 'student'", [$email]);
-        q("DELETE FROM tokens WHERE email = ? AND role = 'student'", [$email]);
-      }
-      $done = $do === 'block' ? 'Access turned off.' : 'Access turned back on.';
+    case 'grant': case 'revoke':
+      q("UPDATE users SET enrolled = ? WHERE email = ? AND role = 'student'", [(int) ($do === 'grant'), $email]);
+      if ($do === 'grant') q('DELETE FROM requests WHERE email = ?', [$email]);
+      else q("DELETE FROM tokens WHERE email = ? AND role = 'student'", [$email]);
+      $done = $do === 'grant' ? 'The course is on for this customer.' : 'The course is off for this customer.';
+      break;
+    case 'cleartwostep':
+      q("UPDATE users SET secret = '', recovery = '[]' WHERE email = ? AND role = 'student'", [$email]);
+      q("DELETE FROM sessions WHERE email = ? AND role = 'student'", [$email]);
+      $done = 'Two-step was reset. They will set it up again after their password.';
       break;
     case 'cancel':
       q("UPDATE bookings SET status = 'cancelled' WHERE id = ?", [(int) field('id')]);
@@ -131,16 +102,8 @@ if ($do !== '') {
       save_setting('stripe_key', '');
       $done = 'Stripe is disconnected.';
       break;
-    case 'password':
-      $u = q("SELECT pass FROM users WHERE email = ? AND role = 'admin'", [$me['email']])->fetch();
-      if (!allowed('login-admin', $me['email'], 8, 900)) $error = 'Too many tries. Please wait 15 minutes.';
-      elseif (!password_verify(field('current', 200), $u['pass'])) { attempt('login-admin', $me['email']); $error = 'Your current password is not right.'; }
-      else $error = password_problem(field('p1', 200), field('p2', 200));
-      if ($error) break;
-      set_password($me['email'], 'admin', field('p1', 200));
-      start_session($me['email'], 'admin');
-      $done = 'Password changed. Other devices have been signed out.';
-      break;
+    default:
+      [$error, $done] = security_actions($me, $do);
   }
   if ($done) redirect('/admin/?tab=' . $tab . '&saved=' . rawurlencode($done));
 }
@@ -156,12 +119,19 @@ $requests = q('SELECT * FROM requests ORDER BY created DESC')->fetchAll();
 $course = course();
 
 $nav = '';
-foreach (TABS as $k => $label) $nav .= '<a href="/admin/?tab=' . $k . '"' . ($k === $tab ? ' aria-current="page"' : '') . '>' . $label . '</a>';
-page_top(TABS[$tab] . ' · Admin', $nav);
+$waiting = count($requests);
+foreach (TABS as $k => $label) {
+  $nav .= '<a href="/admin/?tab=' . $k . '"' . ($k === $tab ? ' aria-current="page"' : '') . '><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    . ICONS[$k] . '</svg><span>' . $label . '</span>' . ($k === 'students' && $waiting ? '<b class="count">' . $waiting . '</b>' : '') . '</a>';
+}
+$first = strtok($me['name'], ' ') ?: 'Rick';
+$hour = (int) (new DateTimeImmutable('now', tz()))->format('G');
+page_top(TABS[$tab] . ' · Admin', $nav, true);
 ?>
-    <div class="container admin">
+    <div class="shell"><nav class="side" aria-label="Admin"><?= $nav ?><a class="side-out" href="/" target="_blank">View website</a></nav>
+    <div class="shell-main admin">
       <div class="admin-head">
-        <h1><?= TABS[$tab] ?></h1>
+        <h1><?= $tab === 'home' ? 'Good ' . ($hour < 12 ? 'morning' : ($hour < 18 ? 'afternoon' : 'evening')) . ', ' . h($first) : TABS[$tab] ?></h1>
         <form method="post" class="signed-in"><?= $csrf ?><span><?= h($me['email']) ?></span><button class="btn btn-ghost" name="do" value="signout">Sign out</button></form>
       </div>
       <?= notice($error) . notice(field('saved', 200, $_GET) ?: null, 'ok') ?>
@@ -199,26 +169,32 @@ function stripe_connect_form(string $csrf): void { ?>
 <?php }
 
 if ($tab === 'home'):
-  $students = (int) q("SELECT COUNT(*) FROM users WHERE role = 'student' AND active = 1")->fetchColumn(); ?>
+  $enrolled = (int) q("SELECT COUNT(*) FROM users WHERE role = 'student' AND enrolled = 1")->fetchColumn();
+  $recent = q("SELECT * FROM users WHERE role = 'student' ORDER BY created DESC LIMIT 5")->fetchAll();
+  $todo = [
+    ['Create your admin account with two-step sign-in', true, ''],
+    ['Connect Stripe to see payments and let buyers in automatically', $stripeOn, 'payments'],
+    ['Add your Google Meet link and hours, then open bookings', (bool) setting('bookings_open'), 'settings'],
+  ]; ?>
       <div class="tiles">
         <a class="tile" href="?tab=appointments"><b><?= count($upcoming) ?></b><span>Upcoming appointments</span></a>
-        <a class="tile" href="?tab=students"><b><?= $students ?></b><span>Students with access</span></a>
-        <a class="tile" href="?tab=students"><b><?= count($requests) ?></b><span>Access requests waiting</span></a>
-        <a class="tile" href="?tab=curriculum"><b><?= count($course['modules'] ?? []) ?></b><span>Lessons, all locked</span></a>
+        <a class="tile" href="?tab=students"><b><?= $enrolled ?></b><span>Customers with the course</span></a>
+        <a class="tile <?= $waiting ? 'hot' : '' ?>" href="?tab=students"><b><?= $waiting ?></b><span>Requests waiting for you</span></a>
+        <a class="tile" href="?tab=curriculum"><b><?= count($course['modules'] ?? []) ?></b><span>Lessons, locked to customers</span></a>
       </div>
-      <?php if (!$stripeOn || !setting('bookings_open')): ?>
-      <div class="panel"><h2>Finish setting up</h2><ul class="todo">
-        <?php if (!$stripeOn): ?><li><a href="?tab=payments">Connect Stripe</a> to see payments and let buyers in automatically.</li><?php endif ?>
-        <?php if (!setting('bookings_open')): ?><li><a href="?tab=settings">Add your Meet link and hours</a>, then open bookings.</li><?php endif ?>
-      </ul></div><?php endif ?>
+      <?php if (array_filter($todo, fn($t) => !$t[1])): ?>
+      <div class="panel"><h2>Finish setting up</h2><ul class="todo"><?php foreach ($todo as [$text, $is, $to]): ?>
+        <li class="<?= $is ? 'done' : '' ?>"><i aria-hidden="true"><?= $is ? '✓' : '' ?></i><?= $is ? '<span>' . $text . '<span class="visually-hidden"> (done)</span></span>' : '<a href="?tab=' . $to . '">' . $text . '</a>' ?></li><?php endforeach ?></ul></div>
+      <?php endif ?>
       <h2>Next appointments</h2>
       <?php $upcoming ? appointment_rows(array_slice($upcoming, 0, 5), $person, $csrf) : print('<p class="empty">Nothing booked yet.</p>') ?>
+      <h2>Newest customers</h2>
+      <?php if (!$recent): ?><p class="empty">No customer accounts yet.</p><?php else: ?><div class="table-wrap"><table><tbody><?php foreach ($recent as $s): ?>
+        <tr><td><?= $person($s['name'], $s['email']) ?></td><td><?= h($s['phone']) ?></td><td><?= $s['enrolled'] ? $badge('Has the course', 'good') : $badge('No course yet', 'off') ?></td><td class="num"><?= h(local_time($s['created'], 'M j, Y')) ?></td></tr><?php endforeach ?></tbody></table></div><?php endif ?>
 
 <?php elseif ($tab === 'curriculum'): ?>
       <p class="sub"><?= h($course['edition'] ?? '') ?>, last updated <?= h($course['updated'] ?? 'unknown') ?>. Only you and enrolled students can open these lessons. Weekly changes arrive by email for your approval.</p>
-    </div>
-    <?= course_view() ?>
-    <div>
+      <?= course_view() ?>
 
 <?php elseif ($tab === 'payments'):
   if (!$stripeOn) stripe_connect_form($csrf);
@@ -252,29 +228,38 @@ if ($tab === 'home'):
   } ?>
 
 <?php elseif ($tab === 'students'):
-  if ($link): $body = "Hi,\n\nThank you for enrolling. Open your personal link to choose a password and start the course:\n\n{$link['url']}\n\nThe link works once and expires in 14 days.\n\nBradford Communications"; ?>
+  if ($link): $body = $link['grants']
+      ? "Hi,\n\nThank you for enrolling. Open your personal link to start the course:\n\n{$link['url']}\n\nThe link works once and expires in 14 days.\n\nBradford Communications"
+      : "Hi,\n\nUse this link to choose a new password:\n\n{$link['url']}\n\nThe link works once and expires in 14 days.\n\nBradford Communications"; ?>
       <div class="panel good"><h2>Send this link to <?= h($link['email']) ?></h2>
-        <p>It works once, expires in 14 days, and lets them choose a password. It is shown only now.</p>
+        <p><?= $link['grants'] ? 'It opens the course for them once they sign in or create an account.' : 'It lets them choose a new password.' ?> It works once, expires in 14 days, and is shown only now.</p>
         <p><input class="copy" readonly value="<?= h($link['url']) ?>" aria-label="Personal link" data-select></p>
-        <a class="btn btn-primary" href="mailto:<?= h($link['email']) ?>?<?= h(http_build_query(['subject' => 'Your course access', 'body' => $body], '', '&', PHP_QUERY_RFC3986)) ?>">Write the email</a></div>
+        <a class="btn btn-primary" href="mailto:<?= h($link['email']) ?>?<?= h(http_build_query(['subject' => $link['grants'] ? 'Your course access' : 'Your new password link', 'body' => $body], '', '&', PHP_QUERY_RFC3986)) ?>">Write the email</a></div>
   <?php endif;
   if ($requests): ?>
-      <h2>Waiting for access</h2>
-      <p class="sub">These people say they paid. Check <a href="?tab=payments">Payments</a> for their email before you approve.</p>
-      <div class="table-wrap"><table><tbody><?php foreach ($requests as $r): ?><tr>
-        <td><?= $person($r['name'], $r['email']) ?></td><td><?= h(local_time($r['created'])) ?></td>
+      <h2>Waiting for you</h2>
+      <p class="sub">Customers type their own email, and it is not checked. Find the payment under <a href="?tab=payments">Payments</a> first. If you do not know the person, send the link to the email on the payment, because only its owner can open it.</p>
+      <div class="table-wrap"><table><tbody><?php foreach ($requests as $r): $pay = $r['kind'] === 'access'; $to = $pay && $r['paid_with'] !== '' ? $r['paid_with'] : $r['email']; ?><tr>
+        <td><?= $person($r['name'], $r['email']) ?></td><td><?= $pay ? 'Says they paid' . ($r['paid_with'] !== '' ? ' as<br>' . h($r['paid_with']) : '') : 'Cannot sign in' ?></td><td><?= h(local_time($r['created'], 'M j, g:i A')) ?></td>
         <td class="actions"><form method="post"><?= $csrf ?><input type="hidden" name="email" value="<?= h($r['email']) ?>"><input type="hidden" name="name" value="<?= h($r['name']) ?>">
-          <button class="btn btn-primary" name="do" value="invite">Approve</button> <button class="link-btn" name="do" value="dismiss">Dismiss</button></form></td></tr><?php endforeach ?></tbody></table></div>
+          <?php if ($pay): ?><button class="btn btn-primary" name="do" value="grant">Give the course</button>
+          <?php else: ?><button class="btn btn-primary" name="do" value="resetlink">Password link</button> <button class="btn btn-ghost" name="do" value="cleartwostep">Reset two-step</button><?php endif ?>
+          <button class="link-btn" name="do" value="dismiss">Dismiss</button></form></td></tr><?php endforeach ?></tbody></table></div>
   <?php endif; $list = q("SELECT * FROM users WHERE role = 'student' ORDER BY created DESC")->fetchAll(); ?>
-      <h2>Students</h2>
-      <?php if (!$list): ?><p class="empty">No students yet.</p><?php else: ?>
-      <div class="table-wrap"><table><thead><tr><th>Student</th><th>Since</th><th>How</th><th>Status</th><th></th></tr></thead><tbody><?php foreach ($list as $s): ?><tr>
-        <td><?= $person($s['name'], $s['email']) ?></td><td><?= h(local_time($s['created'], 'M j, Y')) ?></td><td><?= h($s['source']) ?></td>
-        <td><?= !$s['active'] ? $badge('Off', 'off') : ($s['pass'] === '' ? $badge('Invited', 'warn') : $badge('Active', 'good')) ?></td>
+      <h2>Customers</h2>
+      <?php if (!$list): ?><p class="empty">No customer accounts yet. People create one at <a href="/account/" target="_blank">bradfordcomm.com/account</a>.</p><?php else: ?>
+      <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Joined</th><th>Two-step</th><th>Course</th><th></th></tr></thead><tbody><?php foreach ($list as $s): ?><tr>
+        <td><?= $person($s['name'], $s['email']) ?></td><td><?= $s['phone'] !== '' ? '<a href="tel:' . h(preg_replace('/[^\d+]/', '', $s['phone'])) . '">' . h($s['phone']) . '</a>' : '' ?></td>
+        <td><?= h(local_time($s['created'], 'M j, Y')) ?><br><small><?= h($s['source']) ?></small></td>
+        <td><?= $s['pass'] === '' ? $badge('Invited', 'warn') : ($s['secret'] === '' ? $badge('Not set up', 'warn') : $badge('On', 'good')) ?></td>
+        <td><?= $s['enrolled'] ? $badge('Yes', 'good') : $badge('No', 'off') ?></td>
         <td class="actions"><form method="post"><?= $csrf ?><input type="hidden" name="email" value="<?= h($s['email']) ?>">
-          <?php if ($s['active']): ?><button class="btn btn-ghost" name="do" value="invite">New link</button> <button class="link-btn" name="do" value="block">Turn off</button>
-          <?php else: ?><button class="link-btn" name="do" value="unblock">Turn on</button><?php endif ?></form></td></tr><?php endforeach ?></tbody></table></div><?php endif ?>
-      <div class="panel"><h2>Add a student</h2>
+          <?php if ($s['enrolled']): ?><button class="link-btn" name="do" value="revoke">Turn course off</button>
+          <?php elseif ($s['pass'] !== ''): ?><button class="btn btn-ghost" name="do" value="grant">Give the course</button>
+          <?php else: ?><button class="btn btn-ghost" name="do" value="invite">New link</button><?php endif ?></form>
+          <?php if ($s['pass'] !== ''): ?><details class="more"><summary>More</summary><form method="post"><?= $csrf ?><input type="hidden" name="email" value="<?= h($s['email']) ?>">
+            <button class="link-btn" name="do" value="resetlink">Password link</button> <button class="link-btn" name="do" value="cleartwostep">Reset two-step</button></form></details><?php endif ?></td></tr><?php endforeach ?></tbody></table></div><?php endif ?>
+      <div class="panel"><h2>Invite someone to the course</h2><p class="sub">Makes a personal link that opens the full course without paying online.</p>
         <form method="post" class="stack"><?= $csrf ?><div class="form-row">
           <div class="field"><label for="n">Name</label><input id="n" name="name" maxlength="100"></div>
           <div class="field"><label for="e">Email</label><input id="e" name="email" type="email" required></div></div>
@@ -319,10 +304,7 @@ if ($tab === 'home'):
         </form></div>
       <?php if ($stripeOn): ?><div class="panel"><h2>Stripe</h2><p>Connected with a read-only key.</p>
         <form method="post"><?= $csrf ?><button class="btn btn-ghost" name="do" value="stripe-off">Disconnect</button></form></div><?php else: stripe_connect_form($csrf); endif ?>
-      <div class="panel"><h2>Change your password</h2>
-        <form method="post" class="stack"><?= $csrf ?><input type="hidden" name="email" value="<?= h($me['email']) ?>" autocomplete="username">
-          <div class="field"><label for="cur">Current password</label><input id="cur" name="current" type="password" autocomplete="current-password" required></div>
-          <?= password_fields() ?><div><button class="btn btn-primary" name="do" value="password">Change password</button></div></form></div>
+      <?php security_panel($me, $csrf) ?>
 <?php endif ?>
-    </div>
-<?php page_bottom($tab === 'curriculum' ? 'course-full.js?v=20261224a' : 'page.js?v=20261224a');
+    </div></div>
+<?php page_bottom($tab === 'curriculum' ? 'course-full.js?v=20261224a' : 'account.js?v=20261225a');

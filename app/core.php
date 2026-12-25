@@ -7,8 +7,9 @@
  */
 const SITE_URL = 'https://www.bradfordcomm.com';
 const COURSE_URL = '/course-access-826a6350.html'; // Stripe sends buyers here.
+const HOME = ['admin' => '/admin/', 'student' => '/account/'];
 const COURSE_LINK_ID = 'plink_1UotVU1Kh3jLYgNeWm70e7w9'; // The $99.99 course checkout.
-const SESSION_DAYS = ['admin' => 7, 'student' => 60];
+const SESSION_HOURS = ['admin' => 12, 'student' => 168];
 const MIN_PASSWORD = 10;
 
 const DEFAULTS = [
@@ -78,6 +79,29 @@ function db(): PDO {
       status TEXT NOT NULL DEFAULT 'booked', created INTEGER NOT NULL);
     CREATE INDEX IF NOT EXISTS bookings_i ON bookings (start);
   ");
+  // Two-step sign-in and full customer accounts (2026-12-25).
+  if ((int) $db->query('PRAGMA user_version')->fetchColumn() < 2) {
+    $db->exec('BEGIN IMMEDIATE');
+    if ((int) $db->query('PRAGMA user_version')->fetchColumn() < 2) {
+      $db->exec("
+        ALTER TABLE users ADD COLUMN phone TEXT NOT NULL DEFAULT '';
+        ALTER TABLE users ADD COLUMN secret TEXT NOT NULL DEFAULT '';
+        ALTER TABLE users ADD COLUMN last_step INTEGER NOT NULL DEFAULT 0;
+        ALTER TABLE users ADD COLUMN recovery TEXT NOT NULL DEFAULT '[]';
+        ALTER TABLE users ADD COLUMN enrolled INTEGER NOT NULL DEFAULT 0;
+        UPDATE users SET enrolled = active WHERE role = 'student';
+        UPDATE users SET active = 1;
+        ALTER TABLE tokens ADD COLUMN grants INTEGER NOT NULL DEFAULT 1;
+        ALTER TABLE requests ADD COLUMN kind TEXT NOT NULL DEFAULT 'access';
+        ALTER TABLE requests ADD COLUMN paid_with TEXT NOT NULL DEFAULT '';
+        CREATE TABLE pending (hash TEXT PRIMARY KEY, email TEXT NOT NULL, role TEXT NOT NULL, kind TEXT NOT NULL,
+          data TEXT NOT NULL, tries INTEGER NOT NULL DEFAULT 0, expires INTEGER NOT NULL);
+        DELETE FROM sessions;
+        PRAGMA user_version = 2;
+      ");
+    }
+    $db->exec('COMMIT');
+  }
   return $db;
 }
 
@@ -129,7 +153,7 @@ function set_session_cookie(string $role, string $value, int $expires): void {
 
 function start_session(string $email, string $role): void {
   $token = bin2hex(random_bytes(32));
-  $expires = time() + SESSION_DAYS[$role] * 86400;
+  $expires = time() + SESSION_HOURS[$role] * 3600;
   q('DELETE FROM sessions WHERE expires < ?', [time()]);
   q('INSERT INTO sessions VALUES (?, ?, ?, ?, ?)', [hash('sha256', $token), $email, $role, bin2hex(random_bytes(16)), $expires]);
   set_session_cookie($role, $token, $expires);
@@ -139,7 +163,7 @@ function start_session(string $email, string $role): void {
 function current_user(string $role): ?array {
   $token = $_COOKIE[cookie_name($role)] ?? '';
   if (!is_string($token) || $token === '') return null;
-  $s = q('SELECT s.*, u.name FROM sessions s JOIN users u ON u.email = s.email AND u.role = s.role AND u.active = 1
+  $s = q('SELECT s.*, u.name, u.phone, u.enrolled, u.recovery FROM sessions s JOIN users u ON u.email = s.email AND u.role = s.role AND u.active = 1
           WHERE s.hash = ? AND s.role = ? AND s.expires > ?', [hash('sha256', $token), $role, time()])->fetch();
   if (!$s) return null;
   if ($role === 'admin' && !in_array($s['email'], admin_emails(), true)) return null;
@@ -159,45 +183,39 @@ function check_csrf(array $user): void {
   }
 }
 
-/** Signs in with email and password. Returns an error message, or null on success. */
-function sign_in(string $email, string $password, string $role): ?string {
+/** Checks an email and password. Returns the account, or an error message. */
+function check_password(string $email, string $password, string $role): array|string {
   $what = 'login-' . $role;
   if (!allowed($what, $email, 8, 900) || !allowed($what, client_ip(), 20, 900)) {
     return 'Too many tries. Please wait 15 minutes and try again.';
   }
-  $u = q('SELECT * FROM users WHERE email = ? AND role = ? AND active = 1', [$email, $role])->fetch();
+  $u = q('SELECT * FROM users WHERE email = ? AND role = ?', [$email, $role])->fetch();
   $hash = $u && $u['pass'] !== '' ? $u['pass'] : password_hash('no-such-user', PASSWORD_DEFAULT);
   $ok = password_verify($password, $hash) && $u && $u['pass'] !== '';
   if ($ok && $role === 'admin') $ok = in_array($email, admin_emails(), true);
-  if (!$ok) {
-    attempt($what, $email);
-    attempt($what, client_ip());
-    return 'That email and password do not match.';
-  }
-  q('DELETE FROM attempts WHERE what = ? AND who = ?', [$what, $email]);
-  start_session($email, $role);
+  if ($ok) return $u;
+  attempt($what, $email);
+  attempt($what, client_ip());
+  return 'That email and password do not match.';
+}
+
+function password_problem(string $p): ?string {
+  if (strlen($p) < MIN_PASSWORD) return 'Use a password with at least ' . MIN_PASSWORD . ' characters.';
+  if (strlen($p) > 72) return 'Use a password with 72 characters or fewer.';
   return null;
 }
 
-function password_problem(string $a, string $b): ?string {
-  if (strlen($a) < MIN_PASSWORD) return 'Use at least ' . MIN_PASSWORD . ' characters.';
-  if (strlen($a) > 72) return 'Use 72 characters or fewer.';
-  if ($a !== $b) return 'The two passwords do not match.';
-  return null;
-}
-
-/** Saves a password and signs every other device out of that account. */
+/** Saves a password and signs every device out of that account. */
 function set_password(string $email, string $role, string $password): void {
-  q("INSERT INTO users (email, role, pass, created) VALUES (?, ?, ?, ?)
-     ON CONFLICT (email, role) DO UPDATE SET pass = excluded.pass", [$email, $role, password_hash($password, PASSWORD_DEFAULT), time()]);
+  q('UPDATE users SET pass = ? WHERE email = ? AND role = ?', [password_hash($password, PASSWORD_DEFAULT), $email, $role]);
   q('DELETE FROM sessions WHERE email = ? AND role = ?', [$email, $role]);
 }
 
-/** One-time link for choosing a password. */
-function make_token(string $email, string $role, int $days): string {
+/** One-time link. With $grants it also turns on the course. */
+function make_token(string $email, string $role, int $days, bool $grants): string {
   $t = bin2hex(random_bytes(24));
   q('DELETE FROM tokens WHERE (email = ? AND role = ?) OR expires < ?', [$email, $role, time()]);
-  q('INSERT INTO tokens VALUES (?, ?, ?, ?)', [hash('sha256', $t), $email, $role, time() + $days * 86400]);
+  q('INSERT INTO tokens (hash, email, role, expires, grants) VALUES (?, ?, ?, ?, ?)', [hash('sha256', $t), $email, $role, time() + $days * 86400, (int) $grants]);
   return $t;
 }
 
@@ -217,7 +235,7 @@ function import_setup_tokens(): void {
   $file = private_dir() . '/admin-setup.json';
   if (!is_file($file)) return;
   foreach (json_decode(file_get_contents($file), true) ?: [] as $t) {
-    q('INSERT OR REPLACE INTO tokens VALUES (?, ?, ?, ?)', [$t['hash'], norm_email($t['email']), 'admin', (int) $t['expires']]);
+    q('INSERT OR REPLACE INTO tokens (hash, email, role, expires) VALUES (?, ?, ?, ?)', [$t['hash'], norm_email($t['email']), 'admin', (int) $t['expires']]);
   }
   unlink($file);
 }
@@ -244,6 +262,15 @@ function publish_course(string $json): bool {
   $data['modules'] = array_map(fn($m) => array_intersect_key($m, $keep), $data['modules']);
   return write_file(dirname(__DIR__) . '/data/curriculum.json',
     json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
+}
+
+/** Turns the course on for an account. Each Stripe checkout can be used once. */
+function claim_checkout(string $email, string $id): bool {
+  $owner = q('SELECT email FROM users WHERE stripe_session = ?', [$id])->fetchColumn();
+  if ($owner !== false) return $owner === $email;
+  q("UPDATE users SET enrolled = 1, source = 'Stripe', stripe_session = ? WHERE email = ? AND role = 'student'", [$id, $email]);
+  q('DELETE FROM requests WHERE email = ?', [$email]);
+  return true;
 }
 
 /** The course menu, lessons and script, for signed-in pages only. */
