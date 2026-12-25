@@ -54,6 +54,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
@@ -139,7 +140,7 @@ p { margin: 0 0 1em; }
 .pay-btn:hover { background: #4f46e5; color: #fff; text-decoration: none; }
 .pay-btn[aria-disabled="true"] { opacity: 0.85; cursor: default; }
 
-@media (max-width: 900px) {
+@media (max-width: 1160px) {
   .menu-toggle { display: inline-grid; }
   .nav {
     position: fixed; inset: 72px 0 auto 0; flex-direction: column; align-items: stretch;

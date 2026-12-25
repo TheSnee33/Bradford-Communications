@@ -1,16 +1,16 @@
-// Full course view (owner copy and the paid buyer page).
+// Full course view for signed-in students and the admin portal. The server
+// (app/core.php course_view) puts the lessons in the page after checking the sign-in.
 // The left-hand menu lists each part; clicking a part shows only that part.
-import { getCurriculum } from './data.js?v=20261220m';
 import { initChrome, esc } from './ui.js?v=20261220m';
 
 initChrome();
 render();
 
-async function render() {
+function render() {
   const nav = document.getElementById('course-nav');
   const body = document.getElementById('course-body');
   try {
-    const data = await getCurriculum();
+    const data = JSON.parse(document.getElementById('course-data').textContent);
     const parts = buildParts(data);
 
     nav.innerHTML = `
@@ -28,8 +28,7 @@ async function render() {
       </ol>`;
 
     // Each part is its own panel; only the selected one is shown.
-    // bodyHtml is first-party course content (data/curriculum.json or the
-    // Firestore collection, which only site admins can write).
+    // bodyHtml is first-party course content that only Rick can publish.
     body.innerHTML = parts.map((p, i) => `
       <section class="course-part" id="part-${p.number}" aria-labelledby="part-${p.number}-title" hidden>
         <header class="course-part-head">

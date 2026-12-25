@@ -7,16 +7,21 @@
  * email link scanners can't trigger it) downloads those files from GitHub at
  * that exact commit, backs up the live copies and replaces them.
  *
+ * Lessons are never written to a public file: a curriculum update goes to
+ * ~/bradford-private, and only its titles and summaries are published. Files
+ * can also be sent here ahead of time (tools/course-upload-draft.py), so
+ * approvals keep working when the GitHub repository is private.
+ *
  * The signing key lives outside public_html in ~/.course-approve-secret.
  */
+require __DIR__ . '/app/core.php';
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
 
 const REPO = 'TheSnee33/bradford-communications';
 // Only these site files can ever be changed through this page.
 const ALLOWED = [
-  'data/curriculum.json', 'curriculum.html', 'index.html', '404.html', 'course-access-826a6350.html',
-  'course-owner-872a2593.html', 'js/course-full.js', 'js/curriculum.js', 'css/site.css',
+  'course-content/curriculum.json', 'data/curriculum.json', 'curriculum.html', 'index.html', '404.html', 'js/course-full.js', 'js/curriculum.js', 'css/site.css',
 ];
 
 $home = dirname(__DIR__);
@@ -35,13 +40,17 @@ function page($title, $html, $code = 200) {
   exit;
 }
 
+const LESSONS = ['course-content/curriculum.json', 'data/curriculum.json'];
+
+function draft_file($sha, $path) { return private_dir() . '/drafts/' . $sha . '/' . str_replace('/', '__', $path); }
+
 function fetch_raw($sha, $path) {
+  if (is_file(draft_file($sha, $path))) return file_get_contents(draft_file($sha, $path));
   $url = 'https://raw.githubusercontent.com/' . REPO . '/' . $sha . '/' . str_replace('%2F', '/', rawurlencode($path));
   $ch = curl_init($url);
   curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 30, CURLOPT_USERAGENT => 'course-approve']);
   $body = curl_exec($ch);
   $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-  curl_close($ch);
   return ($body !== false && $code === 200) ? $body : null;
 }
 
@@ -51,6 +60,19 @@ function applied($logFile, $sha) {
 
 if (!is_file($secretFile)) page('Not set up', '<p class="err">The approval key is missing on the server.</p>', 500);
 $secret = trim(file_get_contents($secretFile));
+
+// A signed upload of one draft file. It changes nothing until Rick approves.
+if (isset($_GET['upload'])) {
+  $body = (string) file_get_contents('php://input');
+  [$sha, $f] = [field('sha', 40, $_GET), field('file', 100, $_GET)];
+  $want = hash_hmac('sha256', "upload|$sha|$f|" . hash('sha256', $body), $secret);
+  if (!preg_match('/^[0-9a-f]{40}$/', $sha) || !in_array($f, ALLOWED, true) || !hash_equals($want, field('sig', 64, $_GET))) {
+    http_response_code(403);
+    exit('refused');
+  }
+  @mkdir(dirname(draft_file($sha, $f)), 0700, true);
+  exit(write_file(draft_file($sha, $f), $body) ? 'saved' : 'failed');
+}
 
 $sha = $_REQUEST['sha'] ?? '';
 $filesParam = $_REQUEST['files'] ?? '';
@@ -71,7 +93,7 @@ if (isset($_GET['status'])) {
 }
 
 $list = '<ul>' . implode('', array_map(fn($f) => '<li><code>' . htmlspecialchars($f) . '</code></li>', $files)) . '</ul>';
-$view = '<p><a class="btn" href="/course-owner-872a2593.html">View the course</a></p>';
+$view = '<p><a class="btn" href="/admin/?tab=curriculum">View the course</a></p>';
 
 if (applied($logFile, $sha)) page('Already published', '<p>This update is already live on bradfordcomm.com.</p>' . $view);
 
@@ -97,6 +119,11 @@ $stamp = gmdate('Ymd-His');
 $backupDir = $backupRoot . '/' . $stamp . '-' . substr($sha, 0, 7);
 @mkdir($backupDir, 0750, true);
 foreach ($new as $f => $body) {
+  if (in_array($f, LESSONS, true)) {
+    if (is_file(course_file())) copy(course_file(), $backupDir . '/curriculum.json');
+    if (!publish_course($body)) page('Could not publish', '<p class="err">The lessons could not be saved. The previous version is in course-approve-backups.</p>', 500);
+    continue;
+  }
   $dest = __DIR__ . '/' . $f;
   if (is_file($dest)) {
     @mkdir(dirname($backupDir . '/' . $f), 0750, true);

@@ -1,238 +1,217 @@
 {
- "title": "Synthetic Intelligence & Human Integration",
- "edition": "December 2026 edition",
- "updated": "2026-12-20",
- "parts": [
-  {
-   "number": 1,
-   "title": "Foundations: How AI Works",
-   "intro": "Before you use AI well, understand what it is. These lessons explain Synthetic Intelligence and how neural networks and large language models actually work."
-  },
-  {
-   "number": 2,
-   "title": "The Frontier Models",
-   "intro": "The major AI assistants as of December 2026, with Anthropic Claude first, and how to choose between them."
-  },
-  {
-   "number": 3,
-   "title": "Working With AI: Prompts, Agents & Vibe Coding",
-   "intro": "How to direct AI like a professional: prompting, context, AI agents and building software by describing it."
-  },
-  {
-   "number": 4,
-   "title": "Generative Media & Production",
-   "intro": "The creator's toolkit: images, music, voice, video, editing and distribution, always finished by a human."
-  },
-  {
-   "number": 5,
-   "title": "Building Your Own AI",
-   "intro": "Go beyond the apps with APIs, your own data, fine-tuning and models you run yourself."
-  },
-  {
-   "number": 6,
-   "title": "Ethics, Law & Business",
-   "intro": "Use AI legally, ethically and profitably: data, NDAs, copyright, consent, disclosure and running a business."
-  },
-  {
-   "number": 7,
-   "title": "The Future of Humans and AI",
-   "intro": "Where this is going: the Singularity, cybernetics, and what AI means for society, meaning and faith."
-  },
-  {
-   "number": 8,
-   "title": "Capstone",
-   "intro": "Put every part of the course to work in one original production."
-  }
- ],
- "modules": [
-  {
-   "id": "what-is-synthetic-intelligence",
-   "number": 1,
-   "part": "Foundations: How AI Works",
-   "partNumber": 1,
-   "title": "What Synthetic Intelligence Means",
-   "summary": "The course starts with the idea behind everything here: Synthetic Intelligence is what you get when AI and real human skill work together, with the human in charge.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Explain the difference between artificial intelligence, machine learning and generative AI.</li><li>Define Synthetic Intelligence and why the human stays in the loop.</li><li>Describe what today&#x27;s AI can and cannot reliably do.</li></ul></div><p>Most people meet AI through a chat window and assume it is either magic or a toy. It is neither. It is a new kind of tool, and like every powerful tool it rewards people who understand how it works and where it breaks. This course is built around one idea, which we call <strong>Synthetic Intelligence</strong>: the combination of machine speed and scale with human taste, judgment, ethics and lived experience. The machine generates. The human directs, selects, edits and takes responsibility.</p>\n<h3>The vocabulary, from broad to narrow</h3>\n<ul>\n<li><strong>Artificial intelligence (AI)</strong> is the broad field of building systems that perform tasks we associate with human thinking: recognizing speech, translating, planning, writing.</li>\n<li><strong>Machine learning (ML)</strong> is the approach that won. Instead of programming rules by hand, we show a system millions of examples and let it learn the patterns.</li>\n<li><strong>Deep learning</strong> is machine learning with many-layered neural networks. It powers almost every modern AI product.</li>\n<li><strong>Generative AI</strong> is deep learning that produces new content: text, images, music, voices, video and code.</li>\n<li><strong>Agents</strong> are the newest layer. An agent is an AI model that can take actions, such as browsing the web, running code, editing files or operating apps, in a loop until a goal is reached.</li>\n</ul>\n<h3>What AI is good at in 2026</h3>\n<p>Frontier models now write and debug real software, read and summarize hundreds of pages in a minute, draft contracts and lesson plans, generate broadcast-quality images, voices and short video clips, and carry out multi-step tasks on a computer with limited supervision. They are fast, tireless and cheap per task.</p>\n<h3>Where it still fails</h3>\n<p>AI models can <strong>hallucinate</strong> (state false things confidently), miss context that any human in the room would know, reflect biases in their training data, and make mistakes that look plausible. They have no personal stake in the result. That is why the human remains the producer, the editor and the person who signs their name to the work.</p>\n<div class=\"callout\"><strong>Synthetic Intelligence in practice.</strong> Every project in this course follows the same loop: <em>Human intent → AI generation → Human selection and editing → AI refinement → Human approval.</em> You will use this loop for writing, music, voice, video and code.</div><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Hallucination</dt><dd>A confident answer that is false or unsupported.</dd><dt>Human in the loop</dt><dd>A workflow where a person reviews and approves AI output before it is used.</dd><dt>Agent</dt><dd>An AI model that can take actions with tools, not just answer questions.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Pick a task you do every week (an email, a social post, a lesson plan). Do it once with an AI assistant, using the human-in-the-loop cycle above. Write down what the AI did well, what you had to fix, and how much time it saved.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>In your own words, what is the difference between generative AI and an AI agent?</li><li>Name two things AI does well and two things it still gets wrong.</li><li>Why does Synthetic Intelligence keep a human as the final approver?</li></ol></div>"
-  },
-  {
-   "id": "neural-networks-and-llms",
-   "number": 2,
-   "part": "Foundations: How AI Works",
-   "partNumber": 1,
-   "title": "Neural Networks, Transformers & Large Language Models",
-   "summary": "How the engine actually works: neurons and weights, the Transformer, tokens and context windows, training, and the reasoning models that changed AI in 2025 and 2026.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Describe how an artificial neuron and a neural network learn.</li><li>Explain the Transformer and self-attention in plain language.</li><li>Understand tokens, context windows, training and fine-tuning, and reasoning models.</li></ul></div><p>To use AI well you do not need to do the math, but you do need a working mental model of the engine. Everything in this course runs on artificial neural networks.</p>\n<h3>The anatomy of a neuron</h3>\n<p>An artificial neuron (also called a node) receives numbers as input, multiplies each by a <strong>weight</strong> that says how important it is, adds a <strong>bias</strong>, and passes the result through an <strong>activation function</strong> such as ReLU that decides how strongly it fires. Stack thousands of these into layers and millions of layers' worth of connections and you get a network that can represent remarkably complex patterns.</p>\n<h3>How a network learns</h3>\n<p>Training shows the network an example, compares its output with the right answer, measures the error, and nudges every weight slightly in the direction that reduces the error. This process, called <strong>backpropagation</strong> with <strong>gradient descent</strong>, is repeated trillions of times. The final weights are the model. A frontier model has hundreds of billions to trillions of them, which is why they are called <strong>parameters</strong>.</p>\n<h3>The Transformer and self-attention</h3>\n<p>In 2017 Google researchers published <em>Attention Is All You Need</em>, introducing the <strong>Transformer</strong>. Its key idea, <strong>self-attention</strong>, lets the model look at every word in a passage at once and decide which other words matter for understanding each one. In \"The singer dropped the mic because it was too heavy\", attention links \"it\" to \"mic\", not \"singer\". Transformers process text in parallel, which made it practical to train on most of the public internet. Every major chatbot today is a Transformer at heart.</p>\n<h3>Tokens and the context window</h3>\n<p>Models do not read words; they read <strong>tokens</strong>, chunks of about three quarters of a word. The <strong>context window</strong> is how many tokens the model can consider at once: your instructions, uploaded files, the conversation so far and its answer. In 2026 leading models handle hundreds of thousands of tokens, and some up to a million or more, enough for several books or a large codebase in one go.</p>\n<h3>From pre-training to a helpful assistant</h3>\n<ol>\n<li><strong>Pre-training:</strong> the model learns to predict the next token across a huge body of text, code, images and audio. This gives it knowledge and language skill.</li>\n<li><strong>Post-training:</strong> it is then trained to follow instructions and be helpful and safe, using human feedback (RLHF) and, in Anthropic's case, a written set of principles called a <strong>constitution</strong>.</li>\n<li><strong>Reasoning training:</strong> since late 2024, labs train models to \"think\" step by step before answering, rewarding correct final answers on math, code and logic. These <strong>reasoning models</strong> spend extra compute on hard problems and are dramatically better at them.</li>\n</ol>\n<h3>Multimodal models and mixture of experts</h3>\n<p>Modern models are <strong>multimodal</strong>: they take in text, images, audio, documents and sometimes video. Many also use a <strong>mixture of experts (MoE)</strong> design, where only part of the network activates for each token, which makes very large models faster and cheaper to run.</p>\n<div class=\"callout\"><strong>Why this matters to you.</strong> Knowing that the model predicts likely next tokens explains hallucination: a fluent guess is not a verified fact. Knowing about the context window explains why giving the model the right documents produces far better answers than asking from memory.</div><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Parameter</dt><dd>A learned weight inside the network; models have billions of them.</dd><dt>Transformer</dt><dd>The 2017 architecture behind all modern language models.</dd><dt>Self-attention</dt><dd>The mechanism that lets a model weigh how every token relates to every other.</dd><dt>Token</dt><dd>The unit of text a model reads and writes, about three quarters of a word.</dd><dt>Context window</dt><dd>How much text the model can consider at once.</dd><dt>Reasoning model</dt><dd>A model trained to think through a problem before answering.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Paste the same two-page document into an AI assistant twice. First ask a question about it without the document attached, then with it. Compare the answers and note where the first one guessed.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>What does a weight do inside a neuron?</li><li>Explain self-attention with an example sentence of your own.</li><li>Why do reasoning models perform better on math and code?</li></ol></div>"
-  },
-  {
-   "id": "anthropic-claude",
-   "number": 3,
-   "part": "The Frontier Models",
-   "partNumber": 2,
-   "title": "Anthropic Claude: The No. 1 Model in This Course",
-   "summary": "Claude, made by Anthropic, is the model this course is built around: the current Claude family, why it leads for writing, coding and agent work, and how to use Claude, Claude Code and Cowork.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Name the current Claude models and when to use each.</li><li>Explain Constitutional AI and Anthropic&#x27;s safety approach.</li><li>Use Claude&#x27;s main products: the Claude apps, Projects, Artifacts, Claude Code, Cowork and Claude in Chrome.</li></ul></div><p>Anthropic was founded in 2021 by former OpenAI researchers, including Dario and Daniela Amodei, with a focus on building AI that is safe, honest and useful. Its model family, <strong>Claude</strong>, has become the go-to choice for professionals who care about careful writing, reliable coding and long, multi-step work. In this course Claude is our primary engine and the standard every other model is compared against.</p>\n<h3>The Claude family (as of December 2026)</h3>\n<ul>\n<li><strong>Claude Fable 5.2</strong> is Anthropic's most capable generally available model, for the hardest reasoning, research and long agent tasks.</li>\n<li><strong>Claude Opus 5.5</strong> is the professional workhorse: top-tier coding and knowledge work, faster and cheaper than earlier Opus models.</li>\n<li><strong>Claude Sonnet 5.5</strong> balances intelligence and speed and is the everyday default for most people.</li>\n<li><strong>Claude Haiku 5.5</strong> is the fastest and least expensive, ideal for quick tasks and high-volume automation.</li>\n</ul>\n<p>Anthropic also runs a restricted, more powerful research model called <strong>Mythos</strong>, available only to vetted partners, which shows where the frontier is heading.</p>\n<h3>What sets Claude apart</h3>\n<ul>\n<li><strong>Constitutional AI.</strong> Claude is trained against a published set of principles, so its behavior is guided by stated values such as honesty and avoiding harm rather than only by case-by-case ratings.</li>\n<li><strong>Writing quality.</strong> Claude is widely preferred for natural, well-structured prose, editing and tone matching.</li>\n<li><strong>Coding and agents.</strong> Claude models consistently rank at or near the top of real-world software engineering benchmarks and power many of the leading coding tools.</li>\n<li><strong>Long context.</strong> Claude reads very large inputs, from full contracts to entire codebases, and keeps track of details across them.</li>\n<li><strong>Honesty about uncertainty.</strong> Claude is trained to say when it doesn't know and to push back when a request is mistaken.</li>\n</ul>\n<h3>The Claude products</h3>\n<ul>\n<li><strong>Claude apps</strong> (web, desktop, iPhone and Android): chat, file and image analysis, web search, and deep <strong>Research</strong> that reads many sources and writes a cited report.</li>\n<li><strong>Projects</strong> keep your files and instructions together so every chat starts with the right context. <strong>Artifacts</strong> let Claude build documents, web pages, apps and charts you can view and share.</li>\n<li><strong>Connectors</strong> link Claude to Gmail, Google Drive, calendars, GitHub and hundreds of other services through the open <strong>Model Context Protocol (MCP)</strong>, which Anthropic created and which the whole industry now uses.</li>\n<li><strong>Claude Code</strong> is an agent that writes, runs and fixes software in your terminal, editor, desktop or browser. You describe the result; it plans the work, edits the files and tests them.</li>\n<li><strong>Cowork</strong> brings the same agent approach to everyday knowledge work: organizing files, building spreadsheets and reports, and working across your apps.</li>\n<li><strong>Claude in Chrome</strong> lets Claude read and act on web pages in your browser, and <strong>computer use</strong> lets it operate desktop apps by seeing the screen.</li>\n<li><strong>Skills</strong> are reusable instruction packs that teach Claude a repeatable process, such as your brand style or a report format.</li>\n</ul>\n<h3>Choosing a Claude model</h3>\n<p>Start with Sonnet for daily work. Move up to Opus or Fable when the task is long, high-stakes or technically hard. Use Haiku when you need speed or are running thousands of small jobs through the API.</p>\n<div class=\"callout\"><strong>Synthetic Intelligence in practice.</strong> This website, its curriculum and its weekly updates are produced with Claude as a working partner: the human sets direction and approves every change; Claude researches, drafts, codes and tests.</div><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Constitutional AI</dt><dd>Anthropic&#x27;s method of training a model against a written set of principles.</dd><dt>Claude Code</dt><dd>Anthropic&#x27;s agent for building and fixing software.</dd><dt>MCP</dt><dd>Model Context Protocol, the open standard for connecting AI to tools and data.</dd><dt>Artifact</dt><dd>A document, page or app that Claude creates for you to view and share.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Create a Claude Project for a real goal of yours. Upload two or three reference files and write project instructions describing your voice and audience. Then ask Claude for a deliverable and refine it twice. Compare the result with the same request in a plain chat.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>When would you choose Haiku over Opus?</li><li>What problem does the Model Context Protocol solve?</li><li>Describe one task you would hand to Claude Code and one you would hand to Cowork.</li></ol></div>"
-  },
-  {
-   "id": "openai-gpt",
-   "number": 4,
-   "part": "The Frontier Models",
-   "partNumber": 2,
-   "title": "OpenAI GPT & ChatGPT",
-   "summary": "The company that started the chatbot era: the GPT-6 family, ChatGPT's features, Codex, and the lesson of Sora's shutdown.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Describe OpenAI&#x27;s current models and ChatGPT&#x27;s main features.</li><li>Compare ChatGPT with Claude for different jobs.</li><li>Explain the platform risk shown by the shutdown of Sora.</li></ul></div><p>OpenAI launched ChatGPT in November 2022 and made generative AI a household word. It remains the most widely used AI app in the world.</p>\n<h3>The current lineup</h3>\n<p>As of December 2026 OpenAI's flagship is the <strong>GPT-6</strong> family, introduced in the fall of 2026 and updated with point releases through December. Like Claude, GPT models come in tiers from fast and inexpensive to slow and deeply reasoning, and ChatGPT picks a tier automatically unless you choose one.</p>\n<h3>What ChatGPT offers</h3>\n<ul>\n<li><strong>Chat, search and deep research</strong> with citations.</li>\n<li><strong>Image generation and editing</strong> built into the chat, strong at following detailed instructions and rendering text in images.</li>\n<li><strong>Voice mode</strong> for natural spoken conversation.</li>\n<li><strong>Codex</strong>, OpenAI's coding agent, and agent features that can browse and complete tasks.</li>\n<li><strong>Custom GPTs</strong> and memory across chats.</li>\n</ul>\n<h3>Case study: Sora</h3>\n<p>OpenAI's Sora video generator was one of the most talked-about launches of 2024. In 2026 OpenAI closed the Sora app (April) and its API (September). Creators who had built workflows on it had to move to other tools. The lesson for every professional: <strong>never depend on a single AI platform</strong>. Keep your source files, prompts and project notes so you can switch tools quickly.</p>\n<div class=\"callout\"><strong>Claude or ChatGPT?</strong> Many professionals use both. ChatGPT is a strong all-rounder with built-in image generation and voice. Claude is usually preferred for long documents, careful writing, coding and agent work. Test both on your own real tasks and keep what works.</div><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>GPT</dt><dd>Generative Pre-trained Transformer, OpenAI&#x27;s model family.</dd><dt>Codex</dt><dd>OpenAI&#x27;s coding agent.</dd><dt>Platform risk</dt><dd>The danger of building your work on a tool that can change or disappear.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Give ChatGPT and Claude the identical request (for example, a 300-word promotional bio for an artist). Score each on accuracy, tone and how much editing it needed.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>What happened to Sora in 2026, and what does it teach a creator?</li><li>Name three features of ChatGPT.</li><li>Why might a professional subscribe to more than one AI assistant?</li></ol></div>"
-  },
-  {
-   "id": "google-gemini",
-   "number": 5,
-   "part": "The Frontier Models",
-   "partNumber": 2,
-   "title": "Google Gemini",
-   "summary": "Google's natively multimodal model family, its tight fit with Google Workspace and Android, and Google's media models: Nano Banana images, Veo video and Lyria music.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Describe Gemini&#x27;s strengths and where it fits in your workflow.</li><li>Identify Google&#x27;s companion media models.</li><li>Explain the advantage of AI built into tools you already use.</li></ul></div><p>Google invented the Transformer and has the deepest research bench in AI. Its <strong>Gemini</strong> models, now in the <strong>Gemini 4</strong> generation as of late 2026, were designed from the start to handle text, images, audio and video together.</p>\n<h3>Strengths</h3>\n<ul>\n<li><strong>Native multimodality.</strong> Gemini is especially good at understanding long videos and audio.</li>\n<li><strong>Very large context.</strong> It can take in huge documents and media files.</li>\n<li><strong>Integration.</strong> Gemini lives inside Gmail, Docs, Sheets, Drive, Android and Chrome, so it can act on what you are already working on.</li>\n<li><strong>Google Search grounding</strong> for up-to-date answers.</li>\n</ul>\n<h3>Google's media models</h3>\n<ul>\n<li><strong>Nano Banana</strong> (Gemini image generation and editing) is one of the top-rated image tools for consistent characters and precise edits.</li>\n<li><strong>Veo</strong> generates video with synchronized sound, available through the Flow filmmaking tool.</li>\n<li><strong>Lyria</strong> generates music.</li>\n<li><strong>Antigravity</strong> is Google's agent-first coding environment, covered in the vibe coding lesson.</li>\n</ul>\n<div class=\"callout\"><strong>When to reach for Gemini.</strong> If your work already lives in Google Workspace, or you need to analyze long video or audio, Gemini is a natural choice.</div><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Multimodal</dt><dd>Able to understand and produce more than one kind of media.</dd><dt>Grounding</dt><dd>Connecting a model&#x27;s answer to a live source such as search results.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Upload a short video or a podcast episode to Gemini and ask for a timestamped summary and three clip ideas for social media. Check the timestamps yourself.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>What does natively multimodal mean?</li><li>Name Google&#x27;s image, video and music models.</li><li>Give one example of Gemini working inside an app you already use.</li></ol></div>"
-  },
-  {
-   "id": "grok-deepseek-open-models",
-   "number": 6,
-   "part": "The Frontier Models",
-   "partNumber": 2,
-   "title": "xAI Grok, DeepSeek & the Open-Weight Field",
-   "summary": "The challengers: Grok's real-time access to X, DeepSeek's efficient open models, and the open-weight families from Meta, Mistral, Alibaba Qwen and Moonshot Kimi.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Describe what makes Grok and DeepSeek different.</li><li>Explain open-weight versus closed models.</li><li>Weigh data privacy and jurisdiction when choosing a model.</li></ul></div><h3>xAI Grok</h3>\n<p>Grok, from Elon Musk's xAI, is built into X (formerly Twitter). Its distinctive feature is live access to posts on X, which makes it useful for tracking breaking news and trends. It has a looser, more irreverent personality than most assistants, and xAI also offers image and video generation (Grok Imagine). The <strong>Grok 4</strong> line was updated repeatedly through 2026, and xAI has announced a much larger <strong>Grok 5</strong>. Because its answers lean on social media posts, verify anything important.</p>\n<h3>DeepSeek</h3>\n<p>DeepSeek, a Chinese lab, shocked the industry in January 2025 by releasing a reasoning model that matched leading Western models at a fraction of the training cost, and published its weights openly. Its <strong>V4</strong> generation (2026) continues that pattern: strong math and coding at very low prices. Note that DeepSeek's own app and API are hosted in China, which matters for privacy and client confidentiality. Many companies instead run DeepSeek's open weights on their own servers or through US hosting providers.</p>\n<h3>Open-weight versus closed</h3>\n<p>Claude, GPT and Gemini are <strong>closed</strong>: you use them through the company's app or API. <strong>Open-weight</strong> models publish the trained weights so anyone can download, run and modify them. Leading open families include <strong>Meta Llama</strong>, <strong>Mistral</strong> (France), <strong>Qwen</strong> (Alibaba), <strong>Kimi</strong> (Moonshot AI) and <strong>DeepSeek</strong>. Open models usually trail the very best closed models by some months but give you control, privacy and no per-use fees once you have the hardware.</p>\n<div class=\"callout\"><strong>Rule of thumb.</strong> For client or confidential work, know where the data goes. Use enterprise plans with no-training guarantees from a trusted provider, or a model you host yourself.</div><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Open-weight model</dt><dd>A model whose trained weights are published for anyone to run.</dd><dt>Data residency</dt><dd>The country where your data is stored and processed, and whose laws apply.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Ask Grok and Claude about a news story from the last 24 hours. Compare sources, speed and accuracy, and verify one claim from each against a primary source.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>What is Grok&#x27;s main advantage, and its main risk?</li><li>Why did DeepSeek&#x27;s 2025 release surprise the industry?</li><li>Give two reasons a company might run an open-weight model on its own servers.</li></ol></div>"
-  },
-  {
-   "id": "choosing-a-model",
-   "number": 7,
-   "part": "The Frontier Models",
-   "partNumber": 2,
-   "title": "Choosing the Right Model for the Job",
-   "summary": "A practical comparison of the major assistants, how to read benchmarks with healthy skepticism, and how to build a personal toolkit that won't break when one tool changes.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Match common tasks to the best model.</li><li>Read benchmark claims critically.</li><li>Build a personal, multi-tool AI stack.</li></ul></div><h3>Quick reference (December 2026)</h3>\n<table>\n<thead><tr><th>Task</th><th>First choice</th><th>Also strong</th></tr></thead>\n<tbody>\n<tr><td>Long writing and editing</td><td>Claude</td><td>ChatGPT</td></tr>\n<tr><td>Coding and building apps</td><td>Claude (Claude Code)</td><td>OpenAI Codex, Gemini</td></tr>\n<tr><td>Agent work across apps and files</td><td>Claude (Cowork, Claude in Chrome)</td><td>ChatGPT agent</td></tr>\n<tr><td>Analyzing long video or audio</td><td>Gemini</td><td>Claude</td></tr>\n<tr><td>Breaking news and social trends</td><td>Grok</td><td>Any model with web search</td></tr>\n<tr><td>Image generation</td><td>Nano Banana, Midjourney, ChatGPT</td><td>Firefly, Ideogram</td></tr>\n<tr><td>Private, self-hosted work</td><td>Open-weight models (Llama, Qwen, Mistral, DeepSeek)</td><td></td></tr>\n</tbody></table>\n<h3>Reading benchmarks</h3>\n<p>Every launch comes with charts. Benchmarks are useful but limited: models can be tuned to the test, and results vary with settings. Trust independent leaderboards and, above all, your own tests on your own work.</p>\n<h3>Cost and privacy</h3>\n<p>Consumer plans typically cost about $20 a month, with higher tiers for heavy use. Business and enterprise plans add admin controls and contractual promises not to train on your data. For APIs you pay per million tokens, and prices fall quickly year to year.</p>\n<div class=\"callout\"><strong>Your stack.</strong> A practical 2026 creator stack: Claude as the primary assistant and agent, one image tool, Suno plus a DAW for music, ElevenLabs for voice, one video generator, and an editor. Review it every quarter.</div><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Benchmark</dt><dd>A standardized test used to compare models.</dd><dt>API</dt><dd>A programmatic way to use a model from your own software, billed per token.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Write a one-page AI stack plan for your business or creative work: which tool for which job, monthly cost, and a backup for each tool.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>Why should you treat vendor benchmark charts with caution?</li><li>Which model would you pick for a confidential legal document, and why?</li><li>What is your backup if your main video tool shuts down?</li></ol></div>"
-  },
-  {
-   "id": "prompting-and-context",
-   "number": 8,
-   "part": "Working With AI: Prompts, Agents & Vibe Coding",
-   "partNumber": 3,
-   "title": "Prompting & Context Engineering",
-   "summary": "How to get professional results: clear instructions, examples, roles, structure, and giving the model the right context instead of hoping it already knows.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Write clear, specific prompts with goals, context and constraints.</li><li>Use examples, structure and iteration to improve output.</li><li>Apply context engineering with files, projects and instructions.</li></ul></div><p>A model can only be as good as the brief it receives. Think of the AI as a brilliant new colleague who knows nothing about your business. The more clearly you brief it, the better the work.</p>\n<h3>The anatomy of a strong prompt</h3>\n<ol>\n<li><strong>Goal:</strong> what you want and why. (\"Write a 150-word Instagram caption to promote a new single to fans of synthwave.\")</li>\n<li><strong>Context:</strong> who the audience is, what matters, what has already been decided.</li>\n<li><strong>Examples:</strong> one or two samples of the style you want. Examples beat adjectives.</li>\n<li><strong>Constraints:</strong> length, format, tone, what to avoid.</li>\n<li><strong>Output format:</strong> bullets, a table, JSON, a script with timecodes.</li>\n</ol>\n<h3>Techniques that work</h3>\n<ul>\n<li><strong>Ask for a plan first</strong> on complex tasks, review it, then let the model execute.</li>\n<li><strong>Use structure:</strong> headings or tags to separate instructions from source material.</li>\n<li><strong>Iterate:</strong> treat the first answer as a draft. Say precisely what to change.</li>\n<li><strong>Ask it to check itself:</strong> \"List any claims here you are not certain of.\"</li>\n<li><strong>Let reasoning models reason:</strong> for hard problems, give the goal and constraints and let them work rather than scripting every step.</li>\n</ul>\n<h3>Context engineering</h3>\n<p>In 2026 the bigger skill is not clever wording but <strong>supplying the right context</strong>: upload the brand guide, the contract, the transcript, last quarter's numbers. Use Projects, custom instructions, Skills and connectors so the model always starts with what it needs.</p>\n<div class=\"callout\"><strong>Media prompts.</strong> For images, music and video, describe subject, style, mood, lighting or instrumentation, camera or arrangement, and format. You will practice each in Part 4.</div><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Prompt</dt><dd>The instructions and material you give a model.</dd><dt>Few-shot prompting</dt><dd>Including examples of the desired output in the prompt.</dd><dt>Context engineering</dt><dd>Supplying the documents, instructions and tools a model needs to do the job.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Take a weak prompt (&quot;write a bio for me&quot;) and rewrite it using all five parts of a strong prompt. Run both and compare.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>What are the five parts of a strong prompt?</li><li>Why do examples often work better than adjectives?</li><li>Give an example of context engineering for a recurring task.</li></ol></div>"
-  },
-  {
-   "id": "agents-and-vibe-coding",
-   "number": 9,
-   "part": "Working With AI: Prompts, Agents & Vibe Coding",
-   "partNumber": 3,
-   "title": "AI Agents, MCP & Vibe Coding",
-   "summary": "From chatting to doing: how AI agents use tools, how the Model Context Protocol connects them to your apps, and how vibe coding lets non-programmers build real software with Claude Code, Antigravity and similar tools.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Explain how an agent loop works.</li><li>Describe MCP connectors and why they matter.</li><li>Build a simple web page or tool by describing it to a coding agent, and review it responsibly.</li></ul></div><h3>What makes an agent</h3>\n<p>A chatbot answers. An <strong>agent</strong> acts. It is given a goal and a set of tools (web search, a code runner, a file system, a browser, your email) and works in a loop: <em>plan → act → observe the result → adjust</em>, until the job is done or it needs your input. In 2026 agents routinely complete tasks that take a human hours.</p>\n<h3>The Model Context Protocol</h3>\n<p>Anthropic introduced the <strong>Model Context Protocol (MCP)</strong> in late 2024 as an open standard for plugging AI into tools and data. It is now supported across the industry. A single MCP connector for, say, Google Drive or Stripe works with any compatible assistant, much as USB lets any device plug into any computer.</p>\n<h3>Vibe coding</h3>\n<p>The term, coined by Andrej Karpathy in 2025, describes building software by describing what you want in plain language and letting an AI agent write the code. Tools include:</p>\n<ul>\n<li><strong>Claude Code</strong> (Anthropic): works in the terminal, code editors, the desktop app and the web; plans, edits files, runs tests and opens pull requests.</li>\n<li><strong>Google Antigravity</strong>: an agent-first development environment where agents work across the editor, terminal and browser.</li>\n<li><strong>Cursor</strong>, <strong>OpenAI Codex</strong> and <strong>GitHub Copilot</strong>: popular coding assistants and agents.</li>\n<li>App builders such as <strong>Lovable</strong>, <strong>Replit</strong> and <strong>Bolt</strong> for non-programmers.</li>\n</ul>\n<h3>Vibe coding responsibly</h3>\n<ul>\n<li>Keep everything in version control (Git) so you can undo.</li>\n<li>Ask the agent to explain its changes and to write tests.</li>\n<li>Never paste passwords or API keys into code; use secure settings.</li>\n<li>Have a qualified person review anything that handles money, personal data or security.</li>\n</ul>\n<div class=\"callout\"><strong>Synthetic Intelligence in practice.</strong> The bradfordcomm.com site was rebuilt this way: the owner described the look, the content and the rules; Claude Code wrote and tested the code; the owner approved every change before it went live.</div><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Agent loop</dt><dd>Plan, act, observe, adjust, repeated until a goal is met.</dd><dt>Vibe coding</dt><dd>Building software by describing intent in natural language to an AI agent.</dd><dt>Version control</dt><dd>A system such as Git that records every change so it can be reviewed or undone.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Use Claude (an Artifact) or Claude Code to build a one-page website for a fictional event: title, date, lineup, a countdown timer and a sign-up button. Ask for two rounds of changes, then ask the agent to list any accessibility or security issues.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>What is the difference between a chatbot and an agent?</li><li>Why is MCP compared to USB?</li><li>List three safety habits for vibe coding.</li></ol></div>"
-  },
-  {
-   "id": "image-creation",
-   "number": 10,
-   "part": "Generative Media & Production",
-   "partNumber": 4,
-   "title": "Image Creation",
-   "summary": "From capturing photons to generating pixels: today's leading image tools (Nano Banana, ChatGPT images, Midjourney, Adobe Firefly, Ideogram and Flux), how to prompt them, and how to keep a consistent look.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Choose the right image tool for a job.</li><li>Write effective image prompts and iterate with edits.</li><li>Keep characters and brand style consistent across images.</li></ul></div><h3>The leading tools (December 2026)</h3>\n<ul>\n<li><strong>Nano Banana (Google Gemini image):</strong> top-rated for precise edits, consistent characters and combining reference photos.</li>\n<li><strong>ChatGPT image generation:</strong> excellent at following complex instructions and rendering readable text.</li>\n<li><strong>Midjourney:</strong> still the favorite for cinematic, artistic and highly stylized imagery, now with a full web app (no Discord needed), style references and video animation.</li>\n<li><strong>Adobe Firefly:</strong> trained on licensed content and built into Photoshop, the safest commercial choice.</li>\n<li><strong>Ideogram:</strong> strong typography for posters, logos and covers.</li>\n<li><strong>Flux</strong> (Black Forest Labs): powerful open models you can run and customize yourself.</li>\n</ul>\n<h3>Prompting images</h3>\n<p>Describe in this order: <strong>subject</strong> (who or what), <strong>action and setting</strong>, <strong>style</strong> (photo, oil painting, 3D render, anime), <strong>lighting and mood</strong>, <strong>camera</strong> (close-up, wide, 35mm, low angle) and <strong>format</strong> (aspect ratio such as 16:9 for video, 9:16 for Reels, 1:1 for album covers).</p>\n<p>Example: <em>\"Album cover, 1:1. A lone DJ silhouetted on a rooftop at night, neon cyan and magenta city lights, light rain, cinematic, shallow depth of field, synthwave mood, no text.\"</em></p>\n<h3>Editing, not just generating</h3>\n<p>Modern tools let you change one element in plain language (\"make the jacket red\", \"remove the person on the left\", \"extend the background to 16:9\"). Generate, then refine with targeted edits instead of starting over.</p>\n<h3>Consistency</h3>\n<p>For a series (a music release, a brand campaign), use reference images, style references or a saved character, and keep a prompt library with your exact wording and settings.</p>\n<div class=\"callout\"><strong>Human finishing.</strong> Professionals still finish in Photoshop, Affinity or Canva: color correction, typography, compositing and cleanup. That human layer is also what strengthens your copyright position (see Part 6).</div><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Aspect ratio</dt><dd>The width-to-height shape of an image, such as 16:9 or 1:1.</dd><dt>Style reference</dt><dd>An image supplied to guide the look of new images.</dd><dt>Inpainting</dt><dd>Regenerating only a selected part of an image.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Design a cover-art set for a single: one 1:1 album cover, one 9:16 story graphic and one 16:9 YouTube thumbnail, all with the same character and color palette. Finish the text in a design app.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>Which tool would you choose for an image with lots of readable text, and why?</li><li>List the six elements of an image prompt.</li><li>How do you keep a character consistent across a series?</li></ol></div>"
-  },
-  {
-   "id": "music-suno-daw",
-   "number": 11,
-   "part": "Generative Media & Production",
-   "partNumber": 4,
-   "title": "AI Music: Suno, Udio & the Professional DAW",
-   "summary": "How AI music generation works today, the Suno workflow from prompt to stems, the licensing changes of 2025 and 2026, and finishing tracks in Ableton Live like a real audio engineer.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Write effective style and lyric prompts for AI music.</li><li>Export stems and finish an AI track in a DAW.</li><li>Understand the licensing and ownership landscape for AI music.</li></ul></div><p>AI music generation reached a turning point when tools learned song structure, convincing vocals and genre detail. The professional opportunity is not pressing a button; it is combining generation with real audio engineering.</p>\n<h3>The tools</h3>\n<ul>\n<li><strong>Suno</strong> is the leading AI song generator. Its V5 generation (2025–2026) and later releases produce full songs with vocals at high fidelity. Paid plans include <strong>Suno Studio</strong>, a browser-based workstation with multitrack stems and MIDI export.</li>\n<li><strong>Udio</strong> offers high-fidelity generation and, after settling with major labels in 2025, is moving toward licensed models.</li>\n<li><strong>ElevenLabs Music</strong> and Google's <strong>Lyria</strong> generate music with licensing aimed at commercial use.</li>\n</ul>\n<h3>The Suno workflow</h3>\n<ol>\n<li><strong>Lyrics:</strong> write your own (strongly recommended for ownership) or co-write with Claude. Mark sections with tags such as [Verse], [Chorus], [Bridge], [Drop].</li>\n<li><strong>Style prompt:</strong> genre, era, tempo, key, instruments, vocal type and mood. Example: <em>\"dark synthwave, 118 BPM, analog bass, gated drums, breathy female vocal, cinematic, minor key.\"</em></li>\n<li><strong>Generate and select:</strong> make several versions, pick the best, extend or replace sections.</li>\n<li><strong>Export stems:</strong> vocals, drums, bass and instruments as separate WAV files.</li>\n</ol>\n<h3>Finishing in Ableton Live</h3>\n<p>Import the stems into a DAW such as Ableton Live, Logic Pro or Pro Tools. This is where the audio engineer takes over: re-arrange the structure, replace or layer drums, add your own MIDI parts and live instruments, tune and comp vocals, apply EQ, compression and effects, then mix and master. Stem-separation tools (for example in Ableton, iZotope RX or Logic) can also split any finished mix.</p>\n<h3>Licensing and ownership</h3>\n<p>Major labels sued Suno and Udio in 2024; by late 2025 the industry had moved toward licensing deals and settlements, with Warner, Universal and others striking agreements with AI music companies. Terms change often, so read your plan's current terms: on paid plans you generally get commercial rights to your outputs, but under US law purely AI-generated audio may not be copyrightable. Your own lyrics, performances, arrangement and production are.</p>\n<div class=\"callout\"><strong>From the studio.</strong> Tracks such as <em>I Am The Storm</em> and <em>Lead With Your Heart</em> were built this way: AI generation as a starting point, then human songwriting, editing, mixing and mastering to finish the record.</div><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>DAW</dt><dd>Digital audio workstation, such as Ableton Live or Logic Pro.</dd><dt>Stems</dt><dd>Separate audio files for each part of a song: vocals, drums, bass and so on.</dd><dt>Mastering</dt><dd>The final processing that makes a mix sound polished and consistent on every system.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Write original lyrics for a one-minute song, generate three versions in Suno, export the stems of the best one, and in your DAW add at least one human element (a new drum pattern, a synth line or your own vocal). Bounce a mastered WAV.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>Why is writing your own lyrics important for ownership?</li><li>What are stems, and why do professionals want them?</li><li>Name three processing steps a human engineer adds in the DAW.</li></ol></div>"
-  },
-  {
-   "id": "voice-elevenlabs",
-   "number": 12,
-   "part": "Generative Media & Production",
-   "partNumber": 4,
-   "title": "Voice AI: ElevenLabs",
-   "summary": "Synthetic voice for narration, dubbing and characters: text to speech, voice cloning, speech to speech, transcription and voice agents, plus the consent rules every professional must follow.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Produce natural narration with text to speech.</li><li>Use speech to speech and transcription in a production workflow.</li><li>Apply consent and disclosure rules to voice cloning.</li></ul></div><p>Voice is the most human channel we have, and <strong>ElevenLabs</strong> remains the leading synthetic voice platform in 2026, used for audiobooks, podcasts, film, games and customer service.</p>\n<h3>Core capabilities</h3>\n<ul>\n<li><strong>Text to speech:</strong> realistic narration with emotion, pacing and breath. Newer models accept direction tags such as [whispers], [laughs] or [excited] inside the script.</li>\n<li><strong>Voice cloning:</strong> an instant clone from a short sample, or a professional clone from longer, clean recordings.</li>\n<li><strong>Speech to speech:</strong> you perform the line with your own timing and emotion, and the AI renders it in another voice.</li>\n<li><strong>Dubbing:</strong> translate a video into other languages while keeping the original speaker's voice.</li>\n<li><strong>Speech to text (Scribe):</strong> accurate transcription with speaker labels and timestamps, ideal for captions and show notes.</li>\n<li><strong>Sound effects and music</strong> generated from text, and <strong>voice agents</strong> that hold real-time phone or web conversations.</li>\n</ul>\n<h3>Production tips</h3>\n<ul>\n<li>Write for the ear: short sentences, phonetic spellings for unusual names.</li>\n<li>Generate several takes and comp the best lines, just as with a human voice actor.</li>\n<li>Finish in your DAW with EQ, de-essing, room tone and music beds.</li>\n</ul>\n<h3>Consent is not optional</h3>\n<p>Only clone a voice you own or have <strong>written permission</strong> to use. Laws such as Tennessee's ELVIS Act protect a person's voice, federal and state deepfake laws continue to expand, and platforms ban impersonation. Disclose synthetic voices where your audience would reasonably expect a real person.</p><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>TTS</dt><dd>Text to speech.</dd><dt>Voice clone</dt><dd>A synthetic model of a specific person&#x27;s voice.</dd><dt>Speech to speech</dt><dd>Converting a recorded performance into a different voice while keeping its delivery.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Produce a 60-second promo: write the script, generate narration in two different voices, transcribe it with Scribe to make captions, and mix it over a music bed in your DAW.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>What is the difference between text to speech and speech to speech?</li><li>What must you have before cloning someone&#x27;s voice?</li><li>Name two post-production steps that make AI narration sound professional.</li></ol></div>"
-  },
-  {
-   "id": "video-generation",
-   "number": 13,
-   "part": "Generative Media & Production",
-   "partNumber": 4,
-   "title": "AI Video Generation",
-   "summary": "The fastest-moving area of AI: the leading video models of late 2026 (Google Veo, Kling, Runway, Luma, Seedance and others), how to direct them like a cinematographer, and how to build longer pieces from short shots.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Compare the leading video generators.</li><li>Direct shots with camera, motion and continuity prompts.</li><li>Plan a multi-shot sequence and keep characters consistent.</li></ul></div><p>AI video models now understand light, physics and camera movement well enough to produce convincing shots of several seconds to well over thirty seconds, many with synchronized sound.</p>\n<h3>The leading tools (December 2026)</h3>\n<ul>\n<li><strong>Google Veo</strong> (through Flow and Gemini): cinematic shots with native dialogue, sound effects and music.</li>\n<li><strong>Kling</strong> (Kuaishou): long clips, realistic human motion and strong camera control; Kling 4.x extends clips past 30 seconds.</li>\n<li><strong>Runway</strong> (Gen-4.5): a full creative suite with camera controls, references and editing tools.</li>\n<li><strong>Luma</strong> (Ray3): fast generation and keyframing from a start image to an end image.</li>\n<li><strong>Seedance</strong> (ByteDance), <strong>Hailuo / MiniMax</strong>, <strong>Wan</strong> and <strong>LTX</strong>: strong alternatives, several with open weights.</li>\n<li><strong>Adobe Firefly Video</strong>: licensed training data for commercially safe use.</li>\n</ul>\n<p>OpenAI's Sora was discontinued in 2026, a reminder to keep your projects portable.</p>\n<h3>Directing the shot</h3>\n<p>Write prompts like a shot list: <strong>subject and action</strong>, <strong>setting</strong>, <strong>camera</strong> (dolly in, orbit, handheld, drone, close-up), <strong>lighting</strong>, <strong>style</strong> and <strong>sound</strong>. Example: <em>\"Slow dolly-in on a singer at a vintage microphone, smoky studio, warm tungsten light, 35mm film look, she sings the first line softly.\"</em></p>\n<h3>Image to video and continuity</h3>\n<p>The most reliable professional method is <strong>image to video</strong>: design your key frames in an image tool, then animate them. Use the same character references across shots, keep a continuity sheet (wardrobe, lighting, time of day) and generate more takes than you need.</p>\n<h3>Building a music video</h3>\n<ol>\n<li>Break the song into sections and write a shot list with timings.</li>\n<li>Create key frames, then generate shots for each section.</li>\n<li>Assemble and cut to the beat in an editor (next lesson).</li>\n<li>Color grade, add titles, and mix the final audio.</li>\n</ol><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Image to video</dt><dd>Animating a supplied still image into a clip.</dd><dt>Keyframe</dt><dd>A defined image at a point in a shot that the motion must pass through.</dd><dt>Shot list</dt><dd>A planned list of every shot with framing, action and timing.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Create a 30-second teaser for a song: write a six-shot list, generate key frames, animate them in one video tool, and cut them to the music.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>Why is image to video more controllable than text to video?</li><li>List five elements of a video prompt.</li><li>What belongs on a continuity sheet?</li></ol></div>"
-  },
-  {
-   "id": "editing-assembly",
-   "number": 14,
-   "part": "Generative Media & Production",
-   "partNumber": 4,
-   "title": "Editing & Assembly: Clipchamp, CapCut & DaVinci Resolve",
-   "summary": "Generation is only the raw footage. This lesson covers assembling AI and real footage into a finished piece, using the AI features now built into Clipchamp, CapCut, DaVinci Resolve and Premiere Pro.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Choose an editor that fits your project and skill level.</li><li>Use AI editing features: captions, silence removal, reframing and enhancement.</li><li>Cut to music and export correctly for each platform.</li></ul></div><h3>Choosing an editor</h3>\n<ul>\n<li><strong>Microsoft Clipchamp:</strong> free with Windows, browser-based, simple. Great for quick social edits, with auto-captions, silence removal and text-to-speech built in.</li>\n<li><strong>CapCut:</strong> the short-form favorite, with trend templates, auto-captions and effects.</li>\n<li><strong>DaVinci Resolve:</strong> professional, with a powerful free version, industry-standard color grading and AI tools such as magic masking and voice isolation.</li>\n<li><strong>Adobe Premiere Pro:</strong> professional editing with AI features such as Generative Extend for lengthening clips, plus text-based editing.</li>\n<li><strong>Descript:</strong> edit video by editing the transcript, ideal for podcasts and talking-head content.</li>\n</ul>\n<h3>The professional workflow</h3>\n<ol>\n<li><strong>Organize:</strong> name files and keep a folder per project (footage, audio, graphics, exports).</li>\n<li><strong>Rough cut:</strong> lay the music or voice track first and cut picture to it.</li>\n<li><strong>Fine cut:</strong> trim on the beat, smooth transitions, remove anything that breaks the illusion (AI glitches, warped hands, flicker).</li>\n<li><strong>Finish:</strong> color grade, add titles and captions, and mix audio levels.</li>\n<li><strong>Export:</strong> 16:9 for YouTube and websites, 9:16 for Reels, TikTok and Shorts, 1:1 or 4:5 for feeds; H.264 or H.265 MP4 is the safe default.</li>\n</ol>\n<div class=\"callout\"><strong>The human edit is the art.</strong> Choosing which take, where to cut and what to leave out is where your style lives, and it is the strongest evidence of human authorship.</div><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Rough cut</dt><dd>The first assembly of shots in order.</dd><dt>Color grading</dt><dd>Adjusting color and tone for a consistent look.</dd><dt>Reframing</dt><dd>Changing a video&#x27;s aspect ratio while keeping the subject in frame.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Edit your teaser from the previous lesson in two formats: a 16:9 version with titles and a 9:16 version with burned-in captions. Compare file sizes and quality.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>Which editor would you pick for a quick TikTok and which for a music video, and why?</li><li>Why lay the audio down before cutting picture?</li><li>What are the standard aspect ratios for YouTube, Reels and feeds?</li></ol></div>"
-  },
-  {
-   "id": "publishing-distribution",
-   "number": 15,
-   "part": "Generative Media & Production",
-   "partNumber": 4,
-   "title": "Publishing & Distribution: Zencastr, DistroKid & Platforms",
-   "summary": "Getting your work heard and paid: recording and publishing podcasts with Zencastr, releasing music through DistroKid, platform rules for AI content, and the metadata that gets you paid.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Record and publish a podcast with Zencastr.</li><li>Release music to streaming services with DistroKid.</li><li>Follow platform AI-disclosure rules and set up metadata and splits.</li></ul></div><h3>Podcasts with Zencastr</h3>\n<p>Zencastr records each guest locally in high quality (lossless audio and HD video), then uploads it, so internet glitches don't ruin your recording. It includes AI post-production (leveling and noise reduction), hosting and distribution to Apple Podcasts, Spotify and other directories, plus monetization tools. Alternatives include Riverside and Descript.</p>\n<h3>Music with DistroKid</h3>\n<p>DistroKid sends your releases to Spotify, Apple Music, Amazon, YouTube Music, TikTok, Instagram and more for an annual fee. It handles ISRC codes (the ID for each recording), UPCs (the ID for each release), automatic splits that pay collaborators directly, and add-ons such as YouTube Content ID. Register as a songwriter with a performing rights organization (such as BMI or ASCAP) and a publishing administrator to collect songwriting royalties.</p>\n<h3>Rules for AI content</h3>\n<p>Platforms tightened their rules in 2025 and 2026. Expect to <strong>disclose meaningful AI use</strong> during upload (YouTube, TikTok, Meta and streaming distributors all ask), and expect filters that remove spam uploads and unauthorized voice impersonation. Never upload tracks that imitate a real artist's voice without permission. Keep your project files as proof of your human contribution.</p>\n<h3>Metadata gets you paid</h3>\n<p>Correct artist names, songwriter credits, splits, ISRCs and artwork are what route money to you. Keep a release sheet for every song.</p><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>ISRC</dt><dd>International Standard Recording Code, the unique ID for a recording.</dd><dt>PRO</dt><dd>Performing rights organization that collects performance royalties, such as BMI or ASCAP.</dd><dt>Split</dt><dd>The agreed percentage of royalties each collaborator receives.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Prepare a complete release sheet for one song: title, credits, splits, ISRC plan, release date, artwork specs, AI-use disclosure and a two-week promotion plan.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>What is the difference between an ISRC and a UPC?</li><li>Why should you keep your DAW project files after release?</li><li>What happens if your metadata is wrong?</li></ol></div>"
-  },
-  {
-   "id": "building-your-own-ai",
-   "number": 16,
-   "part": "Building Your Own AI",
-   "partNumber": 5,
-   "title": "Building Your Own AI: APIs, Fine-Tuning & Local Models",
-   "summary": "Going beyond the apps: using model APIs, building assistants grounded in your own documents (RAG), fine-tuning, and running open-weight models on your own hardware.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Call a model through an API and estimate cost.</li><li>Explain retrieval-augmented generation (RAG) and when to use it instead of fine-tuning.</li><li>Run an open-weight model locally.</li></ul></div><p>Relying only on consumer apps limits what you can build. Every major provider, including Anthropic, OpenAI and Google, offers an <strong>API</strong> so your own software can use their models.</p>\n<h3>Three ways to customize AI</h3>\n<ol>\n<li><strong>Prompting and context</strong> (Part 3): system prompts, examples and documents. Start here; it solves most problems.</li>\n<li><strong>Retrieval-augmented generation (RAG):</strong> store your documents in a searchable index; for each question, the system retrieves the relevant passages and gives them to the model. Best for answering from a knowledge base that changes, such as course materials or product manuals.</li>\n<li><strong>Fine-tuning:</strong> further train a model on hundreds or thousands of examples to change its style or teach a narrow task. Powerful, but needs good data and is harder to update.</li>\n</ol>\n<h3>Agents you build</h3>\n<p>Frameworks such as the <strong>Claude Agent SDK</strong> (the same engine behind Claude Code) and OpenAI's Agents SDK let you build agents that use your tools through MCP. Typical first projects: a customer-support assistant, a booking agent or a content pipeline.</p>\n<h3>Running models yourself</h3>\n<p>Open-weight models (Llama, Qwen, Mistral, DeepSeek, Gemma and others) can run on your own computer with tools such as <strong>Ollama</strong> or <strong>LM Studio</strong>. Smaller models run on a good laptop; larger ones need powerful GPUs or a cloud server. Benefits: privacy, no per-use fees, offline use. <strong>Mixture of experts</strong> models, pioneered in open form by Mistral's Mixtral, activate only part of the network per token, giving big-model quality at lower cost.</p>\n<h3>Costs</h3>\n<p>APIs charge per million input and output tokens, with large discounts for cached prompts and batch jobs. Always set spending limits and monitor usage.</p><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>API key</dt><dd>A secret credential that lets your software use a model; never share or commit it.</dd><dt>RAG</dt><dd>Retrieval-augmented generation: fetching relevant documents and giving them to the model.</dd><dt>Fine-tuning</dt><dd>Additional training of a model on your own examples.</dd><dt>Ollama</dt><dd>A free tool for running open-weight models on your own computer.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Install Ollama or LM Studio and run a small open model locally. Ask it three questions you also ask Claude, and compare quality and speed. Then sketch a RAG design for a FAQ assistant for your business.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>When would you choose RAG over fine-tuning?</li><li>Name two benefits and one drawback of running a model locally.</li><li>What should you never do with an API key?</li></ol></div>"
-  },
-  {
-   "id": "ethics-law-ndas",
-   "number": 17,
-   "part": "Ethics, Law & Business",
-   "partNumber": 6,
-   "title": "Ethics, Law, NDAs & Copyright",
-   "summary": "The legal and ethical side of synthetic media: protecting client data and NDAs, who owns AI output, training-data lawsuits, deepfakes and voice rights, disclosure, and new laws such as the EU AI Act.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Protect confidential and client data when using AI.</li><li>Explain the current state of copyright for AI-assisted work.</li><li>Apply consent, disclosure and anti-deepfake practices.</li></ul></div><p class=\"note\">This lesson is educational and is not legal advice. Laws change quickly; consult an attorney for your situation.</p>\n<h3>Data privacy and NDAs</h3>\n<p>Pasting client material into a consumer AI app can breach an NDA if the provider may store it or use it for training. Protect yourself:</p>\n<ul>\n<li>Use business or enterprise plans (Claude Team or Enterprise, ChatGPT Business or Enterprise, Google Workspace with Gemini) that contractually exclude your data from training, or turn off training in consumer settings where offered.</li>\n<li>Know where data is processed; avoid services in jurisdictions your client would not accept.</li>\n<li>Remove names and identifying details when they are not needed.</li>\n<li>Add an AI clause to your contracts stating which tools you use and how data is handled.</li>\n</ul>\n<h3>Who owns AI output?</h3>\n<p>In the United States, copyright requires <strong>human authorship</strong>. The Copyright Office's 2025 guidance and the courts (for example <em>Thaler v. Perlmutter</em>) confirm that purely machine-generated material can't be registered, while your human contributions can: original lyrics, selection and arrangement, substantial editing, performances, and mixing. Document your process. Other countries differ.</p>\n<h3>Training data and lawsuits</h3>\n<p>Authors, artists, news organizations and record labels have sued AI companies over training on their work. Outcomes so far are mixed: some courts have found training can be fair use while acquiring pirated copies is not, and several cases ended in large settlements or licensing deals (for example, Anthropic's 2025 settlement with authors and the major labels' deals with AI music companies). The trend is toward licensed training data.</p>\n<h3>Deepfakes, likeness and voice</h3>\n<ul>\n<li>Never create realistic depictions of real people saying or doing things they did not without consent.</li>\n<li>The federal TAKE IT DOWN Act (2025) criminalizes non-consensual intimate deepfakes, and many states protect voice and likeness (for example Tennessee's ELVIS Act).</li>\n<li>Use watermarking and content credentials (C2PA) where available.</li>\n</ul>\n<h3>Disclosure and regulation</h3>\n<p>The <strong>EU AI Act</strong> phases in transparency duties, including labeling of AI-generated or manipulated content, from 2025 to 2027. US states continue to pass AI laws, and platforms require disclosure. When in doubt, disclose.</p><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>NDA</dt><dd>Non-disclosure agreement, a contract to keep information confidential.</dd><dt>Human authorship</dt><dd>The US requirement that a human create the protected expression in a work.</dd><dt>Deepfake</dt><dd>Synthetic media that realistically depicts a real person doing or saying something they did not.</dd><dt>C2PA</dt><dd>An open standard for content credentials that records how media was made.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Write a one-page AI policy for your business: approved tools, what data may never be entered, disclosure rules, consent requirements for voices and likenesses, and how you document human authorship.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>How can using a consumer AI app breach an NDA?</li><li>Which parts of an AI-assisted song can you copyright in the US?</li><li>Name two laws that address deepfakes or voice rights.</li></ol></div>"
-  },
-  {
-   "id": "ai-business",
-   "number": 18,
-   "part": "Ethics, Law & Business",
-   "partNumber": 6,
-   "title": "Making a Living With Synthetic Intelligence",
-   "summary": "Turning skills into income: services you can offer, pricing AI-assisted work honestly, building a portfolio, and staying current as the tools change every week.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Identify AI-assisted services you can sell.</li><li>Price and present AI-assisted work honestly.</li><li>Build a system for staying current.</li></ul></div><h3>Services in demand</h3>\n<ul>\n<li>Music production, mixing and mastering with AI-assisted composition.</li>\n<li>Music videos, promos and social content.</li>\n<li>Voiceover, dubbing and podcast production.</li>\n<li>AI training and workshops for teams and schools.</li>\n<li>Websites, automations and AI assistants for small businesses.</li>\n</ul>\n<h3>Pricing honestly</h3>\n<p>Clients pay for results, taste and reliability, not hours of button-pressing. Price by project or package, disclose your use of AI, and include revisions. Your human skills (direction, editing, engineering, judgment) are the premium.</p>\n<h3>Portfolio and proof</h3>\n<p>Show before-and-after work, break down your process, and collect testimonials. Keep project files to demonstrate human authorship.</p>\n<h3>Staying current</h3>\n<p>Major tools update monthly. Set aside a weekly hour to test new releases on a standard task, and follow official release notes rather than hype. This course is updated on the same principle.</p><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Package pricing</dt><dd>Charging a fixed price for a defined deliverable instead of by the hour.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Design three service packages (starter, pro, premium) for one AI-assisted service, with deliverables, turnaround and price, and a one-paragraph AI disclosure for clients.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>Why should you price by outcome rather than hours?</li><li>What belongs in a strong AI-assisted portfolio piece?</li><li>Describe your weekly routine for staying current.</li></ol></div>"
-  },
-  {
-   "id": "cybernetics-singularity",
-   "number": 19,
-   "part": "The Future of Humans and AI",
-   "partNumber": 7,
-   "title": "Cybernetics & the Singularity",
-   "summary": "Where this is heading: exponential progress, Ray Kurzweil's predictions, the debate about artificial general intelligence, brain-computer interfaces such as Neuralink, and how AI safety research tries to keep it beneficial.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Explain exponential technology trends and the Singularity hypothesis.</li><li>Describe the current state of brain-computer interfaces.</li><li>Summarize the main positions in the AGI and AI-safety debate.</li></ul></div><h3>Exponential progress</h3>\n<p>Gordon Moore observed in 1965 that the number of transistors on a chip doubles roughly every two years. Futurist <strong>Ray Kurzweil</strong> generalized this into the <strong>Law of Accelerating Returns</strong>. In <em>The Singularity Is Nearer</em> (2024) he reaffirmed his predictions: human-level AI by 2029 and a <strong>Singularity</strong>, a merging of human and machine intelligence, around 2045. The amount of compute used to train frontier AI has grown even faster than Moore's law.</p>\n<h3>The AGI debate</h3>\n<p>Artificial general intelligence (AGI) means AI that can do most cognitive work as well as a skilled human. Some lab leaders expect it within a few years; critics argue current methods still lack reliable reasoning, memory and real-world understanding. What is clear is that capabilities in 2025 and 2026 advanced faster than most experts predicted, especially in coding and autonomous agents.</p>\n<h3>Cybernetics and brain-computer interfaces</h3>\n<p>Cybernetics, a term from Norbert Wiener in 1948, studies control and communication in animals and machines. Today that line is blurring in practice: <strong>Neuralink</strong> began human trials in 2024, with participants controlling computers by thought, and companies such as Synchron and Precision Neuroscience are testing their own implants. Hearing aids, cochlear implants and AI-powered prosthetics already augment millions of people.</p>\n<h3>Keeping it beneficial</h3>\n<p>AI safety research works on making powerful systems honest, controllable and aligned with human values. Anthropic's Responsible Scaling Policy, which adds safeguards as capabilities rise, is one example; government AI safety institutes and independent evaluators test frontier models before release.</p><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Singularity</dt><dd>A hypothetical point where technological growth becomes uncontrollable and irreversible, transforming civilization.</dd><dt>AGI</dt><dd>Artificial general intelligence, AI matching humans across most cognitive tasks.</dd><dt>BCI</dt><dd>Brain-computer interface, a device linking the brain directly to a computer.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Write a 500-word position paper: will AGI arrive before 2030? Use at least three sources from the last twelve months and present the strongest counter-argument fairly.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>What is the Law of Accelerating Returns?</li><li>What did Neuralink&#x27;s human trials demonstrate?</li><li>Why do AI labs publish safety and scaling policies?</li></ol></div>"
-  },
-  {
-   "id": "sociological-impacts-mta",
-   "number": 20,
-   "part": "The Future of Humans and AI",
-   "partNumber": 7,
-   "title": "Sociological Impacts, Philosophy & the MTA",
-   "summary": "What AI means for work, meaning and belief: jobs and the economy, creativity and the soul, and how communities such as the Mormon Transhumanist Association integrate technology and faith.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Analyze AI&#x27;s effects on work, education and the economy.</li><li>Discuss philosophical questions about creativity and consciousness.</li><li>Describe how the Mormon Transhumanist Association reconciles faith and technology.</li></ul></div><h3>Work and the economy</h3>\n<p>AI is reshaping work task by task rather than job by job. Entry-level writing, coding, support and design tasks are the most exposed; roles that combine AI fluency with judgment, relationships and physical skill are growing. Policy debates include retraining, shorter work weeks and universal basic income (UBI). Education is changing too: teachers are moving from banning AI to teaching responsible use, and to assignments that show the student's own thinking.</p>\n<h3>Creativity, meaning and the soul</h3>\n<p>If a machine can generate a song that moves a listener to tears, what is the value of human art? This course's answer is Synthetic Intelligence: meaning comes from human intention, experience and the choices a person makes. AI widens who can create, but the story, the taste and the connection with an audience remain human. Philosophers continue to debate whether future AI could be conscious, and AI labs have begun research into model welfare as a precaution.</p>\n<h3>The Mormon Transhumanist Association</h3>\n<p>The <strong>Mormon Transhumanist Association (MTA)</strong>, founded in 2006, is an example of faith and technology meeting rather than clashing. It holds that science and technology, including AI, radical life extension and human enhancement, can be means by which humanity fulfils a religious calling to grow toward God-like compassion and creativity, provided they are used ethically. Studying the MTA alongside secular transhumanism and religious critics of it helps students think clearly about values, not just tools.</p><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>UBI</dt><dd>Universal basic income, a regular payment to all citizens regardless of work.</dd><dt>Transhumanism</dt><dd>The movement to enhance human capacities through technology.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Hold a structured debate or write a dialogue between a secular transhumanist, an MTA member and a skeptic on the question: should humans use AI and technology to enhance themselves?</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>Which kinds of tasks are most exposed to AI, and which roles are growing?</li><li>How does the Synthetic Intelligence idea answer the question of AI and creativity?</li><li>What is the MTA&#x27;s view of technology and faith?</li></ol></div>"
-  },
-  {
-   "id": "capstone-project",
-   "number": 21,
-   "part": "Capstone",
-   "partNumber": 8,
-   "title": "Capstone: Your Synthetic Intelligence Production",
-   "summary": "Bring it all together: plan, produce and publish an original multimedia project using the tools and ethics from every part of the course, with documented human authorship.",
-   "bodyHtml": "<div class=\"lesson-objectives\"><h3>What you will learn</h3><ul><li>Plan a multi-tool production from brief to release.</li><li>Produce and publish an original work with AI and human contributions.</li><li>Document your process and present your results.</li></ul></div><h3>The brief</h3>\n<p>Create an original release that uses at least four of the course's tool categories. Example: an original song (Suno plus your DAW), cover art (image tool), a 30–60 second music video or promo (video generator and editor), a voiced trailer or podcast segment (ElevenLabs or Zencastr), and a simple landing page built with Claude.</p>\n<h3>Milestones</h3>\n<ol>\n<li><strong>Brief:</strong> audience, goal, tools and a timeline. Have Claude critique it.</li>\n<li><strong>Pre-production:</strong> lyrics or script, shot list, style references.</li>\n<li><strong>Production:</strong> generate, select and edit in each medium.</li>\n<li><strong>Finishing:</strong> mix, master, color, captions.</li>\n<li><strong>Release:</strong> publish with correct metadata and AI disclosure.</li>\n<li><strong>Process log:</strong> a short document listing each tool, what the AI produced, and what you created or changed. This is your evidence of human authorship and your portfolio case study.</li>\n</ol>\n<h3>Assessment checklist</h3>\n<ul>\n<li>Original idea with a clear audience.</li>\n<li>Professional finish in every medium.</li>\n<li>Ethical use: consent, disclosure and data care.</li>\n<li>Documented human contribution throughout.</li>\n</ul>\n<div class=\"callout\"><strong>Next step.</strong> Questions about your capstone? Reach Bradford Communications through the contact form on the home page.</div><div class=\"lesson-terms\"><h3>Key terms</h3><dl><dt>Process log</dt><dd>A record of how a work was made, showing tools used and human contributions.</dd></dl></div><div class=\"lesson-exercise\"><h3>Hands-on exercise</h3><p>Complete and publish your capstone project, then share the link and your process log.</p></div><div class=\"lesson-quiz\"><h3>Check your understanding</h3><ol><li>Which four tool categories will your capstone use?</li><li>What goes into a process log, and why does it matter?</li><li>How will you disclose AI use in your release?</li></ol></div>"
-  }
- ]
+    "title": "Synthetic Intelligence & Human Integration",
+    "edition": "December 2026 edition",
+    "updated": "2026-12-20",
+    "parts": [
+        {
+            "number": 1,
+            "title": "Foundations: How AI Works",
+            "intro": "Before you use AI well, understand what it is. These lessons explain Synthetic Intelligence and how neural networks and large language models actually work."
+        },
+        {
+            "number": 2,
+            "title": "The Frontier Models",
+            "intro": "The major AI assistants as of December 2026, with Anthropic Claude first, and how to choose between them."
+        },
+        {
+            "number": 3,
+            "title": "Working With AI: Prompts, Agents & Vibe Coding",
+            "intro": "How to direct AI like a professional: prompting, context, AI agents and building software by describing it."
+        },
+        {
+            "number": 4,
+            "title": "Generative Media & Production",
+            "intro": "The creator's toolkit: images, music, voice, video, editing and distribution, always finished by a human."
+        },
+        {
+            "number": 5,
+            "title": "Building Your Own AI",
+            "intro": "Go beyond the apps with APIs, your own data, fine-tuning and models you run yourself."
+        },
+        {
+            "number": 6,
+            "title": "Ethics, Law & Business",
+            "intro": "Use AI legally, ethically and profitably: data, NDAs, copyright, consent, disclosure and running a business."
+        },
+        {
+            "number": 7,
+            "title": "The Future of Humans and AI",
+            "intro": "Where this is going: the Singularity, cybernetics, and what AI means for society, meaning and faith."
+        },
+        {
+            "number": 8,
+            "title": "Capstone",
+            "intro": "Put every part of the course to work in one original production."
+        }
+    ],
+    "modules": [
+        {
+            "id": "what-is-synthetic-intelligence",
+            "number": 1,
+            "part": "Foundations: How AI Works",
+            "partNumber": 1,
+            "title": "What Synthetic Intelligence Means",
+            "summary": "The course starts with the idea behind everything here: Synthetic Intelligence is what you get when AI and real human skill work together, with the human in charge."
+        },
+        {
+            "id": "neural-networks-and-llms",
+            "number": 2,
+            "part": "Foundations: How AI Works",
+            "partNumber": 1,
+            "title": "Neural Networks, Transformers & Large Language Models",
+            "summary": "How the engine actually works: neurons and weights, the Transformer, tokens and context windows, training, and the reasoning models that changed AI in 2025 and 2026."
+        },
+        {
+            "id": "anthropic-claude",
+            "number": 3,
+            "part": "The Frontier Models",
+            "partNumber": 2,
+            "title": "Anthropic Claude: The No. 1 Model in This Course",
+            "summary": "Claude, made by Anthropic, is the model this course is built around: the current Claude family, why it leads for writing, coding and agent work, and how to use Claude, Claude Code and Cowork."
+        },
+        {
+            "id": "openai-gpt",
+            "number": 4,
+            "part": "The Frontier Models",
+            "partNumber": 2,
+            "title": "OpenAI GPT & ChatGPT",
+            "summary": "The company that started the chatbot era: the GPT-6 family, ChatGPT's features, Codex, and the lesson of Sora's shutdown."
+        },
+        {
+            "id": "google-gemini",
+            "number": 5,
+            "part": "The Frontier Models",
+            "partNumber": 2,
+            "title": "Google Gemini",
+            "summary": "Google's natively multimodal model family, its tight fit with Google Workspace and Android, and Google's media models: Nano Banana images, Veo video and Lyria music."
+        },
+        {
+            "id": "grok-deepseek-open-models",
+            "number": 6,
+            "part": "The Frontier Models",
+            "partNumber": 2,
+            "title": "xAI Grok, DeepSeek & the Open-Weight Field",
+            "summary": "The challengers: Grok's real-time access to X, DeepSeek's efficient open models, and the open-weight families from Meta, Mistral, Alibaba Qwen and Moonshot Kimi."
+        },
+        {
+            "id": "choosing-a-model",
+            "number": 7,
+            "part": "The Frontier Models",
+            "partNumber": 2,
+            "title": "Choosing the Right Model for the Job",
+            "summary": "A practical comparison of the major assistants, how to read benchmarks with healthy skepticism, and how to build a personal toolkit that won't break when one tool changes."
+        },
+        {
+            "id": "prompting-and-context",
+            "number": 8,
+            "part": "Working With AI: Prompts, Agents & Vibe Coding",
+            "partNumber": 3,
+            "title": "Prompting & Context Engineering",
+            "summary": "How to get professional results: clear instructions, examples, roles, structure, and giving the model the right context instead of hoping it already knows."
+        },
+        {
+            "id": "agents-and-vibe-coding",
+            "number": 9,
+            "part": "Working With AI: Prompts, Agents & Vibe Coding",
+            "partNumber": 3,
+            "title": "AI Agents, MCP & Vibe Coding",
+            "summary": "From chatting to doing: how AI agents use tools, how the Model Context Protocol connects them to your apps, and how vibe coding lets non-programmers build real software with Claude Code, Antigravity and similar tools."
+        },
+        {
+            "id": "image-creation",
+            "number": 10,
+            "part": "Generative Media & Production",
+            "partNumber": 4,
+            "title": "Image Creation",
+            "summary": "From capturing photons to generating pixels: today's leading image tools (Nano Banana, ChatGPT images, Midjourney, Adobe Firefly, Ideogram and Flux), how to prompt them, and how to keep a consistent look."
+        },
+        {
+            "id": "music-suno-daw",
+            "number": 11,
+            "part": "Generative Media & Production",
+            "partNumber": 4,
+            "title": "AI Music: Suno, Udio & the Professional DAW",
+            "summary": "How AI music generation works today, the Suno workflow from prompt to stems, the licensing changes of 2025 and 2026, and finishing tracks in Ableton Live like a real audio engineer."
+        },
+        {
+            "id": "voice-elevenlabs",
+            "number": 12,
+            "part": "Generative Media & Production",
+            "partNumber": 4,
+            "title": "Voice AI: ElevenLabs",
+            "summary": "Synthetic voice for narration, dubbing and characters: text to speech, voice cloning, speech to speech, transcription and voice agents, plus the consent rules every professional must follow."
+        },
+        {
+            "id": "video-generation",
+            "number": 13,
+            "part": "Generative Media & Production",
+            "partNumber": 4,
+            "title": "AI Video Generation",
+            "summary": "The fastest-moving area of AI: the leading video models of late 2026 (Google Veo, Kling, Runway, Luma, Seedance and others), how to direct them like a cinematographer, and how to build longer pieces from short shots."
+        },
+        {
+            "id": "editing-assembly",
+            "number": 14,
+            "part": "Generative Media & Production",
+            "partNumber": 4,
+            "title": "Editing & Assembly: Clipchamp, CapCut & DaVinci Resolve",
+            "summary": "Generation is only the raw footage. This lesson covers assembling AI and real footage into a finished piece, using the AI features now built into Clipchamp, CapCut, DaVinci Resolve and Premiere Pro."
+        },
+        {
+            "id": "publishing-distribution",
+            "number": 15,
+            "part": "Generative Media & Production",
+            "partNumber": 4,
+            "title": "Publishing & Distribution: Zencastr, DistroKid & Platforms",
+            "summary": "Getting your work heard and paid: recording and publishing podcasts with Zencastr, releasing music through DistroKid, platform rules for AI content, and the metadata that gets you paid."
+        },
+        {
+            "id": "building-your-own-ai",
+            "number": 16,
+            "part": "Building Your Own AI",
+            "partNumber": 5,
+            "title": "Building Your Own AI: APIs, Fine-Tuning & Local Models",
+            "summary": "Going beyond the apps: using model APIs, building assistants grounded in your own documents (RAG), fine-tuning, and running open-weight models on your own hardware."
+        },
+        {
+            "id": "ethics-law-ndas",
+            "number": 17,
+            "part": "Ethics, Law & Business",
+            "partNumber": 6,
+            "title": "Ethics, Law, NDAs & Copyright",
+            "summary": "The legal and ethical side of synthetic media: protecting client data and NDAs, who owns AI output, training-data lawsuits, deepfakes and voice rights, disclosure, and new laws such as the EU AI Act."
+        },
+        {
+            "id": "ai-business",
+            "number": 18,
+            "part": "Ethics, Law & Business",
+            "partNumber": 6,
+            "title": "Making a Living With Synthetic Intelligence",
+            "summary": "Turning skills into income: services you can offer, pricing AI-assisted work honestly, building a portfolio, and staying current as the tools change every week."
+        },
+        {
+            "id": "cybernetics-singularity",
+            "number": 19,
+            "part": "The Future of Humans and AI",
+            "partNumber": 7,
+            "title": "Cybernetics & the Singularity",
+            "summary": "Where this is heading: exponential progress, Ray Kurzweil's predictions, the debate about artificial general intelligence, brain-computer interfaces such as Neuralink, and how AI safety research tries to keep it beneficial."
+        },
+        {
+            "id": "sociological-impacts-mta",
+            "number": 20,
+            "part": "The Future of Humans and AI",
+            "partNumber": 7,
+            "title": "Sociological Impacts, Philosophy & the MTA",
+            "summary": "What AI means for work, meaning and belief: jobs and the economy, creativity and the soul, and how communities such as the Mormon Transhumanist Association integrate technology and faith."
+        },
+        {
+            "id": "capstone-project",
+            "number": 21,
+            "part": "Capstone",
+            "partNumber": 8,
+            "title": "Capstone: Your Synthetic Intelligence Production",
+            "summary": "Bring it all together: plan, produce and publish an original multimedia project using the tools and ethics from every part of the course, with documented human authorship."
+        }
+    ]
 }

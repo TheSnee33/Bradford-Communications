@@ -20,7 +20,7 @@ jobs:
       - name: Collect website files
         run: |
           mkdir -p dist
-          cp -r index.html curriculum.html 404.html robots.txt sitemap.xml .htaccess css js data media dist/
+          cp -r index.html curriculum.html 404.html robots.txt sitemap.xml .htaccess course.php book.php course-approve-d73eb42ddb.php app admin account css js data media dist/
 
       - name: Upload to BlueHost
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

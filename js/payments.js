@@ -4,6 +4,7 @@
  * happens on Stripe's hosted page, so no card data touches this site.
  */
 export async function renderPayments() {
+  showBooking();
   const btn = document.getElementById('pay-btn');
   if (!btn) return;
   const label = btn.querySelector('span');
@@ -36,5 +37,16 @@ export async function renderPayments() {
     }
   } catch {
     // Leave the button in its "coming soon" state.
+  }
+}
+
+/** Shows the "Book an intro session" buttons while Rick has bookings open. */
+async function showBooking() {
+  try {
+    const res = await fetch(new URL('../data/booking.json', import.meta.url), { cache: 'no-cache' });
+    const open = res.ok && (await res.json()).open;
+    document.querySelectorAll('[data-book]').forEach((a) => { a.hidden = !open; });
+  } catch {
+    // Leave the buttons hidden.
   }
 }
