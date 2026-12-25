@@ -61,11 +61,31 @@
         ]
       },
       {
-        "video": "a-war-within-a-war",
+        "video": "war-within-a-war",
         "ranges": [
           [
-            9.5,
-            41.6
+            23.5,
+            31
+          ],
+          [
+            47.5,
+            64
+          ],
+          [
+            66,
+            75.5
+          ],
+          [
+            85.5,
+            98
+          ],
+          [
+            162,
+            191.5
+          ],
+          [
+            202,
+            215
           ]
         ]
       }
@@ -121,11 +141,11 @@
       "orientation": "landscape"
     },
     {
-      "id": "a-war-within-a-war",
-      "title": "A War Within A War",
+      "id": "war-within-a-war",
+      "title": "War Within A War",
       "subtitle": "Music video",
-      "src": "media/video/a-war-within-a-war.mp4",
-      "poster": "media/img/poster-a-war-within-a-war.jpg",
+      "src": "media/video/war-within-a-war.mp4",
+      "poster": "media/img/poster-war-within-a-war.jpg",
       "orientation": "landscape"
     }
   ],
