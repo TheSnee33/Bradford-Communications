@@ -5,7 +5,10 @@ require __DIR__ . '/../app/layout.php';
 require __DIR__ . '/../app/auth.php';
 
 $me = current_user('student');
-if (!$me) auth_page('student');
+if (!$me) {
+  if (isset($_COOKIE['bc_member'])) { member_hint(1); redirect($_SERVER['REQUEST_URI']); }
+  auth_page('student');
+}
 
 $error = $ok = null;
 $do = $_SERVER['REQUEST_METHOD'] === 'POST' ? field('do') : '';
@@ -70,4 +73,4 @@ page_top('My account'); ?>
       </div>
       <?php security_panel($me, $csrf) ?>
     </div>
-<?php page_bottom('account.js?v=20261225a');
+<?php page_bottom('account.js?v=20261225b');

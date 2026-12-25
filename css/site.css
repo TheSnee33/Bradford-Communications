@@ -138,9 +138,21 @@ p { margin: 0 0 1em; }
   box-shadow: 0 0 16px rgba(99, 91, 255, 0.55);
 }
 .pay-btn:hover { background: #4f46e5; color: #fff; text-decoration: none; }
+.join-btn { background: linear-gradient(100deg, #7c3aed, #2f5bea); }
+.join-btn:hover { background: linear-gradient(100deg, #6d28d9, #1d4ed8); }
+[data-member] .join-btn, html:not([data-member]) #pay-btn { display: none; }
+@media (max-width: 480px) { .join-btn svg { display: none; } .join-btn { padding: 0 0.7rem; font-size: 0.82rem; letter-spacing: 0.04em; } }
 .pay-btn[aria-disabled="true"] { opacity: 0.85; cursor: default; }
 
-@media (max-width: 1160px) {
+@media (min-width: 1221px) {
+  .header-inner { width: min(100% - 2.5rem, 1480px); }
+  .nav a { white-space: nowrap; }
+}
+@media (min-width: 1221px) and (max-width: 1440px) {
+  .nav a { padding-inline: 0.5rem; letter-spacing: 0.04em; font-size: 0.9rem; }
+  .brand-text { letter-spacing: 0.06em; }
+}
+@media (max-width: 1220px) {
   .menu-toggle { display: inline-grid; }
   .nav {
     position: fixed; inset: 72px 0 auto 0; flex-direction: column; align-items: stretch;

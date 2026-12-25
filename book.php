@@ -90,4 +90,4 @@ page_top('Book an intro session');
       </form>
 <?php endif ?>
     </div>
-<?php page_bottom('booking.js?v=20261224a');
+<?php page_bottom('booking.js?v=20261225b');

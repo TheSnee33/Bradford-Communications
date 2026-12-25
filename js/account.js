@@ -1,8 +1,10 @@
 // Create-account, sign-in and two-step screens.
 import { initChrome } from './ui.js?v=20261220m';
 import qrcode from './vendor/qrcode.js?v=204';
+import { renderPayments } from './payments.js?v=20261225b';
 
 initChrome();
+renderPayments();
 
 // The QR code is drawn here in the browser, so the secret never goes to another site.
 document.querySelectorAll('[data-qr]').forEach((el) => {

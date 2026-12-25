@@ -1,7 +1,9 @@
 // Booking page: month calendar and time buttons, shown in the visitor's time zone.
 import { initChrome } from './ui.js?v=20261220m';
+import { renderPayments } from './payments.js?v=20261225b';
 
 initChrome();
+renderPayments();
 document.querySelectorAll('[data-local]').forEach((el) => {
   el.textContent = new Date(el.dataset.local * 1000).toLocaleString([], {
     weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',

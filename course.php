@@ -20,4 +20,4 @@ page_top('Your course'); ?>
       <p class="signed-in"><span>Signed in as <?= h($user['email']) ?></span><a class="btn btn-ghost" href="<?= HOME[$user['role']] ?>"><?= $user['role'] === 'admin' ? 'Admin portal' : 'My account' ?></a></p>
     </div></section>
     <?= course_view() ?>
-<?php page_bottom('course-full.js?v=20261224a');
+<?php page_bottom('course-full.js?v=20261225b');

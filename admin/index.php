@@ -307,4 +307,4 @@ if ($tab === 'home'):
       <?php security_panel($me, $csrf) ?>
 <?php endif ?>
     </div></div>
-<?php page_bottom($tab === 'curriculum' ? 'course-full.js?v=20261224a' : 'account.js?v=20261225a');
+<?php page_bottom($tab === 'curriculum' ? 'course-full.js?v=20261225b' : 'account.js?v=20261225b');

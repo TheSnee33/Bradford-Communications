@@ -145,10 +145,16 @@ function client_ip(): string { return $_SERVER['REMOTE_ADDR'] ?? '-'; }
 
 function cookie_name(string $role): string { return $role === 'admin' ? 'bc_admin' : 'bc_student'; }
 
+/** Tells the public pages which header button to show. It is not a sign-in. */
+function member_hint(int $expires): void {
+  setcookie('bc_member', $expires > time() ? '1' : '', ['expires' => $expires, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']), 'samesite' => 'Lax']);
+}
+
 function set_session_cookie(string $role, string $value, int $expires): void {
   setcookie(cookie_name($role), $value, [
     'expires' => $expires, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']), 'httponly' => true, 'samesite' => 'Lax',
   ]);
+  if ($role === 'student') member_hint($expires);
 }
 
 function start_session(string $email, string $role): void {

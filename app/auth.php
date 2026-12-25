@@ -206,7 +206,7 @@ function auth_top(string $role, string $title, int $at = 0): void {
   }
 }
 
-function auth_bottom(): never { echo '</div></div></div>'; page_bottom('account.js?v=20261225a'); exit; }
+function auth_bottom(): never { echo '</div></div></div>'; page_bottom('account.js?v=20261225b'); exit; }
 
 function hidden(array $fields): string {
   $out = '';

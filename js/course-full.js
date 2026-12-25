@@ -2,8 +2,10 @@
 // (app/core.php course_view) puts the lessons in the page after checking the sign-in.
 // The left-hand menu lists each part; clicking a part shows only that part.
 import { initChrome, esc } from './ui.js?v=20261220m';
+import { renderPayments } from './payments.js?v=20261225b';
 
 initChrome();
+renderPayments();
 render();
 
 function render() {

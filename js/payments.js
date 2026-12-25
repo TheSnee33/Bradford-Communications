@@ -1,10 +1,14 @@
 /**
- * Header "Pay" button. Its Stripe Payment Link comes from data/payments.json
+ * Header button. Visitors see "Make an account"; signed-in customers see "Pay"
+ * (the bc_member cookie only picks the button, it grants nothing). The Pay
+ * button's Stripe Payment Link comes from data/payments.json
  * (JSON is served uncached, so edits there show up right away). Payment
  * happens on Stripe's hosted page, so no card data touches this site.
  */
 export async function renderPayments() {
   showBooking();
+  const member = document.documentElement.dataset.member === '1';
+  if (member) document.querySelectorAll('[data-account]').forEach((a) => { a.textContent = 'My account'; });
   const btn = document.getElementById('pay-btn');
   if (!btn) return;
   const label = btn.querySelector('span');
@@ -25,10 +29,11 @@ export async function renderPayments() {
       btn.title = 'Pay securely with Stripe';
     }
     // "Get the full course" buttons use the fixed-price course checkout
-    // (courseLink), falling back to the general payment link.
+    // (courseLink), falling back to the general payment link. Visitors make an
+    // account first (the link in the page), then buy from their account.
     const course = (settings.courseLink || '').trim();
     const courseHref = /^https:\/\//.test(course) ? course : link;
-    if (/^https:\/\//.test(courseHref)) {
+    if (member && /^https:\/\//.test(courseHref)) {
       document.querySelectorAll('[data-pay]').forEach((a) => {
         a.href = courseHref;
         a.target = '_blank';
