@@ -244,6 +244,7 @@ function sign_in_view(string $role, string $email, array $carry, ?string $error,
         <div class="field"><label for="h-email">Account email</label><input id="h-email" name="email" type="email" autocomplete="email" required></div>
         <div><button class="btn btn-ghost" name="auth" value="help">Ask for help</button></div>
       </form></details>
+    <p class="hint">Site owner? <a href="<?= HOME['admin'] ?>">Go to the admin sign-in</a></p>
     <?php endif;
   auth_bottom();
 }
