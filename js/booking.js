@@ -1,6 +1,6 @@
 // Booking page: month calendar and time buttons, shown in the visitor's time zone.
 import { initChrome } from './ui.js?v=20261220m';
-import { renderPayments } from './payments.js?v=20261225b';
+import { renderPayments } from './payments.js?v=20261226a';
 
 initChrome();
 renderPayments();

@@ -140,7 +140,8 @@ p { margin: 0 0 1em; }
 .pay-btn:hover { background: #4f46e5; color: #fff; text-decoration: none; }
 .join-btn { background: linear-gradient(100deg, #7c3aed, #2f5bea); }
 .join-btn:hover { background: linear-gradient(100deg, #6d28d9, #1d4ed8); }
-[data-member] .join-btn, html:not([data-member]) #pay-btn { display: none; }
+[data-member] .join-btn { display: none; }
+.lessons-btn { height: 48px; padding: 0 1.6rem; font-size: 0.95rem; }
 @media (max-width: 480px) { .join-btn svg { display: none; } .join-btn { padding: 0 0.7rem; font-size: 0.82rem; letter-spacing: 0.04em; } }
 .pay-btn[aria-disabled="true"] { opacity: 0.85; cursor: default; }
 

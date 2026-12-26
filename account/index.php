@@ -73,4 +73,4 @@ page_top('My account'); ?>
       </div>
       <?php security_panel($me, $csrf) ?>
     </div>
-<?php page_bottom('account.js?v=20261225b');
+<?php page_bottom('account.js?v=20261226a');

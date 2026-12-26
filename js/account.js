@@ -1,7 +1,7 @@
 // Create-account, sign-in and two-step screens.
 import { initChrome } from './ui.js?v=20261220m';
 import qrcode from './vendor/qrcode.js?v=204';
-import { renderPayments } from './payments.js?v=20261225b';
+import { renderPayments } from './payments.js?v=20261226a';
 
 initChrome();
 renderPayments();
