@@ -1,6 +1,5 @@
 {
-  "_help": "Stripe settings for the Pay button in the top-right header. Put a Stripe Payment Link (https://buy.stripe.com/...) in paymentLink. Leave it empty and the button shows 'coming soon'. NEVER put a Stripe secret key (sk_...) in this file.",
-  "label": "Pay",
+  "_help": "Stripe links. courseLink = $99.99 course checkout used by the purple 'Get lessons' buttons on the curriculum page. paymentLink = pay-what-you-want link (no longer shown in the header; Rick removed the header Pay button 2026-12-26). NEVER put a Stripe secret key (sk_...) in this file.",
   "paymentLink": "https://buy.stripe.com/5kQ28j3aA2D53wQ1Rx1RC05",
   "_mode": "LIVE link (real charges). Sandbox test link for reference: https://buy.stripe.com/test_fZu5kwbLbcHS1bc2Zze7m05",
   "courseLink": "https://buy.stripe.com/7sY9AL26wgtV0kE53J1RC06",

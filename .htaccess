@@ -14,8 +14,11 @@ ErrorDocument 403 /404.html
   RewriteCond %{HTTP_HOST} ^bradfordcomm\.com$ [NC]
   RewriteRule ^ https://www.bradfordcomm.com%{REQUEST_URI} [L,R=301]
   # Never serve repository source material or tooling if it gets uploaded
-  RewriteRule ^(AI\ Music|AI\ Curriculum|AI\ Videos|Slideshow\ Enhancement|Teaching_Materials|assets|\.git|\.github)(/|$) - [F,L,NC]
+  RewriteRule ^(AI\ Music|AI\ Curriculum|AI\ Videos|Slideshow\ Enhancement|Teaching_Materials|assets|course-content|app|tools|\.git|\.github)(/|$) - [F,L,NC]
   RewriteRule (^|/)(README\.md|\.gitignore)$ - [F,L,NC]
+  # The paid course page checks the sign-in before it shows any lesson.
+  RewriteRule ^course-access-826a6350\.html$ course.php [L]
+  RewriteRule ^course-owner-872a2593\.html$ /admin/?tab=curriculum [L,R=302]
   # Hotlink and direct-download protection for music and video files:
   # only serve them when the request comes from a page on bradfordcomm.com.
   RewriteCond %{HTTP_REFERER} !^https?://(www\.)?bradfordcomm\.com/ [NC]
