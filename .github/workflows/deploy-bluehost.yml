@@ -1,0 +1,39 @@
+# Deploys the website files (not the source material) to BlueHost over FTPS.
+# Runs only when started by hand from the Actions tab, and only after these
+# repository secrets are set: BLUEHOST_FTP_SERVER, BLUEHOST_FTP_USERNAME,
+# BLUEHOST_FTP_PASSWORD. See README.md > "Deploying to BlueHost".
+name: Deploy to BlueHost
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-bluehost
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect website files
+        run: |
+          mkdir -p dist
+          cp -r index.html curriculum.html 404.html robots.txt sitemap.xml .htaccess css js data media dist/
+
+      - name: Upload to BlueHost
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.BLUEHOST_FTP_SERVER }}
+          username: ${{ secrets.BLUEHOST_FTP_USERNAME }}
+          password: ${{ secrets.BLUEHOST_FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ./public_html/
+          # Keep the large videos that were uploaded by hand.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            media/video/i-am-the-storm.mp4
+            media/video/rain-and-the-rise.mp4

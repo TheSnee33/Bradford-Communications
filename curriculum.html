@@ -1,316 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Synthetic Intelligence Integration - Bradford Communications LLC</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="assets/logo.png">
-    <style>
-        body {
-            font-family: Arial, Helvetica, sans-serif !important;
-        }
-        
-        .curriculum-layout {
-            display: flex;
-            margin-top: 80px;
-            min-height: calc(100vh - 80px);
-        }
-
-        .curriculum-sidebar {
-            width: 350px;
-            background-color: var(--card-bg);
-            border-right: 1px solid var(--border-color);
-            position: fixed;
-            height: calc(100vh - 80px);
-            overflow-y: auto;
-            padding: 2rem 1rem;
-            z-index: 10;
-        }
-
-        .curriculum-sidebar h3 {
-            margin-bottom: 1.5rem;
-            color: var(--primary-color);
-            text-transform: uppercase;
-            font-size: 1.1rem;
-            letter-spacing: 1px;
-            padding-left: 0.5rem;
-        }
-
-        .curriculum-sidebar ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            padding-left: 0;
-        }
-
-        .curriculum-sidebar a {
-            font-weight: bold;
-            font-size: 0.95rem;
-            display: block;
-            padding: 0.75rem;
-            border-radius: 4px;
-            transition: background-color 0.2s;
-            text-decoration: none;
-            color: var(--text-color);
-        }
-
-        .curriculum-sidebar a:hover, .curriculum-sidebar a.active {
-            background-color: rgba(59, 130, 246, 0.1);
-            color: var(--primary-color);
-        }
-
-        .curriculum-content-area {
-            margin-left: 350px;
-            padding: 4rem 6rem;
-            max-width: 1000px;
-            width: 100%;
-        }
-
-        .module-section {
-            margin-bottom: 6rem;
-            padding-bottom: 4rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .module-section h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            color: var(--primary-color);
-            line-height: 1.2;
-        }
-
-        .module-section h2 {
-            font-size: 1.8rem;
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-        }
-
-        .module-section p {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            margin-bottom: 1.5rem;
-        }
-
-        .module-section ul {
-            margin-left: 2rem;
-            margin-bottom: 1.5rem;
-            font-size: 1.1rem;
-            line-height: 1.8;
-        }
-
-        .module-section li {
-            margin-bottom: 0.5rem;
-        }
-
-        @media (max-width: 900px) {
-            .curriculum-layout {
-                flex-direction: column;
-            }
-            .curriculum-sidebar {
-                width: 100%;
-                position: relative;
-                height: auto;
-                border-right: none;
-                border-bottom: 1px solid var(--border-color);
-            }
-            .curriculum-content-area {
-                margin-left: 0;
-                padding: 2rem;
-            }
-            .module-section h1 {
-                font-size: 2.2rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Curriculum | Bradford Communications LLC</title>
+  <meta name="description" content="The Synthetic Intelligence &amp; Human Integration curriculum: 13 modules on AI models, AI media production tools, ethics and the future of AI.">
+  <link rel="canonical" href="https://www.bradfordcomm.com/curriculum.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Curriculum | Bradford Communications LLC">
+  <meta property="og:description" content="AI-powered music, video and media production, plus hands-on AI training.">
+  <meta property="og:url" content="https://www.bradfordcomm.com/curriculum.html">
+  <meta property="og:image" content="https://www.bradfordcomm.com/media/img/hero-poster.jpg">
+  <meta name="theme-color" content="#05070c">
+  <link rel="icon" type="image/png" href="media/img/favicon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () { try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
+  </script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="logo-container">
-            <a href="index.html" style="display:flex; align-items:center; gap:1rem; text-decoration:none;">
-                <img src="assets/logo.png" alt="Bradford Communications Logo" class="logo" id="site-logo">
-                <span class="logo-text">BRADFORD COMMUNICATIONS</span>
-            </a>
-        </div>
-        <nav class="main-nav">
-            <a href="index.html#hero">Home</a>
-            <a href="index.html#portfolio">Portfolio</a>
-            <a href="curriculum.html" class="nav-btn-green">Learn How</a>
-            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Light/Dark Mode">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="3"></circle>
-                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-                </svg>
-            </button>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Bradford Communications home">
+        <picture>
+          <source srcset="media/img/logo.webp" type="image/webp">
+          <img src="media/img/logo.png" alt="" width="63" height="46">
+        </picture>
+        <span class="brand-text">Bradford <span>Communications</span></span>
+      </a>
+      <div class="header-actions">
+        <nav class="nav" id="site-nav" aria-label="Main">
+          <a href="./#services">Services</a>
+          <a href="./#portfolio">Portfolio</a>
+          <a href="curriculum.html" aria-current="page">Curriculum</a>
+          <a href="./#contact">Contact</a>
+          <a class="nav-cta" href="./#contact">Book a class</a>
         </nav>
-    </header>
-
-    <div class="curriculum-layout">
-        <aside class="curriculum-sidebar">
-            <h3>Synthetic Integration</h3>
-            <ul id="curriculum-nav">
-                <li><a href="#mod-1" class="active">1. Neural Network Architecture</a></li>
-                <li><a href="#mod-2">2. OpenAI GPT, Gemini, DeepSeek, Grok</a></li>
-                <li><a href="#mod-3">3. Anthropic Claude, Google Antigravity</a></li>
-                <li><a href="#mod-4">4. Image Creation (Midjourney, GPT, Gemini)</a></li>
-                <li><a href="#mod-5">5. Suno for Music, Ableton</a></li>
-                <li><a href="#mod-6">6. ElevenLabs.io (TTS, STT, Voice Mod)</a></li>
-                <li><a href="#mod-7">7. Kling, Luma Dream Machine, Sora</a></li>
-                <li><a href="#mod-8">8. ClipChamp Editing</a></li>
-                <li><a href="#mod-9">9. Zencastr & DistroKid Publishing</a></li>
-                <li><a href="#mod-10">10. Building Your Own AI Models</a></li>
-                <li><a href="#mod-11">11. Ethics, Lawful, and NDA Damage</a></li>
-                <li><a href="#mod-12">12. Cybernetics & The Singularity</a></li>
-                <li><a href="#mod-13">13. Sociological Impacts & MTA</a></li>
-            </ul>
-        </aside>
-
-        <main class="curriculum-content-area">
-            
-            <section id="mod-1" class="module-section">
-                <h1>1. Neural Network Architecture</h1>
-                <p>To master synthetic intelligence, one must first understand its foundational anatomy. Artificial Neural Networks (ANNs) are computational models inspired by the human brain, designed to recognize complex patterns and infer relationships from vast amounts of data.</p>
-                <h2>The Anatomy of a Node</h2>
-                <p>At the core of an ANN is the "node" or "perceptron." Each node receives input data, assigns it a specific "weight" (importance), and adds a "bias" (a threshold). This data is passed through an Activation Function (like ReLU or Sigmoid), which decides whether the node should "fire" and pass the signal to the next layer.</p>
-                <h2>Deep Learning & Transformers</h2>
-                <p>When networks stack multiple hidden layers, they become "Deep Learning" models. In 2017, Google introduced the <strong>Transformer architecture</strong>, which relies on "Self-Attention" mechanisms. This allows the network to process entire sequences of data simultaneously rather than chronologically, giving the model an unprecedented understanding of context. This architecture is the engine behind every modern LLM.</p>
-            </section>
-
-            <section id="mod-2" class="module-section">
-                <h1>2. OpenAI GPT, Gemini, DeepSeek, Grok</h1>
-                <p>The landscape of Large Language Models (LLMs) is dominated by a few titanic foundational models, each with distinct flavors, training paradigms, and capabilities.</p>
-                <ul>
-                    <li><strong>OpenAI GPT (Generative Pre-trained Transformer):</strong> The pioneer of the modern LLM era. GPT-4 remains the industry standard for complex reasoning, multi-modal understanding, and nuanced creative writing.</li>
-                    <li><strong>Google Gemini:</strong> Built from the ground up as a native multi-modal model. Unlike others that bolt image recognition onto text models, Gemini processes text, code, audio, and video interchangeably from its core.</li>
-                    <li><strong>DeepSeek:</strong> An open-weight powerhouse emerging from China, prioritizing extreme efficiency, math, and coding benchmarks, often outperforming much larger models at a fraction of the compute cost.</li>
-                    <li><strong>xAI Grok:</strong> Integrated directly into the X (Twitter) ecosystem, Grok's primary differentiator is its access to real-time, unfiltered global data streams and a deliberately rebellious, anti-woke personality framework.</li>
-                </ul>
-            </section>
-
-            <section id="mod-3" class="module-section">
-                <h1>3. Anthropic Claude, Google Antigravity (Vibe Coding)</h1>
-                <p>Moving beyond simple chat interfaces, we enter the realm of specialized, agentic assistants and "Vibe Coding."</p>
-                <h2>Anthropic Claude</h2>
-                <p>Claude (specifically the Opus and Sonnet models) is renowned for its "Constitutional AI" training, which drastically reduces hallucinations and provides an extremely large context window (capable of reading entire books in seconds). It is widely considered the superior model for coding, long-form editing, and complex data analysis.</p>
-                <h2>Google Antigravity & Vibe Coding</h2>
-                <p><strong>Vibe Coding</strong> represents the future of software development. Instead of writing syntax line-by-line, a user communicates their "vibe" or intention to an agentic system like Google Antigravity. Antigravity acts as a senior developer, autonomously traversing file systems, executing terminal commands, creating web apps, and self-correcting bugs on the fly based purely on natural language direction.</p>
-            </section>
-
-            <section id="mod-4" class="module-section">
-                <h1>4. Image Creation (Midjourney, GPT, Gemini)</h1>
-                <p>The shift from capturing photons to generating pixels.</p>
-                <h2>Midjourney</h2>
-                <p>Midjourney V6 operates via Discord and remains the undisputed king of cinematic, highly-stylized, and photorealistic imagery. It requires specialized prompting techniques—using parameters like `--ar 16:9` for aspect ratios, `--stylize`, and `--chaos`—to control the diffusion process and yield gallery-quality art.</p>
-                <h2>GPT (DALL-E 3) & Gemini</h2>
-                <p>DALL-E 3 (integrated into ChatGPT) excels at <strong>prompt adherence</strong>. It perfectly understands complex spatial relationships and text rendering within images, though it tends to lean toward a more polished, "stock photo" aesthetic compared to Midjourney. Gemini uses Google's Imagen model, offering blazingly fast generation and deep integration into the Google Workspace ecosystem.</p>
-            </section>
-
-            <section id="mod-5" class="module-section">
-                <h1>5. Suno for Music, Ableton</h1>
-                <p>Synthetic audio generation has cracked the code on emotional resonance and musical structure.</p>
-                <h2>Suno</h2>
-                <p>Suno is the premier AI music generator. By providing lyrics (or letting the AI write them) and defining genres (e.g., "Dark Cyberpunk Synthwave, Female Vocals, 120 BPM"), Suno synthesizes full vocals, instrumentation, and mastering in seconds. It understands song structure—verses, choruses, bridges, and drops.</p>
-                <h2>Integration with Ableton</h2>
-                <p>The professional workflow does not stop at Suno. Producers use AI separation tools to isolate the stems (vocals, drums, bass) generated by Suno. These stems are then imported into a Digital Audio Workstation (DAW) like <strong>Ableton Live</strong>, where human producers apply EQ, compression, custom MIDI overlays, and structural edits, perfectly blending synthetic generation with human musicality.</p>
-            </section>
-
-            <section id="mod-6" class="module-section">
-                <h1>6. ElevenLabs.io | Text to Speech, Speech to Text, Speech Modification</h1>
-                <p>Voice is the ultimate vector for human connection, and ElevenLabs currently possesses the most advanced synthetic voice engine on Earth.</p>
-                <ul>
-                    <li><strong>Text-to-Speech (TTS):</strong> Generating hyper-realistic human speech with nuanced emotion, breath patterns, and pacing.</li>
-                    <li><strong>Voice Cloning:</strong> Providing a 1-minute audio sample to create a digital clone of anyone's voice. This is heavily utilized for Automated Dialogue Replacement (ADR) in film, podcast localization, and audiobook narration.</li>
-                    <li><strong>Speech-to-Speech (Voice Modification):</strong> Speaking into a microphone to provide the acting, emotion, and cadence, and having the AI map the sound of a completely different voice (e.g., an elderly man or a fantasy creature) over your performance in real-time.</li>
-                </ul>
-            </section>
-
-            <section id="mod-7" class="module-section">
-                <h1>7. Kling, Luma Dream Machine, Sora</h1>
-                <p>The bleeding edge of synthetic media: Video Generation. These platforms understand the physics of the real world—gravity, lighting, and object permanence—to generate motion pictures.</p>
-                <ul>
-                    <li><strong>OpenAI Sora:</strong> Capable of generating up to 60 seconds of flawlessly consistent, high-definition video from text prompts, maintaining extreme character consistency and complex camera movements.</li>
-                    <li><strong>Luma Dream Machine:</strong> Extremely fast, highly accessible video generation specializing in keyframing (animating from a provided starting image to an ending image).</li>
-                    <li><strong>Kling:</strong> A formidable Chinese model offering extended generation times, hyper-realistic physics simulations (like people eating), and intricate control over camera panning and zooming.</li>
-                </ul>
-            </section>
-
-            <section id="mod-8" class="module-section">
-                <h1>8. ClipChamp Editing</h1>
-                <p>The assembly layer. Generating assets is only the first step; editing weaves them into a narrative.</p>
-                <p><strong>Microsoft ClipChamp</strong> is a streamlined, web-based video editor that integrates directly with Windows. It allows creators to rapidly pull in Midjourney images, Suno audio tracks, and ElevenLabs voiceovers onto a timeline. ClipChamp features native AI tools, such as auto-captions, automatic silence removal, and smart reframing, bridging the gap between professional editing suites like Premiere Pro and accessible content creation.</p>
-            </section>
-
-            <section id="mod-9" class="module-section">
-                <h1>9. Zencastr and DistroKid Publishing</h1>
-                <p>Once the media is generated and edited, it must be distributed.</p>
-                <h2>Zencastr</h2>
-                <p>The standard for high-fidelity remote recording and podcast publishing. Zencastr records local 4K video and lossless audio tracks for each participant, overcoming internet latency issues. Its AI suites provide automatic mixing, mastering, and distribution to Apple Podcasts and Spotify.</p>
-                <h2>DistroKid</h2>
-                <p>For music distribution (including AI-generated tracks manipulated in Ableton), DistroKid pushes audio to Spotify, Apple Music, TikTok, and Instagram Reels. They handle royalty splits, ISRC codes, and mechanical licenses, allowing independent creators to act as their own record labels.</p>
-            </section>
-
-            <section id="mod-10" class="module-section">
-                <h1>10. Building Your Own AI Models</h1>
-                <p>Relying solely on proprietary APIs (like OpenAI) creates vendor lock-in. The open-source movement allows individuals and companies to build, host, and fine-tune their own models.</p>
-                <h2>Llama, Claude, Mistral & Mixtral</h2>
-                <p>Meta's <strong>Llama</strong> and Europe's <strong>Mistral</strong> provide open-weight models that rival GPT-4. Students learn how to take these base models and "fine-tune" them on their own private datasets. We explore <strong>Mixtral's Mixture of Experts (MoE)</strong> architecture, where multiple small specialized neural networks work together, only activating the "expert" needed for a specific prompt, drastically reducing compute costs while maximizing intelligence.</p>
-            </section>
-
-            <section id="mod-11" class="module-section">
-                <h1>11. Ethics, Lawful, and NDA Damage</h1>
-                <p>The power of synthetic media introduces unprecedented legal and ethical hazards.</p>
-                <ul>
-                    <li><strong>Data Privacy & NDAs:</strong> Feeding proprietary client data into public models like ChatGPT effectively leaks that data to the model provider, constituting severe NDA breaches. Companies must use enterprise, zero-retention APIs or host local models.</li>
-                    <li><strong>Copyright Infringement:</strong> The legal battle over models trained on copyrighted materials. Can an artist copyright a Midjourney image? Current US law dictates that only human-authored works are copyrightable; heavy human modification in Ableton or ClipChamp is required to claim ownership.</li>
-                    <li><strong>Deepfakes & Fraud:</strong> The ethical responsibility of watermarking and disclosing synthetic media to combat misinformation and reputational damage.</li>
-                </ul>
-            </section>
-
-            <section id="mod-12" class="module-section">
-                <h1>12. Cybernetics & The Singularity</h1>
-                <p>As synthetic intelligence advances, it inevitably intersects with human biology.</p>
-                <h2>Moore's Law & Ray Kurzweil</h2>
-                <p>Gordon Moore predicted the exponential doubling of computing power. Futurist <strong>Ray Kurzweil</strong> expands this into the "Law of Accelerating Returns," predicting that technological evolution will become so rapid it will lead to the <strong>Singularity</strong>—a point where AI surpasses human comprehension, merging with human intelligence.</p>
-                <h2>Cybernetics and Biohacking</h2>
-                <p>We are already augmenting the human condition. From Neuralink's brain-computer interfaces (BCIs) to DIY biohackers implanting RFID chips, the line between human consciousness and synthetic intelligence is blurring. This module explores the trajectory toward post-biological humanity.</p>
-            </section>
-
-            <section id="mod-13" class="module-section">
-                <h1>13. Sociological Impacts & MTA</h1>
-                <p>How does the integration of synthetic intelligence reshape society, philosophy, and religion?</p>
-                <h2>Analytical & Philosophical Impacts</h2>
-                <p>If a machine can generate art, music, and poetry that brings a human to tears, what does it mean to have a "soul"? We analyze the sociological impact of post-labor economics (UBI), the crisis of meaning in a world where machines out-perform humans, and the concept of AI as an evolutionary successor.</p>
-                <h2>The Mormon Transhumanist Association (MTA)</h2>
-                <p>We examine unique ideological intersections, such as the MTA. The MTA synthesizes Mormon theology with transhumanism, proposing that scientific advancement (including AI, radical life extension, and simulated realities) is not contrary to religion, but is in fact the mechanism by which humans fulfill the theological mandate to become divine and participate in the continuous creation of the universe.</p>
-            </section>
-
-        </main>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <script src="script.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const sections = document.querySelectorAll('.module-section');
-            const navLinks = document.querySelectorAll('#curriculum-nav a');
+    <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">AI Curriculum</span>
+        <h1>Synthetic Intelligence &amp; Human Integration</h1>
+        <p>Thirteen modules in three parts: the core engines behind modern AI, the generative tools used in real media production, and the ethical, legal and philosophical questions that come next.</p>
+      </div>
+    </section>
+    <div class="container course">
+      <aside class="course-nav" id="course-nav" aria-label="Modules"><p class="loading">Loading…</p></aside>
+      <div id="course-body"><p class="loading">Loading curriculum…</p></div>
+    </div>
+  </main>
 
-            window.addEventListener('scroll', () => {
-                let current = '';
-                sections.forEach(section => {
-                    const sectionTop = section.offsetTop;
-                    if (pageYOffset >= (sectionTop - 150)) {
-                        current = section.getAttribute('id');
-                    }
-                });
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p style="margin:0">&copy; <span id="year">2026</span> Bradford Communications LLC. All rights reserved.</p>
+      <nav aria-label="Footer">
+        <a href="./#portfolio">Portfolio</a>
+        <a href="curriculum.html">Curriculum</a>
+        <a href="./#contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
 
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${current}`) {
-                        link.classList.add('active');
-                    }
-                });
-            });
-        });
-    </script>
+  <script type="module" src="js/curriculum.js"></script>
 </body>
 </html>

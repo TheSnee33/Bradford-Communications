@@ -1,0 +1,83 @@
+{
+  "videos": [
+    {
+      "id": "ari-remake",
+      "title": "Ari Remake",
+      "subtitle": "Track 038 · Music video",
+      "src": "media/video/ari-remake.mp4",
+      "poster": "media/img/poster-ari-remake.jpg",
+      "orientation": "landscape"
+    },
+    {
+      "id": "lead-with-your-heart-video",
+      "title": "Lead With Your Heart",
+      "subtitle": "Track 075 · Taani",
+      "src": "media/video/lead-with-your-heart.mp4",
+      "poster": "media/img/poster-lead-with-your-heart.jpg",
+      "orientation": "landscape"
+    },
+    {
+      "id": "stewart-heaton-flight",
+      "title": "Stewart Heaton Flight",
+      "subtitle": "Track 082 · Music video",
+      "src": "media/video/stewart-heaton-flight.mp4",
+      "poster": "media/img/poster-stewart-heaton-flight.jpg",
+      "orientation": "portrait"
+    },
+    {
+      "id": "high-voltage-vision",
+      "title": "High Voltage Vision",
+      "subtitle": "Visual short",
+      "src": "media/video/high-voltage-vision.mp4",
+      "poster": "media/img/poster-high-voltage-vision.jpg",
+      "orientation": "square"
+    },
+    {
+      "id": "morning-mix",
+      "title": "Morning Mix",
+      "subtitle": "Track 072 · Music video",
+      "src": "media/video/morning-mix.mp4",
+      "poster": "media/img/poster-morning-mix.jpg",
+      "orientation": "landscape"
+    },
+    {
+      "id": "no-ai-cheating-remix",
+      "title": "No AI Cheating (Remix)",
+      "subtitle": "Track 076 · Music video",
+      "src": "media/video/no-ai-cheating-remix.mp4",
+      "poster": "media/img/poster-no-ai-cheating-remix.jpg",
+      "orientation": "landscape"
+    },
+    {
+      "id": "a-war-within-a-war",
+      "title": "A War Within A War",
+      "subtitle": "Music video",
+      "src": "media/video/a-war-within-a-war.mp4",
+      "poster": "media/img/poster-a-war-within-a-war.jpg",
+      "orientation": "landscape"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "lead-with-your-heart",
+      "title": "Lead With Your Heart",
+      "subtitle": "Track 075",
+      "src": "media/audio/lead-with-your-heart.mp3",
+      "cover": "media/img/cover-heart.jpg"
+    },
+    {
+      "id": "i-am-the-storm-audio",
+      "title": "I Am The Storm",
+      "subtitle": "Track 077",
+      "src": "media/audio/i-am-the-storm.mp3",
+      "cover": "media/img/cover-storm.jpg"
+    },
+    {
+      "id": "i-live-because-of-you",
+      "title": "I Live Because of You",
+      "subtitle": "DistroKid master",
+      "src": "media/audio/i-live-because-of-you.mp3",
+      "cover": "media/img/cover-morning.jpg"
+    }
+  ]
+}
