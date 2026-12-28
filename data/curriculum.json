@@ -1,7 +1,7 @@
 {
     "title": "Synthetic Intelligence & Human Integration",
-    "edition": "December 2026 edition",
-    "updated": "2026-12-20",
+    "edition": "December 2026 edition · updated Dec 28",
+    "updated": "2026-12-28",
     "parts": [
         {
             "number": 1,
@@ -83,7 +83,7 @@
             "part": "The Frontier Models",
             "partNumber": 2,
             "title": "Google Gemini",
-            "summary": "Google's natively multimodal model family, its tight fit with Google Workspace and Android, and Google's media models: Nano Banana images, Veo video and Lyria music."
+            "summary": "Google's natively multimodal model family (now Gemini Helium), its tight fit with Google Workspace and Android, and Google's media models: Nano Banana images, Veo video and Lyria music."
         },
         {
             "id": "grok-deepseek-open-models",
