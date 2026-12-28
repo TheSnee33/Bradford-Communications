@@ -11,7 +11,7 @@ export async function renderPayments() {
     if (btn.getAttribute('aria-disabled') === 'true') e.preventDefault();
   });
   try {
-    const res = await fetch('data/payments.json', { cache: 'no-cache' });
+    const res = await fetch(new URL('../data/payments.json', import.meta.url), { cache: 'no-cache' });
     if (!res.ok) return;
     const settings = await res.json();
     if (settings.label && label) label.textContent = settings.label;
@@ -22,6 +22,17 @@ export async function renderPayments() {
       btn.rel = 'noopener';
       btn.removeAttribute('aria-disabled');
       btn.title = 'Pay securely with Stripe';
+    }
+    // "Get the full course" buttons use the fixed-price course checkout
+    // (courseLink), falling back to the general payment link.
+    const course = (settings.courseLink || '').trim();
+    const courseHref = /^https:\/\//.test(course) ? course : link;
+    if (/^https:\/\//.test(courseHref)) {
+      document.querySelectorAll('[data-pay]').forEach((a) => {
+        a.href = courseHref;
+        a.target = '_blank';
+        a.rel = 'noopener';
+      });
     }
   } catch {
     // Leave the button in its "coming soon" state.
