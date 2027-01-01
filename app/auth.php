@@ -9,6 +9,8 @@
 require_once __DIR__ . '/totp.php';
 
 const STEP_MINUTES = 20;
+// Setting up the authenticator app can mean installing it first.
+const SETUP_MINUTES = 60;
 
 function step_cookie(string $role): string { return 'bc_step_' . $role; }
 
@@ -17,7 +19,7 @@ function start_step(string $role, string $email, string $kind, array $data = [])
   $t = bin2hex(random_bytes(24));
   q('DELETE FROM pending WHERE expires < ?', [time()]);
   q('INSERT INTO pending (hash, email, role, kind, data, expires) VALUES (?, ?, ?, ?, ?, ?)',
-    [hash('sha256', $t), $email, $role, $kind, json_encode($data), time() + STEP_MINUTES * 60]);
+    [hash('sha256', $t), $email, $role, $kind, json_encode($data), time() + ($kind === 'code' ? STEP_MINUTES : SETUP_MINUTES) * 60]);
   setcookie(step_cookie($role), $t, ['expires' => 0, 'path' => '/', 'secure' => !empty($_SERVER['HTTPS']), 'httponly' => true, 'samesite' => 'Lax']);
 }
 
@@ -61,7 +63,10 @@ function auth_page(string $role): never {
   $error = $ok = null;
 
   $token = $invite !== '' ? find_token($invite, $role) : null;
-  if (!$token && ($invite !== '' || field('setup', 400, $_GET) !== '')) $error = 'That link has expired or was already used.';
+  if (!$token && ($invite !== '' || field('setup', 400, $_GET) !== '')) {
+    $error = 'That link has expired or was already used. If you already made a password, sign in below.';
+    $carry = ['session_id' => $checkout];
+  }
   $exists = fn(string $e) => (bool) q("SELECT 1 FROM users WHERE email = ? AND role = ? AND pass != ''", [$e, $role])->fetchColumn();
 
   if ($do === 'restart') { end_step($role); redirect(HOME[$role]); }
@@ -229,6 +234,7 @@ function sign_in_view(string $role, string $email, array $carry, ?string $error,
   $create = auth_url($role, ['create' => '1'] + $carry); ?>
     <h1><?= $role === 'admin' ? 'Admin sign-in' : 'Sign in' ?></h1>
     <?= notice($error) . notice($ok, 'ok') ?>
+    <?php if ($role === 'student' && $error): ?><p class="hint">Are you the site owner? Your sign-in is separate: <a href="<?= HOME['admin'] ?>">go to the admin sign-in</a>.</p><?php endif ?>
     <form class="stack" method="post" action="<?= HOME[$role] ?>">
       <?= hidden($carry) ?>
       <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" value="<?= h($email) ?>" required></div>
@@ -245,6 +251,8 @@ function sign_in_view(string $role, string $email, array $carry, ?string $error,
         <div><button class="btn btn-ghost" name="auth" value="help">Ask for help</button></div>
       </form></details>
     <p class="hint">Site owner? <a href="<?= HOME['admin'] ?>">Go to the admin sign-in</a></p>
+    <?php else: ?>
+    <p class="hint">Password not working, or lost your phone? Ask for a new setup link. It replaces both your password and your authenticator.</p>
     <?php endif;
   auth_bottom();
 }
